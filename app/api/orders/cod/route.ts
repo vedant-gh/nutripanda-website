@@ -24,6 +24,7 @@ import {
   ServiceabilityError,
 } from '@/lib/proship/serviceability'
 import { createOrderAccessToken, hasOrderAccessSecret } from '@/lib/orders/access-token'
+import { metaContextFromRequest, sendMetaPurchase } from '@/lib/meta/capi'
 
 export const runtime = 'nodejs'
 
@@ -193,6 +194,10 @@ export async function POST(request: Request) {
       idempotency_key: idempotencyKey,
       request_fingerprint: requestFingerprint,
     })
+
+    if (created) {
+      await sendMetaPurchase(order, metaContextFromRequest(request))
+    }
 
     return NextResponse.json({
       order_id: order.id,

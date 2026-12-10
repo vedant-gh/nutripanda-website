@@ -120,6 +120,11 @@ ORDER_ACCESS_SECRET=              # Required, at least 32 characters
 
 # Site
 NEXT_PUBLIC_SITE_URL=             # Production URL (for notification callbacks)
+
+# Meta Pixel + Conversions API (lib/meta/, components/MetaPixel.tsx)
+NEXT_PUBLIC_META_PIXEL_ID=        # Pixel / dataset ID
+META_CAPI_TOKEN=                  # Conversions API access token (server only)
+META_TEST_EVENT_CODE=             # Optional, for Events Manager test events
 ```
 
 ## Commands

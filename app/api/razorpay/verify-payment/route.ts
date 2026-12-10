@@ -11,6 +11,7 @@ import {
 } from '@/lib/orders/checkout-validation'
 import { createOrderAccessToken, hasOrderAccessSecret } from '@/lib/orders/access-token'
 import { createShipmentForOrder, liveShipmentsEnabled } from '@/lib/proship/fulfillment'
+import { metaContextFromRequest, sendMetaPurchase } from '@/lib/meta/capi'
 
 export const runtime = 'nodejs'
 
@@ -116,6 +117,10 @@ export async function POST(request: Request) {
       } catch (error) {
         console.error(`Auto-ship failed for order ${result.order.order_number}:`, error)
       }
+    }
+
+    if (result.newly_finalized && !result.requires_refund) {
+      await sendMetaPurchase(result.order, metaContextFromRequest(request))
     }
 
     return NextResponse.json({

@@ -5,6 +5,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import CartDrawer from "@/components/CartDrawer";
 import CouponPopup from "@/components/CouponPopup";
 import PostHogProvider from "@/lib/posthog/provider";
+import MetaPixel from "@/components/MetaPixel";
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -13,6 +14,7 @@ export default function ClientProviders({ children }: { children: React.ReactNod
       {children}
       <CartDrawer />
       <CouponPopup />
+      <MetaPixel />
       <Toaster
         position="bottom-center"
         toastOptions={{

@@ -8,6 +8,7 @@ import {
   recordRazorpayPaymentFailure,
 } from '@/lib/supabase/queries'
 import { createShipmentForOrder, liveShipmentsEnabled } from '@/lib/proship/fulfillment'
+import { sendMetaPurchase } from '@/lib/meta/capi'
 
 export const runtime = 'nodejs'
 
@@ -135,6 +136,12 @@ export async function POST(request: Request) {
         // retry/reconciliation is possible, and the dashboard exposes that.
         console.error(`Auto-ship failed for order ${result.order.order_number}:`, error)
       }
+    }
+
+    // Fallback for payments the browser never confirmed (tab closed, network
+    // drop). Same event_id as the browser path, so Meta never double counts.
+    if (result.newly_finalized && !result.requires_refund) {
+      await sendMetaPurchase(result.order)
     }
 
     return NextResponse.json({

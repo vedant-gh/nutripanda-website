@@ -1,4 +1,9 @@
 import posthog from 'posthog-js'
+import { trackMetaEvent } from '@/lib/meta/pixel'
+
+// Fires Meta InitiateCheckout once per page load; the checkout page re-runs
+// trackCheckoutStarted whenever the cart changes.
+let metaCheckoutTracked = false
 
 // ── E-commerce funnel events ──
 
@@ -17,6 +22,13 @@ export function trackProductViewed(product: {
     color_theme: product.color_theme,
     slug: product.slug,
   })
+  trackMetaEvent('ViewContent', {
+    content_ids: [product.product_id],
+    content_type: 'product',
+    content_name: product.product_name,
+    currency: 'INR',
+    value: product.price / 100,
+  })
 }
 
 export function trackAddToCart(product: {
@@ -33,6 +45,14 @@ export function trackAddToCart(product: {
     price_inr: product.price / 100,
     quantity: product.quantity,
     color_theme: product.color_theme,
+  })
+  trackMetaEvent('AddToCart', {
+    content_ids: [product.product_id],
+    content_type: 'product',
+    content_name: product.product_name,
+    currency: 'INR',
+    value: (product.price * product.quantity) / 100,
+    num_items: product.quantity,
   })
 }
 
@@ -60,6 +80,14 @@ export function trackCheckoutStarted(itemCount: number, cartTotal: number) {
     cart_total_paise: cartTotal,
     cart_total_inr: cartTotal / 100,
   })
+  if (!metaCheckoutTracked) {
+    metaCheckoutTracked = true
+    trackMetaEvent('InitiateCheckout', {
+      currency: 'INR',
+      value: cartTotal / 100,
+      num_items: itemCount,
+    })
+  }
 }
 
 export function trackPaymentInitiated(amount: number) {
