@@ -1,3 +1,4 @@
+import { revalidatePublicPages } from '@/lib/cache/revalidate-public'
 import { NextResponse } from 'next/server'
 import { verifyAdminSession } from '@/lib/utils/admin-auth'
 import { handleCors, withCors } from '@/lib/utils/api-helpers'
@@ -128,6 +129,7 @@ export async function POST(request: Request) {
       notes,
     })
 
+    revalidatePublicPages()
     return withCors(
       NextResponse.json(result),
       request

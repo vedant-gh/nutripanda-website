@@ -7,8 +7,9 @@ import { getPublishedBlogPosts } from '@/lib/supabase/queries'
 import { buildPageMetadata } from '@/lib/seo'
 import type { BlogPost } from '@/types/blog'
 
-// Always render from the live database so newly published posts appear immediately.
-export const dynamic = 'force-dynamic'
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 export const metadata = buildPageMetadata({
   title: 'The NutriPanda Journal | Nutrition & Everyday Wellness',

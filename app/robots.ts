@@ -13,6 +13,8 @@ const AI_BOTS = [
   "PerplexityBot",
   "Perplexity-User",
   "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
   "anthropic-ai",
   "Claude-Web",
   "Google-Extended",

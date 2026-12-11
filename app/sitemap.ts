@@ -9,37 +9,43 @@ import {
 // Regenerate at most hourly so new products/posts appear without a redeploy.
 export const revalidate = 3600;
 
+// Google ignores <changefreq> and <priority>, so they are not emitted.
+// <lastmod> is only emitted when it reflects a real content change.
+
 function validDate(value: string | null | undefined): Date | undefined {
   if (!value) return undefined;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-const STATIC_ROUTES: {
-  path: string;
-  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  priority: number;
-}[] = [
-  { path: "", changeFrequency: "daily", priority: 1.0 },
-  { path: "/products", changeFrequency: "daily", priority: 0.9 },
-  { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/about", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/shipping", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/returns", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/grievance", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/brand-protection", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/creator-terms", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/subscription", changeFrequency: "yearly", priority: 0.2 },
+function latest(dates: (Date | undefined)[]): Date | undefined {
+  const valid = dates.filter((d): d is Date => d instanceof Date);
+  if (valid.length === 0) return undefined;
+  return new Date(Math.max(...valid.map((d) => d.getTime())));
+}
+
+function entry(path: string, lastModified?: Date): MetadataRoute.Sitemap[number] {
+  return {
+    url: `${SITE_URL}${path}`,
+    ...(lastModified ? { lastModified } : {}),
+  };
+}
+
+// Content pages whose copy lives in code. /subscription is deliberately left
+// out (noindex) until a subscription product launches.
+const STATIC_PATHS = [
+  "/about",
+  "/shipping",
+  "/returns",
+  "/terms",
+  "/privacy",
+  "/grievance",
+  "/brand-protection",
+  "/creator-terms",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({
-    url: `${SITE_URL}${r.path}`,
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  const staticEntries = STATIC_PATHS.map((path) => entry(path));
 
   // Live product + blog URLs. Never let a DB hiccup break the whole sitemap.
   try {
@@ -49,32 +55,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getPublishedBlogPosts(),
     ]);
 
-    const productSlugs = new Map<string, string>();
+    const productDates = new Map<string, Date | undefined>();
     for (const p of [...active, ...coming]) {
-      productSlugs.set(p.slug, p.updated_at ?? p.created_at);
+      productDates.set(p.slug, validDate(p.updated_at ?? p.created_at));
     }
 
-    const productEntries: MetadataRoute.Sitemap = [...productSlugs].map(
-      ([slug, updated]) => ({
-        url: `${SITE_URL}/products/${encodeURIComponent(slug)}`,
-        ...(validDate(updated) ? { lastModified: validDate(updated) } : {}),
-        changeFrequency: "weekly",
-        priority: 0.8,
-      })
+    const productEntries = [...productDates].map(([slug, updated]) =>
+      entry(`/products/${encodeURIComponent(slug)}`, updated)
     );
 
-    const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-      url: `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`,
-      ...(validDate(post.updated_at ?? post.published_at)
-        ? { lastModified: validDate(post.updated_at ?? post.published_at) }
-        : {}),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
+    const postDates = posts.map((post) => validDate(post.updated_at ?? post.published_at));
+    const postEntries = posts.map((post, i) =>
+      entry(`/blog/${encodeURIComponent(post.slug)}`, postDates[i])
+    );
 
-    return [...staticEntries, ...productEntries, ...postEntries];
+    const productsUpdated = latest([...productDates.values()]);
+    const blogUpdated = latest(postDates);
+
+    return [
+      // Home and listing pages change when the products or posts they show change.
+      entry("", latest([productsUpdated, blogUpdated])),
+      entry("/products", productsUpdated),
+      entry("/blog", blogUpdated),
+      ...staticEntries,
+      ...productEntries,
+      ...postEntries,
+    ];
   } catch (err) {
     console.error("sitemap: failed to load dynamic routes", err);
-    return staticEntries;
+    return [entry(""), entry("/products"), entry("/blog"), ...staticEntries];
   }
 }

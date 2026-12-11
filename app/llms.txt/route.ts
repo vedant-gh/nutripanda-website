@@ -87,9 +87,9 @@ export async function GET() {
   lines.push(`- [Terms & conditions](${SITE_URL}/terms)`);
   lines.push("");
   lines.push("## Contact");
-  lines.push(`- Email: ${CONTACT_EMAIL}`);
-  lines.push(`- Website: ${SITE_URL}`);
-  lines.push(`- Instagram: https://instagram.com/nutripanda_og`);
+  lines.push(`- [Email](mailto:${CONTACT_EMAIL})`);
+  lines.push(`- [Website](${SITE_URL})`);
+  lines.push(`- [Instagram](https://instagram.com/nutripanda_og)`);
   lines.push("");
 
   return new Response(lines.join("\n"), {
