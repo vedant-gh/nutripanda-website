@@ -9,12 +9,13 @@ import TrackProductView from '@/components/product-detail/TrackProductView'
 import ProductStory from '@/components/product-detail/ProductStory'
 import { getProductContent } from '@/lib/product-content'
 import { getProductBySlug, getAllProducts } from '@/lib/supabase/queries'
-import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
+import { absoluteUrl, buildPageMetadata, SITE_URL } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils/format'
 import type { Product, Ingredient } from '@/types/supabase'
 
-// Always render from the live database so product/status changes show immediately.
-export const dynamic = 'force-dynamic'
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 // ── Color maps ──
 
@@ -244,6 +245,7 @@ function ProductJsonLd({ product }: { product: Product }) {
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': `${productUrl}#product`,
     url: productUrl,
     name: product.name,
     description: product.short_description ?? product.description ?? '',
@@ -265,10 +267,7 @@ function ProductJsonLd({ product }: { product: Product }) {
         : product.inventory_count > 0
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
-      seller: {
-        '@type': 'Organization',
-        name: 'NutriPanda',
-      },
+      seller: { '@id': `${SITE_URL}/#organization` },
     },
   }
 

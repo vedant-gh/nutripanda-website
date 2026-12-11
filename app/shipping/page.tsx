@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Shipping Policy",
+  title: "Shipping Policy | NutriPanda",
   description:
     "Processing times, domestic shipping rates, tracking, and delivery terms for Nutripanda orders.",
   path: "/shipping",

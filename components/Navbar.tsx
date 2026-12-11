@@ -22,6 +22,7 @@ export default function Navbar() {
                 alt="NutriPanda"
                 width={160}
                 height={44}
+                priority
                 className="h-9 w-auto"
               />
             </Link>

@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Terms & Conditions",
+  title: "Terms and Conditions | NutriPanda",
   description:
     "Terms & Conditions of use for nutripanda.in, operated by Nutripanda Life Care.",
   path: "/terms",
