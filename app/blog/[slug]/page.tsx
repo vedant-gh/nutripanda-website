@@ -12,8 +12,9 @@ import {
 } from '@/lib/supabase/queries'
 import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
 
-// Always render from the live database so edits/publishing show immediately.
-export const dynamic = 'force-dynamic'
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 function formatDate(value: string | null): string | null {
   if (!value) return null

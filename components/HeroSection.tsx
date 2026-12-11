@@ -132,10 +132,11 @@ export default function HeroSection() {
         >
           <div className="relative">
             <Image
-              src="/assets/hero-skin.png"
+              src="/assets/hero-skin.webp"
               alt="NutriPanda panda mascot holding a Skin Gummies pack"
-              width={1178}
-              height={1335}
+              width={960}
+              height={1088}
+              sizes="(min-width: 1024px) 480px, (min-width: 448px) 400px, 90vw"
               priority
               className="relative z-10 h-auto w-full max-w-[400px] object-contain lg:max-w-[480px]"
             />

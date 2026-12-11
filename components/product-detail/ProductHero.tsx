@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from 'react'
 import Image from 'next/image'
+import { productImageAlt } from '@/lib/utils/image-alt'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
 import type { Product } from '@/types/supabase'
@@ -104,7 +105,7 @@ export default function ProductHero({ product }: { product: Product }) {
               {hasImage ? (
                 <Image
                   src={url!}
-                  alt={product.name}
+                  alt={productImageAlt(product.name, url!, selectedImage)}
                   fill
                   className="object-contain p-6 transition-transform duration-200 ease-out"
                   style={{
@@ -193,7 +194,7 @@ export default function ProductHero({ product }: { product: Product }) {
                   >
                     <Image
                       src={img}
-                      alt={`${product.name} ${i + 1}`}
+                      alt={productImageAlt(product.name, img, i)}
                       fill
                       className="bg-white object-contain p-1"
                       sizes="64px"

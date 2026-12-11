@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ProductCard from '@/components/products/ProductCard'
 import { getAllProducts, getComingSoonProducts } from '@/lib/supabase/queries'
-import { buildPageMetadata } from '@/lib/seo'
+import { absoluteUrl, buildPageMetadata, SITE_URL } from '@/lib/seo'
 import type { Product } from '@/types/supabase'
 
 export const metadata = buildPageMetadata({
@@ -14,8 +14,9 @@ export const metadata = buildPageMetadata({
   path: '/products',
 })
 
-// Always render from the live database so product/status changes show immediately.
-export const dynamic = 'force-dynamic'
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 const PRODUCT_DOT: Record<string, string> = {
   orange: 'bg-product-orange',
@@ -103,8 +104,36 @@ export default async function ProductsPage() {
     getComingSoonProducts(),
   ])
 
+  const listed = [...products, ...comingSoon.filter((c) => !products.some((p) => p.id === c.id))]
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${absoluteUrl('/products')}#collection`,
+    url: absoluteUrl('/products'),
+    name: 'NutriPanda vegan gummies',
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: listed.length,
+      itemListElement: listed.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absoluteUrl(`/products/${encodeURIComponent(p.slug)}`),
+        name: p.name,
+      })),
+    },
+  }
+
   return (
     <div className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(collectionJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <Navbar />
 
       {/* Hero band */}

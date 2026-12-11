@@ -21,8 +21,7 @@ export default function SiteAnalytics() {
         id="ahrefs-analytics"
         src="https://analytics.ahrefs.com/analytics.js"
         data-key={AHREFS_DATA_KEY}
-        async
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
       <Script
         id="google-analytics"

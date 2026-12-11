@@ -1,3 +1,4 @@
+import { revalidatePublicPages } from '@/lib/cache/revalidate-public'
 import { NextResponse } from 'next/server'
 import { requireDashboardRole } from '@/lib/utils/admin-auth'
 import { handleCors, withCors } from '@/lib/utils/api-helpers'
@@ -94,6 +95,7 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const post = await updateBlogPost(identifier.id, parsed.data)
+    revalidatePublicPages()
     return blogResponse(request, { post })
   } catch (error) {
     console.error('Admin update blog post error:', error)
@@ -123,6 +125,7 @@ export async function DELETE(request: Request, context: RouteContext) {
     }
 
     await deleteBlogPost(identifier.id)
+    revalidatePublicPages()
     return blogResponse(request, { success: true })
   } catch (error) {
     console.error('Admin delete blog post error:', error)

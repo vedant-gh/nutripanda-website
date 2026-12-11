@@ -5,9 +5,9 @@ import Footer from '@/components/Footer'
 import { buildPageMetadata } from '@/lib/seo'
 
 export const metadata = buildPageMetadata({
-  title: 'About Us | NutriPanda',
+  title: 'About NutriPanda | Our Story and Vegan Gummies',
   description:
-    'Learn about NutriPanda, our story, mission, and commitment to making nutrition fun, clean, and accessible for every Indian.',
+    'How NutriPanda began: a founder-led effort to replace daily pills with vegan, gelatin-free gummies made in India.',
   path: '/about',
 })
 

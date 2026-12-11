@@ -16,13 +16,15 @@ import { FAQS } from "@/lib/faq-data";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "NutriPanda | Clean Nutrition Gummies Made in India",
+  title: "NutriPanda | Vegan Pectin Gummies Made in India",
   description:
-    "Discover clean, vegan nutrition gummies made in India with real ingredients, no added sugar, no gelatin, and effective everyday doses.",
+    "Vegan, gelatin-free daily wellness gummies made in India with no added sugar. Shop Immunity Support and Skin Support gummies.",
   path: "/",
 });
 
-export const dynamic = "force-dynamic";
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 // FAQPage structured data — strongly favoured for AI-search citations and
 // Google rich results. Built from the same source as the on-page FAQ.

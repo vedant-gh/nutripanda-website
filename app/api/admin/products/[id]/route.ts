@@ -1,3 +1,4 @@
+import { revalidatePublicPages } from '@/lib/cache/revalidate-public'
 import { NextResponse } from 'next/server'
 import { verifyAdminSession } from '@/lib/utils/admin-auth'
 import { handleCors, withCors } from '@/lib/utils/api-helpers'
@@ -83,6 +84,7 @@ export async function PUT(
     }
 
     const product = await updateProduct(id, parsed.value)
+    revalidatePublicPages()
     return withCors(NextResponse.json({ product }), request)
   } catch (err) {
     console.error('Admin update product error:', err)
@@ -116,6 +118,7 @@ export async function DELETE(
       await deleteProduct(id)
     }
 
+    revalidatePublicPages()
     return withCors(NextResponse.json({ success: true, permanent }), request)
   } catch (err) {
     if (
