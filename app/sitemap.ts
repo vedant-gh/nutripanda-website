@@ -24,6 +24,7 @@ const STATIC_ROUTES: {
   { path: "/products", changeFrequency: "daily", priority: 0.9 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/guides/vegan-gummies-india", changeFrequency: "monthly", priority: 0.7 },
   { path: "/shipping", changeFrequency: "yearly", priority: 0.3 },
   { path: "/returns", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
