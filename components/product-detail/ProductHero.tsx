@@ -4,7 +4,8 @@ import { useState, type MouseEvent } from 'react'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
-import type { Product } from '@/types/supabase'
+import type { Product, ReviewSummary } from '@/types/supabase'
+import { Stars } from '@/components/product-detail/ProductReviews'
 import toast from 'react-hot-toast'
 import { Minus, Plus } from 'lucide-react'
 
@@ -42,7 +43,13 @@ function CheckIcon() {
   )
 }
 
-export default function ProductHero({ product }: { product: Product }) {
+export default function ProductHero({
+  product,
+  reviewSummary,
+}: {
+  product: Product
+  reviewSummary?: ReviewSummary
+}) {
   const images = product.images?.length ? product.images : []
   const [selectedImage, setSelectedImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
@@ -221,6 +228,25 @@ export default function ProductHero({ product }: { product: Product }) {
             <h1 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
               {product.name}
             </h1>
+
+            {!isComingSoon && (
+              <a
+                href="#reviews"
+                className="mt-3 inline-flex min-h-[32px] w-max items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+              >
+                {reviewSummary && reviewSummary.count > 0 ? (
+                  <>
+                    <Stars value={reviewSummary.average} />
+                    <span className="font-semibold text-gray-900">{reviewSummary.average.toFixed(1)}</span>
+                    <span className="underline-offset-4 hover:underline">
+                      ({reviewSummary.count} {reviewSummary.count === 1 ? 'review' : 'reviews'})
+                    </span>
+                  </>
+                ) : (
+                  <span className="underline underline-offset-4">Be the first to review</span>
+                )}
+              </a>
+            )}
 
             {product.price > 0 && (
               <div className="mt-4 flex items-baseline gap-3">
