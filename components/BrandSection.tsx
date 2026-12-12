@@ -33,8 +33,8 @@ const PROMISES = [
         <path d="M8.5 2h7" />
       </svg>
     ),
-    title: "Clinically Tested",
-    desc: "Every formula is backed by research and tested for potency. Science you can trust, in a gummy you'll love.",
+    title: "Lab Tested",
+    desc: "An independent NABL-accredited lab tests every batch. Scan the QR on your pack to read the report.",
   },
   {
     icon: (

@@ -28,17 +28,18 @@ interface BenefitItem {
 const IC = "h-5 w-5 text-white";
 const BC = "h-5 w-5 text-white";
 
+// Doses are per serving (2 gummies) and must match the pack label.
 const INGREDIENTS: IngredientItem[] = [
-  { name: "Spirulina", amount: "200mg per gummy", icon: <LeafIcon className={IC} /> },
-  { name: "Giloy Extract", amount: "150mg per gummy", icon: <SproutIcon className={IC} /> },
-  { name: "Elemental Zinc", amount: "10mg per gummy", icon: <ZapIcon className={IC} /> },
-  { name: "Vitamin C", amount: "40mg per gummy", icon: <CitrusIcon className={IC} /> },
+  { name: "Spirulina", amount: "300mg per serving", icon: <LeafIcon className={IC} /> },
+  { name: "Giloy Extract", amount: "200mg per serving", icon: <SproutIcon className={IC} /> },
+  { name: "Elemental Zinc", amount: "10mg per serving", icon: <ZapIcon className={IC} /> },
+  { name: "Hyaluronic Acid", amount: "99mg per serving", icon: <DnaIcon className={IC} /> },
+  { name: "Sea Buckthorn", amount: "100mg per serving", icon: <CitrusIcon className={IC} /> },
+  { name: "Vitamin C", amount: "In Skin Support", icon: <SunIcon className={IC} /> },
+  { name: "Rosehip Extract", amount: "In Skin Support", icon: <FlowerIcon className={IC} /> },
+  { name: "Grapeseed Extract", amount: "In Skin Support", icon: <GrapeIcon className={IC} /> },
   { name: "Pectin Base", amount: "100% Vegan", icon: <PlantIcon className={IC} /> },
-  { name: "Vitamin D3", amount: "600 IU per gummy", icon: <SunIcon className={IC} /> },
-  { name: "Vitamin B12", amount: "2.2mcg per gummy", icon: <PillIcon className={IC} /> },
-  { name: "Folic Acid", amount: "200mcg per gummy", icon: <DnaIcon className={IC} /> },
-  { name: "Elderberry", amount: "100mg per gummy", icon: <GrapeIcon className={IC} /> },
-  { name: "Ashwagandha", amount: "150mg per gummy", icon: <FlowerIcon className={IC} /> },
+  { name: "Monk Fruit", amount: "No added sugar", icon: <LeafIcon className={IC} /> },
 ];
 
 // Only claims the formulas can support (FSSAI: "supports", never "boosts",
