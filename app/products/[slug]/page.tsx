@@ -7,8 +7,14 @@ import Footer from '@/components/Footer'
 import ProductHero from '@/components/product-detail/ProductHero'
 import TrackProductView from '@/components/product-detail/TrackProductView'
 import ProductStory from '@/components/product-detail/ProductStory'
+import ProductReviews from '@/components/product-detail/ProductReviews'
 import { getProductContent } from '@/lib/product-content'
-import { getProductBySlug, getAllProducts } from '@/lib/supabase/queries'
+import {
+  getProductBySlug,
+  getAllProducts,
+  getProductReviews,
+  summarizeReviews,
+} from '@/lib/supabase/queries'
 import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils/format'
 import type { Product, Ingredient } from '@/types/supabase'
@@ -322,7 +328,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const product = await getProductBySlug(slug)
   if (!product) notFound()
 
-  const allProducts = await getAllProducts()
+  const [allProducts, reviews] = await Promise.all([
+    getAllProducts(),
+    getProductReviews(product.id),
+  ])
+  const reviewSummary = summarizeReviews(reviews)
   const relatedProducts = allProducts.filter((p) => p.id !== product.id)
   const content = getProductContent(product.slug)
 
@@ -350,7 +360,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       </div>
 
       {/* Hero: image + info + add to cart */}
-      <ProductHero product={product} />
+      <ProductHero product={product} reviewSummary={reviewSummary} />
 
       {/* Ingredients */}
       {product.ingredients && product.ingredients.length > 0 && (
@@ -369,6 +379,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       {/* Why, how to take, who it's for, quality proof, FAQs */}
       {content && <ProductStory productName={product.name} content={content} />}
+
+      {/* Customer reviews */}
+      <ProductReviews
+        productId={product.id}
+        productName={product.name}
+        reviews={reviews}
+        summary={reviewSummary}
+      />
 
       {/* Trust Badges */}
       {product.trust_badges && product.trust_badges.length > 0 && (
