@@ -93,7 +93,7 @@ function ComingSoonCard({ product }: { product: Product }) {
 
 const TRUST_POINTS = [
   { label: 'Free shipping on prepaid orders' },
-  { label: '30-day satisfaction guarantee' },
+  { label: 'Damaged or wrong pack? Free replacement' },
   { label: 'Made in India · FSSAI Compliant' },
 ]
 

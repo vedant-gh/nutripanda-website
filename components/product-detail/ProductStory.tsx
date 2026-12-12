@@ -108,7 +108,7 @@ export default function ProductStory({
       </section>
 
       {/* Quality proof */}
-      <section className="bg-black py-12 text-white sm:py-16">
+      <section id="how-we-test" className="scroll-mt-20 bg-black py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading mb-3 text-3xl font-bold sm:text-4xl">
             Every dose. Verified.

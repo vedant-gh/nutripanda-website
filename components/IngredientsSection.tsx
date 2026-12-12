@@ -1,124 +1,111 @@
-import {
-  LeafIcon,
-  SproutIcon,
-  ZapIcon,
-  CitrusIcon,
-  PlantIcon,
-  SunIcon,
-  PillIcon,
-  DnaIcon,
-  GrapeIcon,
-  FlowerIcon,
-  ShieldCheckIcon,
-  BatteryChargingIcon,
-  SparklesIcon,
-  BrainIcon,
-  HeartPulseIcon,
-  BoneIcon,
-  LotusIcon,
-  HeartIcon,
-  LeafyGreenIcon,
-  MoonStarIcon,
-} from "@/components/Icons";
-import type { ReactNode } from "react";
+import Link from "next/link";
 
-interface IngredientItem {
+// What is actually in each product, per serving (2 gummies). Doses must match
+// the pack label and lib/product-content.ts. Ingredients without a declared
+// dose on the site are listed by name only.
+
+interface Ingredient {
   name: string;
-  amount: string;
-  icon: ReactNode;
+  dose?: string;
 }
 
-interface BenefitItem {
+interface Formula {
+  slug: string;
   name: string;
-  icon: ReactNode;
+  accent: string;
+  tint: string;
+  ingredients: Ingredient[];
 }
 
-const IC = "h-5 w-5 text-white";
-const BC = "h-5 w-5 text-white";
-
-const INGREDIENTS: IngredientItem[] = [
-  { name: "Spirulina", amount: "200mg per gummy", icon: <LeafIcon className={IC} /> },
-  { name: "Giloy Extract", amount: "150mg per gummy", icon: <SproutIcon className={IC} /> },
-  { name: "Elemental Zinc", amount: "10mg per gummy", icon: <ZapIcon className={IC} /> },
-  { name: "Vitamin C", amount: "40mg per gummy", icon: <CitrusIcon className={IC} /> },
-  { name: "Pectin Base", amount: "100% Vegan", icon: <PlantIcon className={IC} /> },
-  { name: "Vitamin D3", amount: "600 IU per gummy", icon: <SunIcon className={IC} /> },
-  { name: "Vitamin B12", amount: "2.2mcg per gummy", icon: <PillIcon className={IC} /> },
-  { name: "Folic Acid", amount: "200mcg per gummy", icon: <DnaIcon className={IC} /> },
-  { name: "Elderberry", amount: "100mg per gummy", icon: <GrapeIcon className={IC} /> },
-  { name: "Ashwagandha", amount: "150mg per gummy", icon: <FlowerIcon className={IC} /> },
-];
-
-const BENEFITS: BenefitItem[] = [
-  { name: "Boosts Immunity", icon: <ShieldCheckIcon className={BC} /> },
-  { name: "Daily Energy", icon: <BatteryChargingIcon className={BC} /> },
-  { name: "Stronger Hair & Skin", icon: <SparklesIcon className={BC} /> },
-  { name: "Better Focus", icon: <BrainIcon className={BC} /> },
-  { name: "Gut Health", icon: <HeartPulseIcon className={BC} /> },
-  { name: "Bone Strength", icon: <BoneIcon className={BC} /> },
-  { name: "Stress Relief", icon: <LotusIcon className={BC} /> },
-  { name: "Heart Health", icon: <HeartIcon className={BC} /> },
-  { name: "Detox Support", icon: <LeafyGreenIcon className={BC} /> },
-  { name: "Restful Sleep", icon: <MoonStarIcon className={BC} /> },
+const FORMULAS: Formula[] = [
+  {
+    slug: "immunity-support",
+    name: "Immunity Support",
+    accent: "#FF7731",
+    tint: "bg-[#FFF3EC]",
+    ingredients: [
+      { name: "Spirulina", dose: "300 mg" },
+      { name: "Giloy extract", dose: "200 mg" },
+      { name: "Elemental zinc", dose: "10 mg" },
+      { name: "Monk fruit (sweetener)" },
+      { name: "Fruit pectin (no gelatin)" },
+    ],
+  },
+  {
+    slug: "skin-support",
+    name: "Skin Support",
+    accent: "#12BC00",
+    tint: "bg-[#EEFBE9]",
+    ingredients: [
+      { name: "Hyaluronic acid", dose: "99 mg" },
+      { name: "Sea buckthorn extract", dose: "100 mg" },
+      { name: "Vitamin C" },
+      { name: "Zinc" },
+      { name: "Rosehip extract" },
+      { name: "Grapeseed extract" },
+      { name: "Silica from bamboo extract" },
+    ],
+  },
 ];
 
 export default function IngredientsSection() {
   return (
-    <section className="w-full overflow-hidden bg-white py-16 sm:py-20">
-      {/* Section heading */}
-      <div className="mx-auto mb-10 max-w-2xl px-4 text-center sm:mb-14">
-        <h2 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          What goes inside
-        </h2>
-        <p className="mt-3 text-base text-gray-500">
-          Real ingredients at real doses. Nothing hidden, nothing faked.
-        </p>
-      </div>
-
-      {/* Row 1 — Ingredients (scrolls left) */}
-      <div className="relative mb-4 sm:mb-5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24" />
-
-        <div className="flex animate-marquee">
-          {[...INGREDIENTS, ...INGREDIENTS].map((item, i) => (
-            <div
-              key={`ing-${i}`}
-              className="mx-2 flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-black px-5 py-3 sm:mx-3 sm:px-6 sm:py-3.5"
-            >
-              <span className="flex shrink-0 items-center justify-center">
-                {item.icon}
-              </span>
-              <div className="flex flex-col">
-                <span className="text-sm font-semibold text-white whitespace-nowrap">
-                  {item.name}
-                </span>
-                <span className="text-[11px] text-gray-400 whitespace-nowrap">
-                  {item.amount}
-                </span>
-              </div>
-            </div>
-          ))}
+    <section id="ingredients" className="w-full bg-white px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-5xl">
+        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            What&apos;s actually inside
+          </h2>
+          <p className="mt-3 text-base text-gray-500 sm:text-lg">
+            The full formula, with the dose per serving of two gummies. The same
+            numbers are printed on the pack and checked by the lab.
+          </p>
         </div>
-      </div>
 
-      {/* Row 2 — Health Benefits (scrolls right) */}
-      <div className="relative">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24" />
-
-        <div className="flex animate-marquee-reverse">
-          {[...BENEFITS, ...BENEFITS].map((item, i) => (
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+          {FORMULAS.map((formula) => (
             <div
-              key={`ben-${i}`}
-              className="mx-2 flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-black px-5 py-3 sm:mx-3 sm:px-6 sm:py-3.5"
+              key={formula.slug}
+              className={`flex flex-col rounded-3xl ${formula.tint} p-6 sm:p-8`}
             >
-              <span className="flex shrink-0 items-center justify-center">
-                {item.icon}
-              </span>
-              <span className="text-sm font-semibold text-white whitespace-nowrap">
-                {item.name}
-              </span>
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="font-heading text-2xl font-bold text-gray-900">
+                  {formula.name}
+                </h3>
+                <span
+                  className="h-3 w-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: formula.accent }}
+                  aria-hidden
+                />
+              </div>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                Per serving · 2 gummies
+              </p>
+
+              <ul className="mt-6 divide-y divide-black/10 border-y border-black/10">
+                {formula.ingredients.map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex items-baseline justify-between gap-4 py-3"
+                  >
+                    <span className="text-sm font-medium text-gray-800 sm:text-base">
+                      {item.name}
+                    </span>
+                    {item.dose && (
+                      <span className="shrink-0 text-sm font-bold text-gray-900 sm:text-base">
+                        {item.dose}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={`/products/${formula.slug}`}
+                className="mt-6 inline-flex min-h-[44px] w-max items-center text-sm font-semibold text-gray-900 underline-offset-4 hover:underline"
+              >
+                See full label &rarr;
+              </Link>
             </div>
           ))}
         </div>

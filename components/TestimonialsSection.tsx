@@ -2,63 +2,8 @@
 
 import type { Testimonial } from "@/types/supabase";
 
-// Fallback testimonials if DB has fewer than 6
-const FALLBACK_TESTIMONIALS: Testimonial[] = [
-  {
-    id: "f1",
-    customer_name: "Priya Sharma",
-    customer_location: "Mumbai, Maharashtra",
-    text: "I have been taking the Immunity Support gummies for 3 months now and I can genuinely feel the difference. I used to fall sick every season change, but not anymore! Plus they taste amazing.",
-    rating: 5,
-    is_active: true,
-    created_at: "",
-  },
-  {
-    id: "f2",
-    customer_name: "Rahul Mehta",
-    customer_location: "Bangalore, Karnataka",
-    text: "Finally a supplement that does not feel like a chore. The Daily Vitality gummies are part of my morning routine now. More energy throughout the day and my skin has noticeably improved.",
-    rating: 5,
-    is_active: true,
-    created_at: "",
-  },
-  {
-    id: "f3",
-    customer_name: "Ananya Patel",
-    customer_location: "Ahmedabad, Gujarat",
-    text: "Was skeptical at first but these gummies won me over. The ingredients are clean, no artificial junk, and they actually taste like candy. My whole family loves them. Already on my second order!",
-    rating: 4,
-    is_active: true,
-    created_at: "",
-  },
-  {
-    id: "f4",
-    customer_name: "Vikram Singh",
-    customer_location: "Delhi, NCR",
-    text: "As someone who struggles to swallow pills, NutriPanda is a game-changer. The taste is genuinely good, not that fake sweet flavour you get with other brands. Highly recommend the Immunity ones.",
-    rating: 5,
-    is_active: true,
-    created_at: "",
-  },
-  {
-    id: "f5",
-    customer_name: "Sneha Reddy",
-    customer_location: "Hyderabad, Telangana",
-    text: "Bought these for my parents and they absolutely love them. My dad takes the Daily Vitality and my mum takes Immunity. They keep asking me to reorder. Great quality, great brand.",
-    rating: 5,
-    is_active: true,
-    created_at: "",
-  },
-  {
-    id: "f6",
-    customer_name: "Arjun Nair",
-    customer_location: "Kochi, Kerala",
-    text: "The fact that these are plant-based and sugar-free is what sold me. I have been looking for a clean supplement brand in India for ages. NutriPanda nails it. Taste is chef's kiss.",
-    rating: 5,
-    is_active: true,
-    created_at: "",
-  },
-];
+// Only real, verifiable customer reviews belong here. There is deliberately
+// no placeholder list: invented testimonials are misleading to shoppers.
 
 function StarIcon({ filled }: { filled: boolean }) {
   return (
@@ -88,16 +33,7 @@ export default function TestimonialsSection({
 }: {
   testimonials: Testimonial[];
 }) {
-  // Merge DB testimonials with fallbacks to ensure at least 6
-  const allTestimonials =
-    testimonials.length >= 6
-      ? testimonials
-      : [
-          ...testimonials,
-          ...FALLBACK_TESTIMONIALS.filter(
-            (fb) => !testimonials.find((t) => t.customer_name === fb.customer_name),
-          ),
-        ].slice(0, 6);
+  const allTestimonials = testimonials;
 
   if (!allTestimonials.length) return null;
 

@@ -3,14 +3,14 @@ import HeroSection from "@/components/HeroSection";
 import ProductCards from "@/components/ProductCards";
 import BrandSection from "@/components/BrandSection";
 import IngredientsSection from "@/components/IngredientsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
+import PromiseRibbon from "@/components/PromiseRibbon";
+import ProofSection from "@/components/ProofSection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import {
   getFeaturedProducts,
   getComingSoonProducts,
-  getAllTestimonials,
 } from "@/lib/supabase/queries";
 import { FAQS } from "@/lib/faq-data";
 import { buildPageMetadata } from "@/lib/seo";
@@ -18,7 +18,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "NutriPanda | Clean Nutrition Gummies Made in India",
   description:
-    "Discover clean, vegan nutrition gummies made in India with real ingredients, no added sugar, no gelatin, and effective everyday doses.",
+    "Vegan nutrition gummies made in India with declared doses, no added sugar and no gelatin. Every batch is tested by an independent NABL-accredited lab.",
   path: "/",
 });
 
@@ -37,10 +37,9 @@ const faqJsonLd = {
 };
 
 export default async function Home() {
-  const [featured, comingSoon, testimonials] = await Promise.all([
+  const [featured, comingSoon] = await Promise.all([
     getFeaturedProducts(),
     getComingSoonProducts(),
-    getAllTestimonials(),
   ]);
 
   // Best Sellers = live featured products, followed by coming-soon teasers
@@ -61,9 +60,12 @@ export default async function Home() {
       <Navbar />
       <HeroSection />
       <ProductCards products={products} />
-      <BrandSection />
+      <PromiseRibbon />
+      <ProofSection />
       <IngredientsSection />
-      <TestimonialsSection testimonials={testimonials} />
+      <BrandSection />
+      {/* Customer reviews go here once there are real, verifiable ones:
+          render <TestimonialsSection testimonials={await getAllTestimonials()} />. */}
       <FAQSection />
       <ContactSection />
       <Footer />

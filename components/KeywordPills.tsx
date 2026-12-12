@@ -147,8 +147,8 @@ const CARD_SLOTS: { items: { label: string; icon: ReactNode }[] }[] = [
   {
     items: [
       { label: "FSSAI Approved", icon: icons.shieldCheck },
-      { label: "Clinically Tested", icon: icons.flask },
-      { label: "Science-Backed", icon: icons.atom },
+      { label: "Lab Tested Every Batch", icon: icons.flask },
+      { label: "Declared Doses", icon: icons.atom },
       { label: "Made in India", icon: icons.mapPin },
     ],
   },

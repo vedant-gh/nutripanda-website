@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
@@ -48,6 +48,20 @@ export default function ProductHero({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1)
   const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number } | null>(null)
   const { addItem, openCart } = useCartStore()
+  // Sticky mobile Add to Cart bar: shown once the main button scrolls away.
+  const mainCtaRef = useRef<HTMLButtonElement>(null)
+  const [showStickyCta, setShowStickyCta] = useState(false)
+
+  useEffect(() => {
+    const el = mainCtaRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowStickyCta(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const isComingSoon = product.is_coming_soon
   const outOfStock = product.inventory_count <= 0
@@ -275,7 +289,7 @@ export default function ProductHero({ product }: { product: Product }) {
 
             {/* Bullet trust points */}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-              {['Sugar-Free', '100% Vegan', 'FSSAI Compliant'].map((point) => (
+              {['No Added Sugar', '100% Vegan', 'FSSAI Licensed'].map((point) => (
                 <div key={point} className="flex items-center gap-2">
                   <CheckIcon />
                   <span className="text-sm font-medium text-gray-600">{point}</span>
@@ -328,6 +342,7 @@ export default function ProductHero({ product }: { product: Product }) {
                 </div>
 
                 <button
+                  ref={mainCtaRef}
                   type="button"
                   onClick={handleAddToCart}
                   disabled={outOfStock}
@@ -342,11 +357,71 @@ export default function ProductHero({ product }: { product: Product }) {
                   Only {product.inventory_count} left in stock
                 </p>
               )}
+
+              {/* Delivery estimate (from the shipping policy) */}
+              <p className="mt-4 flex items-start gap-2 text-sm text-gray-600">
+                <svg viewBox="0 0 24 24" fill="none" className="mt-0.5 h-4 w-4 shrink-0" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+                <span>
+                  Ships in 1–2 business days, delivered 4–7 business days after dispatch.
+                  Free delivery on prepaid orders.
+                </span>
+              </p>
+
+              {/* Trust strip */}
+              <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {[
+                  { title: 'Lab report on pack', body: 'Scan the QR for your batch' },
+                  { title: 'Doses printed', body: 'Exact mg per serving' },
+                  { title: 'Free replacement', body: 'If it arrives damaged or wrong' },
+                ].map((point) => (
+                  <li key={point.title} className="rounded-xl border border-gray-200 bg-white/70 px-3 py-2.5">
+                    <p className="text-sm font-semibold text-gray-900">{point.title}</p>
+                    <p className="text-xs text-gray-500">{point.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#how-we-test"
+                className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-gray-900 underline-offset-4 hover:underline"
+              >
+                How we test every batch &darr;
+              </a>
             </div>
             )}
           </div>
         </div>
       </div>
+
+      {/* Sticky Add to Cart — mobile only */}
+      {!isComingSoon && !outOfStock && (
+        <div
+          className={`fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 lg:hidden ${
+            showStickyCta ? 'translate-y-0' : 'pointer-events-none translate-y-full'
+          }`}
+          aria-hidden={!showStickyCta}
+        >
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
+              <p className="text-sm text-gray-600">{formatPrice(product.price)}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              tabIndex={showStickyCta ? 0 : -1}
+              className="min-h-[48px] shrink-0 rounded-full bg-[#12BC00] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0fa600] active:scale-[0.98]"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

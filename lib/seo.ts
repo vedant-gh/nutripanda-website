@@ -13,7 +13,7 @@ export const CONTACT_EMAIL = 'contact@nutripanda.in'
 export const TAGLINE = 'Nutrition that fits your lifestyle.'
 
 export const SITE_DESCRIPTION =
-  'NutriPanda makes premium daily-wellness gummies in India — 100% vegan, FSSAI-compliant, and formulated with clinically-researched vitamins and minerals, with no added sugar. Free shipping on prepaid orders and a 30-day satisfaction guarantee.'
+  'NutriPanda makes premium daily-wellness gummies in India — 100% vegan, FSSAI-compliant, and made with declared doses and no added sugar. Every batch is tested by an independent NABL-accredited lab. Free shipping on prepaid orders.'
 
 export const KEYWORDS = [
   'nutrition gummies India',

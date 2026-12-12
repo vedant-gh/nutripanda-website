@@ -1,6 +1,9 @@
 // Home-page FAQ content. Shared by the FAQ UI (FAQSection) and the FAQPage
 // JSON-LD on the home page, so the rendered answers and the structured data
 // never drift apart.
+//
+// Keep every answer true to the pack label, the returns page and the shipping
+// page. These are foods (FSSAI nutraceuticals), not medicines.
 
 export interface FaqItem {
   question: string;
@@ -9,33 +12,43 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    question: "What ingredients are in your gummies?",
+    question: "What is in your gummies?",
     answer:
-      "Our gummies are crafted with premium, clinically researched ingredients including essential vitamins, minerals, and plant-based extracts. Each product page lists the full ingredient breakdown along with nutritional information. We never use artificial colours, flavours, or high-fructose corn syrup.",
+      "Immunity Support has 300 mg of spirulina, 200 mg of giloy and 10 mg of elemental zinc per serving. Skin Support has 99 mg of hyaluronic acid and 100 mg of sea buckthorn extract per serving, plus vitamin C, zinc, rosehip extract, grapeseed extract and silica from bamboo extract. One serving is two gummies. Both are set with fruit pectin and sweetened with monk fruit, and each product page lists the full ingredients.",
+  },
+  {
+    question: "How do I know the doses on the label are real?",
+    answer:
+      "Every batch is tested by an independent NABL-accredited lab. Scan the QR code on your pack and it opens the Certificate of Analysis for that exact batch, so you can compare the lab's numbers with the label yourself.",
   },
   {
     question: "Are your products vegan?",
     answer:
-      "Yes! All NutriPanda gummies are 100% vegan. We use pectin instead of gelatin so our supplements are suitable for vegetarians and vegans alike. They are also gluten-free and made without any major allergens.",
+      "Yes. All NutriPanda gummies are 100% vegan. We use pectin, a fibre from fruit, instead of gelatin, so there are no animal-derived ingredients.",
   },
   {
-    question: "How should I store the supplements?",
+    question: "Do the gummies contain sugar?",
     answer:
-      "Store your gummies in a cool, dry place away from direct sunlight. Keep the bottle tightly sealed after each use. There is no need to refrigerate, but avoid storing them in hot or humid environments as this can cause the gummies to stick together or soften.",
-  },
-  {
-    question: "Do you offer international shipping?",
-    answer:
-      "We currently ship across India with free delivery on all prepaid orders. International shipping is not available at the moment, but we are actively working on expanding to select countries. Sign up for our newsletter to be the first to know when we launch internationally.",
-  },
-  {
-    question: "What is your return policy?",
-    answer:
-      "We offer a 30-day satisfaction guarantee. If you are not happy with your purchase, contact us within 30 days of delivery for a full refund or replacement. The product must be in its original packaging. Opened bottles are eligible for a refund if less than half the gummies have been consumed.",
+      "There is no added sugar. The gummies are sweetened with monk fruit.",
   },
   {
     question: "How many gummies should I take per day?",
     answer:
-      "We recommend 2 gummies per day for adults. Take them at any time, with or without food. For best results, make them part of your daily routine. Do not exceed the recommended dosage. Consult your physician if you are pregnant, nursing, or on medication.",
+      "Two gummies a day for adults. That is one serving. Take them at any time, with or without food, and do not exceed the recommended serving. Check with your doctor first if you are pregnant, nursing or on medication.",
+  },
+  {
+    question: "How long does delivery take?",
+    answer:
+      "Orders are packed within 1 to 2 business days and usually arrive 4 to 7 business days after dispatch. Delivery is free on prepaid orders, and you get a tracking link by email or WhatsApp once your order ships.",
+  },
+  {
+    question: "What if my pack arrives damaged or wrong?",
+    answer:
+      "We replace or refund packs that arrive damaged, are the wrong product, have a manufacturing defect or are past expiry. Record an unboxing video and contact us within 48 hours of delivery. Because these are consumables, we cannot take back opened packs or change-of-mind returns. Full details are on our returns page.",
+  },
+  {
+    question: "How should I store the gummies?",
+    answer:
+      "Keep the pack closed in a cool, dry place away from direct sunlight. There is no need to refrigerate, but heat and humidity can make gummies soft or sticky.",
   },
 ];

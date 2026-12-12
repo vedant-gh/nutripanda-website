@@ -526,7 +526,7 @@ export default function CheckoutPage() {
                 <ul className="space-y-2.5 text-xs text-gray-600 sm:text-sm">
                   {[
                     'Free shipping on prepaid orders',
-                    '30-day satisfaction guarantee',
+                    'Damaged or wrong pack? Free replacement',
                     'Secure payment via Razorpay',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2.5">

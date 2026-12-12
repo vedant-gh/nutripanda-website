@@ -5,6 +5,12 @@ import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
 import type { Product } from "@/types/supabase";
 
+// Black label strip on each product image: the declared hero dose.
+const HIGHLIGHTS: Record<string, string> = {
+  "immunity-support": "10 mg zinc · 300 mg spirulina",
+  "skin-support": "99 mg hyaluronic acid",
+};
+
 function formatPrice(paise: number) {
   return `₹${(paise / 100).toLocaleString("en-IN")}`;
 }
@@ -16,7 +22,7 @@ export default function ProductCards({ products }: { products: Product[] }) {
         {/* Section heading */}
         <div className="mb-10 flex items-end justify-between sm:mb-14">
           <h2 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Best Sellers
+            Shop the gummies
           </h2>
           <Link href="/products" className="hidden text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 sm:block">
             View all &rarr;
@@ -60,13 +66,18 @@ export default function ProductCards({ products }: { products: Product[] }) {
                     src={image}
                     alt={product.name}
                     fill
-                    className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.05] sm:p-4"
+                    className="object-contain p-3 pb-10 transition-transform duration-500 ease-out group-hover:scale-[1.05] sm:p-4 sm:pb-12"
                     sizes="(max-width: 640px) 50vw, 320px"
                   />
+                  {HIGHLIGHTS[product.slug] && !isComingSoon && (
+                    <span className="absolute inset-x-0 bottom-0 z-[5] bg-black px-2 py-1.5 text-center text-[9px] font-semibold uppercase tracking-wider text-white sm:text-[11px]">
+                      {HIGHLIGHTS[product.slug]}
+                    </span>
+                  )}
                   {/* Quick-add — corner button (fades in on hover, always shown on mobile) */}
                   {!isComingSoon && product.inventory_count > 0 && (
                     <div
-                      className="absolute bottom-3 right-3 z-10"
+                      className="absolute bottom-10 right-3 z-10 sm:bottom-12"
                       onClick={(e) => e.preventDefault()}
                     >
                       <AddToCartButton

@@ -92,7 +92,7 @@ export default function Footer() {
                 Free shipping on all prepaid orders
               </span>
               <span className="text-sm text-white/60">
-                30-day satisfaction guarantee
+                Damaged or wrong pack? Free replacement
               </span>
             </nav>
           </div>

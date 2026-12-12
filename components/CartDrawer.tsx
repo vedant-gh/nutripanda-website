@@ -157,6 +157,23 @@ export default function CartDrawer() {
                   </div>
                 ))}
               </div>
+
+              {/* Why buy direct — fills the drawer with reassurance, not filler */}
+              <ul className="mt-6 space-y-3 rounded-2xl bg-[#f7fdf6] p-4">
+                {[
+                  "Lab report for your batch: scan the QR on the pack",
+                  "Free delivery on prepaid orders",
+                  "Damaged or wrong pack? Free replacement",
+                  "Secure payment via Razorpay (UPI, cards, net banking)",
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-2.5 text-xs leading-snug text-gray-700 sm:text-sm">
+                    <svg viewBox="0 0 24 24" fill="none" className="mt-0.5 h-4 w-4 shrink-0" stroke="#12BC00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    {line}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Footer */}
@@ -172,8 +189,8 @@ export default function CartDrawer() {
               >
                 Checkout
               </Link>
-              <p className="mt-2 text-center text-xs text-gray-400">
-                Shipping calculated at checkout
+              <p className="mt-2 text-center text-xs text-gray-500">
+                Free delivery on prepaid orders · Ships in 1–2 business days
               </p>
             </div>
           </>

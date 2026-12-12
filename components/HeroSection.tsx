@@ -10,9 +10,9 @@ import {
 import type { ReactNode } from "react";
 
 const TRUST_BADGES: { label: string; icon: ReactNode }[] = [
-  { label: "Sugar-Free", icon: <LeafIcon className="h-4 w-4 text-[#12BC00]" /> },
+  { label: "No Added Sugar", icon: <LeafIcon className="h-4 w-4 text-[#12BC00]" /> },
   { label: "Vegan", icon: <SproutIcon className="h-4 w-4 text-[#12BC00]" /> },
-  { label: "FSSAI Compliant", icon: <ShieldCheckIcon className="h-4 w-4 text-[#12BC00]" /> },
+  { label: "Lab Tested Every Batch", icon: <ShieldCheckIcon className="h-4 w-4 text-[#12BC00]" /> },
 ];
 
 function CheckIcon() {
@@ -63,28 +63,28 @@ export default function HeroSection() {
           {/* Static badge */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#DCFDCC] px-4 py-1.5">
             <span className="text-xs font-semibold tracking-wide text-gray-800">
-              Made in India
+              Real doses · Made in India
             </span>
           </div>
 
           {/* Headline */}
           <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            Your daily vitamins,
+            The dose on the label
             <br />
-            but they actually
+            is the dose in
             <br />
-            <span className="text-[#12BC00]">taste good.</span>
+            <span className="text-[#12BC00]">the gummy.</span>
           </h1>
 
           {/* Subtitle */}
           <p className="mt-5 max-w-md text-base leading-relaxed text-gray-500 sm:text-lg lg:max-w-lg">
-            Nutrition gummies with real ingredients. No sugar, no
-            gelatin, no compromise.
+            Vegan nutrition gummies with declared doses. Scan the QR on any
+            pack to read its independent lab report.
           </p>
 
           {/* Bullet trust points — desktop only */}
           <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-2 lg:flex">
-            {["100% Vegan", "0 Added Sugar", "FSSAI Compliant"].map(
+            {["100% Vegan", "No Added Sugar", "NABL Lab Tested"].map(
               (point) => (
                 <div key={point} className="flex items-center gap-2">
                   <CheckIcon />
@@ -102,19 +102,19 @@ export default function HeroSection() {
               href="/products"
               className="inline-flex items-center gap-2 rounded-full bg-[#12BC00] px-8 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0fa600] active:scale-[0.98] sm:px-10 sm:text-base"
             >
-              Shop Now
+              Shop Gummies
             </Link>
             <Link
-              href="/about"
+              href="#proof"
               className="inline-flex items-center gap-2 rounded-full border-2 border-gray-900 px-8 py-3 text-sm font-semibold text-gray-900 transition-all hover:bg-gray-900 hover:text-white active:scale-[0.98] sm:px-10 sm:text-base"
             >
-              Our Story
+              See How We Test
             </Link>
           </div>
 
           {/* Mobile: trust pills */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2 lg:hidden">
-            {["Sugar-Free", "Vegan", "FSSAI"].map((tag) => (
+            {["No Added Sugar", "Vegan", "Lab Tested"].map((tag) => (
               <span
                 key={tag}
                 className="inline-flex items-center gap-1 rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium text-gray-600"

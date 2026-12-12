@@ -20,8 +20,11 @@ function initializePostHog(key: string) {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
     person_profiles: 'identified_only',
     capture_pageview: false,
-    capture_pageleave: false,
-    autocapture: false,
+    // Page-leave + click autocapture power heatmaps and scroll depth.
+    // posthog-js never records what is typed into inputs.
+    capture_pageleave: true,
+    autocapture: true,
+    enable_heatmaps: true,
     // Recording is started manually below so it never runs on checkout or
     // order-confirmation pages, where customer details are shown.
     disable_session_recording: true,
