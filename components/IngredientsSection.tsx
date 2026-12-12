@@ -10,15 +10,7 @@ import {
   GrapeIcon,
   FlowerIcon,
   ShieldCheckIcon,
-  BatteryChargingIcon,
   SparklesIcon,
-  BrainIcon,
-  HeartPulseIcon,
-  BoneIcon,
-  LotusIcon,
-  HeartIcon,
-  LeafyGreenIcon,
-  MoonStarIcon,
 } from "@/components/Icons";
 import type { ReactNode } from "react";
 
@@ -49,17 +41,17 @@ const INGREDIENTS: IngredientItem[] = [
   { name: "Ashwagandha", amount: "150mg per gummy", icon: <FlowerIcon className={IC} /> },
 ];
 
+// Only claims the formulas can support (FSSAI: "supports", never "boosts",
+// "cures" or organ-specific benefits like heart, bone, sleep or focus).
 const BENEFITS: BenefitItem[] = [
-  { name: "Boosts Immunity", icon: <ShieldCheckIcon className={BC} /> },
-  { name: "Daily Energy", icon: <BatteryChargingIcon className={BC} /> },
-  { name: "Stronger Hair & Skin", icon: <SparklesIcon className={BC} /> },
-  { name: "Better Focus", icon: <BrainIcon className={BC} /> },
-  { name: "Gut Health", icon: <HeartPulseIcon className={BC} /> },
-  { name: "Bone Strength", icon: <BoneIcon className={BC} /> },
-  { name: "Stress Relief", icon: <LotusIcon className={BC} /> },
-  { name: "Heart Health", icon: <HeartIcon className={BC} /> },
-  { name: "Detox Support", icon: <LeafyGreenIcon className={BC} /> },
-  { name: "Restful Sleep", icon: <MoonStarIcon className={BC} /> },
+  { name: "Immune Support", icon: <ShieldCheckIcon className={BC} /> },
+  { name: "Skin Hydration Support", icon: <SparklesIcon className={BC} /> },
+  { name: "100% Vegan", icon: <SproutIcon className={BC} /> },
+  { name: "No Added Sugar", icon: <LeafIcon className={BC} /> },
+  { name: "No Gelatin", icon: <PlantIcon className={BC} /> },
+  { name: "Lab Tested Every Batch", icon: <ShieldCheckIcon className={BC} /> },
+  { name: "Doses Printed on Pack", icon: <PillIcon className={BC} /> },
+  { name: "Made in India", icon: <SunIcon className={BC} /> },
 ];
 
 export default function IngredientsSection() {
