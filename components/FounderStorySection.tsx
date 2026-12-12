@@ -55,7 +55,7 @@ export default function FounderStorySection() {
         {/* Brand story — centered */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            We started NutriPanda
+            We started NutriPanda{" "}
             <br className="hidden sm:block" />
             because a gummy label didn&apos;t add up.
           </h2>
