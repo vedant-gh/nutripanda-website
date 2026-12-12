@@ -6,6 +6,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ProductHero from '@/components/product-detail/ProductHero'
 import TrackProductView from '@/components/product-detail/TrackProductView'
+import ProductStory from '@/components/product-detail/ProductStory'
+import { getProductContent } from '@/lib/product-content'
 import { getProductBySlug, getAllProducts } from '@/lib/supabase/queries'
 import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils/format'
@@ -322,6 +324,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const allProducts = await getAllProducts()
   const relatedProducts = allProducts.filter((p) => p.id !== product.id)
+  const content = getProductContent(product.slug)
 
   return (
     <div className="min-h-screen bg-white">
@@ -363,6 +366,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      {/* Why, how to take, who it's for, quality proof, FAQs */}
+      {content && <ProductStory productName={product.name} content={content} />}
 
       {/* Trust Badges */}
       {product.trust_badges && product.trust_badges.length > 0 && (

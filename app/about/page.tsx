@@ -2,21 +2,81 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { buildPageMetadata } from '@/lib/seo'
+import { SITE_URL, absoluteUrl, buildPageMetadata } from '@/lib/seo'
+import { QUALITY_FACTS } from '@/lib/product-content'
 
 export const metadata = buildPageMetadata({
-  title: 'About Us | NutriPanda',
+  title: 'Our Story: Why NutriPanda Exists | NutriPanda',
   description:
-    'Learn about NutriPanda, our story, mission, and commitment to making nutrition fun, clean, and accessible for every Indian.',
+    'Founded in 2025 by microbiologist Vedant Rinwa to end "angel dusting" in Indian supplements: real label doses, NABL lab-tested batches and a QR-linked CoA on every pack.',
   path: '/about',
 })
+
+/**
+ * Founder details. Only `name` and `role` are confirmed and public today.
+ * Fill in `photo` (path under /public) and `bio` when ready; the page shows
+ * them only when they are set, so nothing half-written ever goes live.
+ */
+const FOUNDER: {
+  name: string
+  role: string
+  photo: string | null
+  bio: string[]
+} = {
+  name: 'Vedant Rinwa',
+  role: 'Founder',
+  photo: null,
+  bio: [
+    'A microbiologist by training. Before starting NutriPanda in 2025, Vedant interned at DRDO and IIT Jodhpur and completed an industrial internship.',
+  ],
+}
+
+function AboutJsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${SITE_URL}/about#webpage`,
+    url: absoluteUrl('/about'),
+    name: 'Our Story: Why NutriPanda Exists',
+    about: { '@id': `${SITE_URL}/#organization` },
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      foundingDate: '2025',
+      foundingLocation: {
+        '@type': 'Place',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Jaipur',
+          addressRegion: 'Rajasthan',
+          addressCountry: 'IN',
+        },
+      },
+      founder: {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/about#founder`,
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.role,
+        knowsAbout: ['Microbiology', 'Nutritional supplements'],
+        worksFor: { '@id': `${SITE_URL}/#organization` },
+        ...(FOUNDER.photo ? { image: absoluteUrl(FOUNDER.photo) } : {}),
+      },
+    },
+  }
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    />
+  )
+}
 
 const VALUES = [
   {
     number: '01',
     title: 'Clean Ingredients',
     description:
-      'No artificial colours, no gelatin, no high-fructose corn syrup. Just real, researched ingredients your body can actually use.',
+      'No gelatin and no added sugar. Every active ingredient is listed with its amount per serving.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
         <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
@@ -67,7 +127,7 @@ const STATS = [
   { value: '0g', label: 'Added sugar' },
   { value: '100%', label: 'Vegan formulas' },
   { value: 'FSSAI', label: 'Certified facility' },
-  { value: '30 day', label: 'Happiness guarantee' },
+  { value: 'Every', label: 'Batch lab tested' },
 ]
 
 function CheckIcon() {
@@ -89,6 +149,7 @@ function CheckIcon() {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
+      <AboutJsonLd />
       <Navbar />
       <main>
         {/* Hero — panda drops in from the top-left, copy sits at the bottom */}
@@ -168,23 +229,52 @@ export default function AboutPage() {
               </span>
             </div>
             <h2 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              From a counter full of pills to a jar of gummies
+              Why NutriPanda exists
             </h2>
 
             <div className="mt-8 space-y-5 text-base leading-relaxed text-gray-600 sm:text-lg">
               <p>
-                It started with staring at a pile of tablets and capsules every morning,
-                wondering why something so essential had to be so unpleasant. We knew there
-                had to be a better way.
+                NutriPanda started in 2025 with a jar of multivitamin gummies.
+                {' '}{FOUNDER.name}&apos;s little sister was eating them, and Vedant, a
+                microbiologist, turned the jar around to read the label. The ingredient list
+                did not match the nutrition chart.
               </p>
               <p>
-                After months of research, countless formulations, and one too many taste
-                tests, NutriPanda was born. We set out to create gummies that deliver real,
-                science-backed nutrition in a format people actually enjoy.
+                Other brands were no better. Label after label listed a long line of
+                ingredients, each one at an amount too small to do anything. The industry
+                calls it &ldquo;angel dusting&rdquo;: a pinch of a famous ingredient so the
+                name can go on the front of the pack. You pay for the label, not the dose.
+              </p>
+              <p>
+                So NutriPanda was built to do the opposite: put real, clinically relevant
+                amounts on the label, then prove they are in the pack. And put them in a
+                gummy, because the best supplement is the one you actually keep taking.
+              </p>
+              <p>
+                You can see it in the formulas. Skin Support carries 99&nbsp;mg of
+                hyaluronic acid, where many beauty gummies use around 5&nbsp;mg, plus
+                100&nbsp;mg of sea buckthorn extract. Immunity Support states its
+                spirulina, giloy and elemental zinc to the milligram. Both are sweetened with
+                monk fruit instead of added sugar and set with fruit pectin instead of
+                gelatin. Gelatin is made from animals; pectin comes from fruit, which keeps
+                every NutriPanda gummy 100% vegan.
               </p>
             </div>
 
-            {/* Pull quote */}
+            <h3 className="font-heading mt-12 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+              Building it
+            </h3>
+            <div className="mt-4 space-y-5 text-base leading-relaxed text-gray-600 sm:text-lg">
+              <p>
+                Manufacturing came first: finding a GMP-certified facility that could fit
+                real doses into a gummy without cutting corners. Then came the packaging.
+                Every supplement on the shelf looked like a medicine, sold in the same kind
+                of bottle. NutriPanda&apos;s hexagonal packs were designed to look like
+                something you would want on your desk, not in a medicine cabinet.
+              </p>
+            </div>
+
+            {/* Pull quote: the brand's own rule */}
             <blockquote className="my-12 rounded-2xl border border-[#DCFDCC] bg-[#f7fdf6] px-6 py-8 sm:px-10 sm:py-10">
               <svg
                 width="32"
@@ -202,17 +292,64 @@ export default function AboutPage() {
                 <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
               </svg>
               <p className="font-heading text-xl leading-relaxed text-gray-900 sm:text-2xl">
-                &ldquo;If it tastes bad, people stop taking it.
-                That&apos;s the problem we&apos;re solving.&rdquo;
+                &ldquo;If it&apos;s not clean, it&apos;s not NutriPanda.&rdquo;
+              </p>
+              <p className="mt-3 text-sm font-semibold uppercase tracking-wider text-gray-500">
+                The rule every formula has to pass
               </p>
             </blockquote>
 
-            <div className="space-y-5 text-base leading-relaxed text-gray-600 sm:text-lg">
-              <p>
-                Every gummy is made in India, in FSSAI-certified facilities, with
-                ingredients sourced for purity and potency. No artificial colours, no
-                gelatin, no compromises.
-              </p>
+            <h3 className="font-heading text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+              Every dose. Verified.
+            </h3>
+            <p className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">
+              Saying &ldquo;clean&rdquo; is easy. So we made it checkable:
+            </p>
+            <ul className="mt-6 space-y-4">
+              {QUALITY_FACTS.points.map((point) => (
+                <li key={point.title} className="flex gap-3">
+                  <span className="mt-1.5">
+                    <CheckIcon />
+                  </span>
+                  <span className="text-base leading-relaxed text-gray-600 sm:text-lg">
+                    <strong className="text-gray-900">{point.title}.</strong> {point.body}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-base leading-relaxed text-gray-600 sm:text-lg">
+              We also sell only on nutripanda.in, with no marketplaces in between, so every
+              pack ships straight from us.
+            </p>
+
+            {/* Founder card */}
+            <div
+              id="founder"
+              className="mt-12 flex flex-col gap-6 rounded-3xl border border-gray-100 bg-[#fafafa] p-6 sm:flex-row sm:items-center sm:p-8"
+            >
+              {FOUNDER.photo && (
+                <Image
+                  src={FOUNDER.photo}
+                  alt={`${FOUNDER.name}, ${FOUNDER.role} of NutriPanda`}
+                  width={160}
+                  height={160}
+                  className="h-28 w-28 shrink-0 rounded-full object-cover sm:h-32 sm:w-32"
+                />
+              )}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  Founded by
+                </p>
+                <p className="font-heading mt-1 text-2xl font-bold text-gray-900">
+                  {FOUNDER.name}
+                </p>
+                <p className="text-sm text-gray-600">{FOUNDER.role}, NutriPanda · Jaipur</p>
+                {FOUNDER.bio.map((line) => (
+                  <p key={line} className="mt-3 text-base leading-relaxed text-gray-600">
+                    {line}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -330,7 +467,6 @@ export default function AboutPage() {
                   {[
                     'FSSAI-certified manufacturing',
                     'Third-party lab tested batches',
-                    'Cold-chain ready packaging',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2.5">
                       <CheckIcon />
@@ -386,7 +522,7 @@ export default function AboutPage() {
               Ready to try NutriPanda?
             </h2>
             <p className="mt-4 text-base text-gray-500 sm:text-lg">
-              Join hundreds of Indians who&apos;ve made gummies part of their daily routine.
+              Real doses, lab-tested batches and a gummy you&apos;ll look forward to.
             </p>
             <Link
               href="/products"
