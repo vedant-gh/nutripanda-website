@@ -68,16 +68,13 @@ export default function IngredientsSection() {
         </p>
       </div>
 
-      {/* Row 1 — Ingredients (scrolls left) */}
-      <div className="relative mb-4 sm:mb-5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24" />
-
-        <div className="flex animate-marquee">
-          {[...INGREDIENTS, ...INGREDIENTS].map((item, i) => (
+      {/* Ingredients — static, wrapped so every pill can be read */}
+      <div className="mx-auto max-w-5xl px-4">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+          {INGREDIENTS.map((item) => (
             <div
-              key={`ing-${i}`}
-              className="mx-2 flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-black px-5 py-3 sm:mx-3 sm:px-6 sm:py-3.5"
+              key={item.name}
+              className="flex items-center gap-3 rounded-full border border-gray-200 bg-black px-4 py-2.5 sm:px-6 sm:py-3.5"
             >
               <span className="flex shrink-0 items-center justify-center">
                 {item.icon}
@@ -93,18 +90,13 @@ export default function IngredientsSection() {
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Row 2 — Health Benefits (scrolls right) */}
-      <div className="relative">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24" />
-
-        <div className="flex animate-marquee-reverse">
-          {[...BENEFITS, ...BENEFITS].map((item, i) => (
+        {/* Claims */}
+        <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-3">
+          {BENEFITS.map((item) => (
             <div
-              key={`ben-${i}`}
-              className="mx-2 flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-black px-5 py-3 sm:mx-3 sm:px-6 sm:py-3.5"
+              key={item.name}
+              className="flex items-center gap-2.5 rounded-full border border-gray-200 bg-black px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3.5"
             >
               <span className="flex shrink-0 items-center justify-center">
                 {item.icon}
