@@ -3,14 +3,13 @@ import HeroSection from "@/components/HeroSection";
 import ProductCards from "@/components/ProductCards";
 import BrandSection from "@/components/BrandSection";
 import IngredientsSection from "@/components/IngredientsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
+import FounderStorySection from "@/components/FounderStorySection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import {
   getFeaturedProducts,
   getComingSoonProducts,
-  getAllTestimonials,
 } from "@/lib/supabase/queries";
 import { FAQS } from "@/lib/faq-data";
 import { buildPageMetadata } from "@/lib/seo";
@@ -37,10 +36,9 @@ const faqJsonLd = {
 };
 
 export default async function Home() {
-  const [featured, comingSoon, testimonials] = await Promise.all([
+  const [featured, comingSoon] = await Promise.all([
     getFeaturedProducts(),
     getComingSoonProducts(),
-    getAllTestimonials(),
   ]);
 
   // Best Sellers = live featured products, followed by coming-soon teasers
@@ -63,7 +61,7 @@ export default async function Home() {
       <ProductCards products={products} />
       <BrandSection />
       <IngredientsSection />
-      <TestimonialsSection testimonials={testimonials} />
+      <FounderStorySection />
       <FAQSection />
       <ContactSection />
       <Footer />
