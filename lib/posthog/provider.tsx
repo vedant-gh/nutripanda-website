@@ -22,7 +22,12 @@ function initializePostHog(key: string) {
     capture_pageview: false,
     capture_pageleave: false,
     autocapture: false,
+    // Recording is started manually below so it never runs on checkout or
+    // order-confirmation pages, where customer details are shown.
     disable_session_recording: true,
+    session_recording: {
+      maskAllInputs: true,
+    },
   })
   initialized = true
 }
@@ -31,8 +36,12 @@ function SafePageView({ apiKey }: { apiKey: string }) {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (isSensitivePath(pathname)) return
+    if (isSensitivePath(pathname)) {
+      if (initialized) posthog.stopSessionRecording()
+      return
+    }
     initializePostHog(apiKey)
+    posthog.startSessionRecording()
     posthog.capture('$pageview', {
       $current_url: `${window.location.origin}${pathname}`,
     })
