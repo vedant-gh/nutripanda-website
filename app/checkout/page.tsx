@@ -507,12 +507,12 @@ export default function CheckoutPage() {
                         placeholder="Enter coupon code"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                        className="flex-1 rounded-xl border border-[#121212]/40 bg-white px-4 py-2.5 text-sm text-[#121212] placeholder:text-[#666] focus:border-[#121212] focus:outline-none focus:ring-1 focus:ring-[#121212]"
+                        className="min-w-0 flex-1 rounded-full border border-[#121212]/40 bg-white px-4 py-2.5 text-sm text-[#121212] placeholder:text-[#666] focus:border-[#121212] focus:outline-none focus:ring-1 focus:ring-[#121212]"
                       />
                       <button
                         onClick={() => handleApplyCoupon()}
                         disabled={couponLoading || !couponInput.trim()}
-                        className="min-h-[44px] rounded-full bg-[#121212] px-5 text-sm font-bold uppercase tracking-[0.06em] text-[#c8f25a] transition-opacity hover:opacity-90 disabled:opacity-50"
+                        className="min-h-[44px] shrink-0 rounded-full bg-[#121212] px-5 text-sm font-bold uppercase tracking-[0.06em] text-[#c8f25a] transition-opacity hover:opacity-90 disabled:opacity-50"
                       >
                         {couponLoading ? '...' : 'Apply'}
                       </button>

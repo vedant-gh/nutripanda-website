@@ -246,7 +246,7 @@ export default function AboutPage() {
                 name can go on the front of the pack. You pay for the label, not the dose.
               </p>
               <p>
-                So NutriPanda was built to do the opposite: put real, clinically relevant
+                So NutriPanda was built to do the opposite: put real, meaningful
                 amounts on the label, then prove they are in the pack. And put them in a
                 gummy, because the best supplement is the one you actually keep taking.
               </p>
