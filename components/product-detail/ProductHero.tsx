@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
-import { productExtras } from '@/components/home/product-extras'
+import { productExtras, formatRupees } from '@/components/home/product-extras'
 import { trackAddToCart } from '@/lib/posthog/events'
 import { getActivePublicCoupon } from '@/lib/utils/coupons'
 import Image from 'next/image'
@@ -66,14 +66,14 @@ export default function ProductHero({ product }: { product: Product }) {
 
   // Show the sticky phone bar once the main Add to Cart has scrolled away.
   useEffect(() => {
-    const el = buyRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(
-      ([entry]) => setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-      { threshold: 0 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
+    function onScroll() {
+      const el = buyRef.current
+      if (!el) return
+      setShowSticky(el.getBoundingClientRect().bottom < 0)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   function handleAddToCart(qty = quantity) {
@@ -206,7 +206,7 @@ export default function ProductHero({ product }: { product: Product }) {
 
           {product.price > 0 && (
             <div className="mt-5 flex flex-wrap items-baseline gap-3">
-              <span className="np-num text-[34px] leading-none">{formatPrice(product.price)}</span>
+              <span className="np-num text-[34px] leading-none">{formatRupees(product.price)}</span>
               {hasDiscount && (
                 <span className="text-[17px] text-[#666] line-through">{formatPrice(product.compare_at_price!)}</span>
               )}
@@ -320,7 +320,7 @@ export default function ProductHero({ product }: { product: Product }) {
           <div className="mx-auto flex max-w-[640px] items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-bold uppercase">{product.name}</p>
-              <p className="np-num text-[20px] leading-tight">{formatPrice(product.price)}</p>
+              <p className="np-num text-[20px] leading-tight">{formatRupees(product.price)}</p>
             </div>
             <button
               type="button"

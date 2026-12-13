@@ -177,7 +177,7 @@ export default async function BlogPostPage({
         )}
 
         {/* Title */}
-        <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
+        <h1 className="np-display text-[34px] sm:text-[48px] lg:text-[56px]">
           {post.title}
         </h1>
 

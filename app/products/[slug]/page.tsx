@@ -17,58 +17,6 @@ import type { Product, Ingredient } from '@/types/supabase'
 // Always render from the live database so product/status changes show immediately.
 export const dynamic = 'force-dynamic'
 
-// ── Trust badge icons (inline SVG) ──
-
-const BADGE_ICONS: Record<string, { label: string; icon: React.ReactNode }> = {
-  FSSAI: {
-    label: 'FSSAI Certified',
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="M9 12l2 2 4-4" />
-      </svg>
-    ),
-  },
-  NoSugar: {
-    label: 'No Added Sugar',
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-      </svg>
-    ),
-  },
-  TransFatFree: {
-    label: 'Trans Fat Free',
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
-        <polyline points="22 4 12 14.01 9 11.01" />
-      </svg>
-    ),
-  },
-  AntioxidantRich: {
-    label: 'Antioxidant Rich',
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-        <path d="M2 17l10 5 10-5" />
-        <path d="M2 12l10 5 10-5" />
-      </svg>
-    ),
-  },
-  Vegetarian: {
-    label: '100% Vegan',
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 8c.7-1 1-2.2 1-3.5C18 2 16 0 16 0s-2 2-2 4.5c0 1.3.3 2.5 1 3.5" />
-        <path d="M12 19c-4.4 0-8-1.8-8-4V9c0 2.2 3.6 4 8 4s8-1.8 8-4v6c0 2.2-3.6 4-8 4z" />
-        <path d="M12 13c4.4 0 8-1.8 8-4s-3.6-4-8-4-8 1.8-8 4 3.6 4 8 4z" />
-      </svg>
-    ),
-  },
-}
-
 // ── SEO Metadata ──
 
 interface PageProps {
@@ -125,32 +73,6 @@ function IngredientsSection({
           <p className="text-[15px] leading-relaxed text-[#3d3d3d]">{ing.description}</p>
         </div>
       ))}
-    </div>
-  )
-}
-
-function TrustBadgesRow({
-  badges,
-  colorTheme,
-}: {
-  badges: string[]
-  colorTheme: string | null
-}) {
-  void colorTheme
-  return (
-    <div className="flex flex-wrap justify-center gap-8 sm:gap-12">
-      {badges.map((badge) => {
-        const config = BADGE_ICONS[badge]
-        if (!config) return null
-        return (
-          <div key={badge} className="flex flex-col items-center gap-2">
-            <div className="text-[#12BC00]">{config.icon}</div>
-            <span className="text-center text-[13px] font-semibold">
-              {config.label}
-            </span>
-          </div>
-        )
-      })}
     </div>
   )
 }
@@ -331,20 +253,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
       {/* Why, how to take, who it's for, quality proof, FAQs */}
       {content && <ProductStory productName={product.name} content={content} />}
 
-      {/* Trust Badges */}
-      {product.trust_badges && product.trust_badges.length > 0 && (
-        <section className="px-4 py-14 sm:px-6">
-          <div className="mx-auto max-w-[1280px]">
-            <h2 className="np-display mb-8 text-center text-[36px] sm:text-[48px]">
-              Quality you can <em>check</em>
-            </h2>
-            <TrustBadgesRow
-              badges={product.trust_badges}
-              colorTheme={product.color_theme}
-            />
-          </div>
-        </section>
-      )}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

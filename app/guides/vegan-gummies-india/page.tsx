@@ -188,7 +188,7 @@ export default function VeganGummiesGuidePage() {
                 Buyer&apos;s guide
               </span>
             </div>
-            <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
+            <h1 className="np-display text-[36px] sm:text-[52px] lg:text-[64px]">
               Vegan gummies in India: how to choose one that is actually vegan
             </h1>
             <p className="mt-4 text-sm text-[#555]">
