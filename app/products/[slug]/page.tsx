@@ -17,26 +17,6 @@ import type { Product, Ingredient } from '@/types/supabase'
 // Always render from the live database so product/status changes show immediately.
 export const dynamic = 'force-dynamic'
 
-// ── Color maps ──
-
-const BG_MAP: Record<string, string> = {
-  orange: 'bg-product-orange',
-  green: 'bg-product-green',
-  purple: 'bg-product-purple',
-  yellow: 'bg-product-yellow',
-  pink: 'bg-product-pink',
-  blue: 'bg-product-blue',
-}
-
-const TEXT_MAP: Record<string, string> = {
-  orange: 'text-product-orange',
-  green: 'text-product-green',
-  purple: 'text-product-purple',
-  yellow: 'text-product-yellow',
-  pink: 'text-product-pink',
-  blue: 'text-product-blue',
-}
-
 // ── Trust badge icons (inline SVG) ──
 
 const BADGE_ICONS: Record<string, { label: string; icon: React.ReactNode }> = {
@@ -130,25 +110,19 @@ function IngredientsSection({
   ingredients: Ingredient[]
   colorTheme: string | null
 }) {
-  const textColor = TEXT_MAP[colorTheme ?? ''] ?? 'text-brand-green'
-
+  void colorTheme
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {ingredients.map((ing, i) => (
-        <div
-          key={i}
-          className="rounded-2xl border border-gray-200 bg-white p-5 transition-shadow hover:shadow-md"
-        >
-          <div className="flex items-baseline gap-2">
-            <h4 className="text-base font-bold text-gray-900">{ing.name}</h4>
-            {ing.amount && (
-              <span className={`text-sm font-semibold ${textColor}`}>
-                {ing.amount}
-                {ing.unit}
-              </span>
-            )}
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-gray-600">{ing.description}</p>
+        <div key={i} className="flex flex-col gap-2 rounded-lg border-[1.5px] border-[#121212] bg-white p-5">
+          {ing.amount && (
+            <span className="np-num text-[28px] leading-none">
+              {ing.amount}
+              {ing.unit}
+            </span>
+          )}
+          <h3 className="text-[17px] font-extrabold uppercase tracking-[0.02em]">{ing.name}</h3>
+          <p className="text-[15px] leading-relaxed text-[#3d3d3d]">{ing.description}</p>
         </div>
       ))}
     </div>
@@ -162,17 +136,16 @@ function TrustBadgesRow({
   badges: string[]
   colorTheme: string | null
 }) {
-  const textColor = TEXT_MAP[colorTheme ?? ''] ?? 'text-brand-green'
-
+  void colorTheme
   return (
-    <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
+    <div className="flex flex-wrap justify-center gap-8 sm:gap-12">
       {badges.map((badge) => {
         const config = BADGE_ICONS[badge]
         if (!config) return null
         return (
           <div key={badge} className="flex flex-col items-center gap-2">
-            <div className={`${textColor}`}>{config.icon}</div>
-            <span className="text-xs font-medium text-gray-600 text-center">
+            <div className="text-[#12BC00]">{config.icon}</div>
+            <span className="text-center text-[13px] font-semibold">
               {config.label}
             </span>
           </div>
@@ -183,54 +156,38 @@ function TrustBadgesRow({
 }
 
 function RelatedProductCard({ product }: { product: Product }) {
-  const url = product.images?.[0]
+  const url = getProductGallery(product)[0] ?? product.images?.[0]
   const hasImage = !!url && !url.includes('placehold.co')
-  const dot = BG_MAP[product.color_theme ?? ''] ?? 'bg-brand-green'
-
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-[#f3f3f3] pb-5 transition-shadow hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-white"
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-white">
-        {hasImage ? (
+      <div className="relative aspect-square w-full overflow-hidden bg-[#f6f4ee]">
+        {hasImage && (
           <Image
             src={url!}
             alt={product.name}
             fill
-            className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.05] sm:p-4"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            sizes="(max-width: 640px) 100vw, 400px"
           />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className={`flex h-10 w-10 items-center justify-center rounded-full ${dot} text-white`}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <polyline points="21 15 16 10 5 21" />
-              </svg>
-            </span>
-          </div>
+        )}
+        {product.is_coming_soon && (
+          <span className="absolute left-3 top-3 rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#fff8e7]">Coming soon</span>
         )}
       </div>
-      <div className="mt-3 px-4 sm:mt-4 sm:px-5">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-900 sm:text-sm">
-          {product.name}
-        </h3>
+      <div className="flex flex-1 flex-col gap-1.5 p-5">
+        <h3 className="text-[19px] font-extrabold uppercase leading-tight">{product.name}</h3>
         {product.short_description && (
-          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-gray-500 sm:text-xs">
-            {product.short_description}
-          </p>
+          <p className="line-clamp-2 text-[14px] leading-relaxed text-[#3d3d3d]">{product.short_description}</p>
         )}
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-sm font-semibold text-gray-900 sm:text-base">
-            {formatPrice(product.price)}
-          </span>
-          {product.compare_at_price && (
-            <span className="text-xs text-gray-400 line-through">
-              {formatPrice(product.compare_at_price)}
-            </span>
+        <div className="mt-auto flex items-baseline gap-2 pt-2">
+          <span className="np-num text-[22px]">{formatPrice(product.price)}</span>
+          {product.compare_at_price && product.compare_at_price > product.price && (
+            <span className="text-[14px] text-[#666] line-through">{formatPrice(product.compare_at_price)}</span>
           )}
+          <span className="ml-auto text-[13px] font-extrabold uppercase tracking-[0.08em] underline underline-offset-4">View</span>
         </div>
       </div>
     </Link>
@@ -330,7 +287,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const content = getProductContent(product.slug)
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
       <ProductJsonLd product={product} />
       <TrackProductView
         productId={product.id}
@@ -342,13 +299,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
       <Navbar />
 
       {/* Breadcrumbs */}
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs text-gray-400 sm:text-sm">
-          <Link href="/" className="hover:text-gray-600 transition-colors">Home</Link>
-          <span className="mx-2">/</span>
-          <Link href="/products" className="hover:text-gray-600 transition-colors">Products</Link>
-          <span className="mx-2">/</span>
-          <span className="text-gray-700">{product.name}</span>
+      <div className="mx-auto max-w-[1280px] px-4 py-4 sm:px-6">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-[#555]">
+          <Link href="/" className="hover:underline">Home</Link>
+          <span className="mx-2" aria-hidden>/</span>
+          <Link href="/products" className="hover:underline">Shop</Link>
+          <span className="mx-2" aria-hidden>/</span>
+          <span className="font-semibold text-[#121212]">{product.name}</span>
         </nav>
       </div>
 
@@ -357,11 +314,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       {/* Ingredients */}
       {product.ingredients && product.ingredients.length > 0 && (
-        <section className="bg-gray-50 py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading mb-8 text-3xl font-bold text-gray-900 sm:text-4xl">
-              Key Ingredients
+        <section id="ingredients" className="scroll-mt-20 border-t-[1.5px] border-[#121212] bg-[#fff1cf] px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-[1280px]">
+            <h2 className="np-display mb-8 text-[40px] sm:text-[60px]">
+              What&apos;s <em>inside</em>
             </h2>
+            <p className="-mt-4 mb-8 text-[15px] text-[#3d3d3d]">Every dose per serving, exactly as printed on the pack.</p>
             <IngredientsSection
               ingredients={product.ingredients}
               colorTheme={product.color_theme}
@@ -375,10 +333,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       {/* Trust Badges */}
       {product.trust_badges && product.trust_badges.length > 0 && (
-        <section className="bg-white py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading mb-8 text-center text-3xl font-bold text-gray-900 sm:text-4xl">
-              Quality You Can Trust
+        <section className="px-4 py-14 sm:px-6">
+          <div className="mx-auto max-w-[1280px]">
+            <h2 className="np-display mb-8 text-center text-[36px] sm:text-[48px]">
+              Quality you can <em>check</em>
             </h2>
             <TrustBadgesRow
               badges={product.trust_badges}
@@ -390,10 +348,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="bg-gray-50 py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading mb-8 text-3xl font-bold text-gray-900 sm:text-4xl">
-              More from NutriPanda
+        <section className="border-t-[1.5px] border-[#121212] px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-[1280px]">
+            <h2 className="np-display mb-8 text-[40px] sm:text-[60px]">
+              Pair it <em>with</em>
             </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedProducts.slice(0, 3).map((p) => (

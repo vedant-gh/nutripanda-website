@@ -26,8 +26,8 @@ export default function AnnouncementBar() {
     () => false
   )
 
-  // The redesigned homepage has its own offer ticker.
-  if (pathname === '/' || !coupon || dismissed) return null
+  // The redesigned header carries the offer ticker on every page.
+  if (pathname || !coupon || dismissed) return null
 
   async function copyCode() {
     try {

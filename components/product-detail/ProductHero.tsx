@@ -1,21 +1,16 @@
 'use client'
 
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import Link from 'next/link'
+import { productExtras } from '@/components/home/product-extras'
+import { trackAddToCart } from '@/lib/posthog/events'
+import { getActivePublicCoupon } from '@/lib/utils/coupons'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
 import type { Product } from '@/types/supabase'
 import toast from 'react-hot-toast'
 import { Minus, Plus } from 'lucide-react'
-
-const TINT_MAP: Record<string, string> = {
-  orange: 'from-orange-50 via-white to-orange-50/40',
-  green: 'from-green-50 via-white to-green-50/40',
-  purple: 'from-purple-50 via-white to-purple-50/40',
-  yellow: 'from-yellow-50 via-white to-yellow-50/40',
-  pink: 'from-pink-50 via-white to-pink-50/40',
-  blue: 'from-blue-50 via-white to-blue-50/40',
-}
 
 const ACCENT_BG: Record<string, string> = {
   orange: 'bg-product-orange',
@@ -51,7 +46,6 @@ export default function ProductHero({ product }: { product: Product }) {
 
   const isComingSoon = product.is_coming_soon
   const outOfStock = product.inventory_count <= 0
-  const tint = TINT_MAP[product.color_theme ?? ''] ?? 'from-gray-50 via-white to-gray-50/40'
   const accentBg = ACCENT_BG[product.color_theme ?? ''] ?? 'bg-brand-green'
   const url = images[selectedImage]
   const hasImage = !!url && !url.includes('placehold.co')
@@ -65,11 +59,35 @@ export default function ProductHero({ product }: { product: Product }) {
   const gummiesPerPack =
     servingsPerContainer && perServing ? servingsPerContainer * perServing : null
 
-  function handleAddToCart() {
+  const extras = productExtras(product)
+  const coupon = getActivePublicCoupon()
+  const buyRef = useRef<HTMLDivElement>(null)
+  const [showSticky, setShowSticky] = useState(false)
+
+  // Show the sticky phone bar once the main Add to Cart has scrolled away.
+  useEffect(() => {
+    const el = buyRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(
+      ([entry]) => setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  function handleAddToCart(qty = quantity) {
     if (outOfStock) return
-    addItem(product, quantity)
+    addItem(product, qty)
     openCart()
     toast.success(`${product.name} added to cart`)
+    trackAddToCart({
+      product_id: product.id,
+      product_name: product.name,
+      price: product.price,
+      quantity: qty,
+      color_theme: product.color_theme,
+    })
   }
 
   // Track cursor as % of the frame so we can zoom into that point on hover.
@@ -89,264 +107,232 @@ export default function ProductHero({ product }: { product: Product }) {
   }
 
   return (
-    <section className={`bg-gradient-to-br ${tint}`}>
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Image gallery */}
-          <div>
-            <div
-              className={`relative aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-[#f6f4ee] ${
-                hasImage ? 'cursor-zoom-in' : ''
-              }`}
-              onMouseMove={hasImage ? handleZoomMove : undefined}
-              onMouseLeave={() => setZoomOrigin(null)}
-            >
-              {hasImage ? (
-                <Image
-                  src={url!}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition-transform duration-200 ease-out"
-                  style={{
-                    transform: zoomOrigin ? 'scale(2.2)' : 'scale(1)',
-                    transformOrigin: zoomOrigin
-                      ? `${zoomOrigin.x}% ${zoomOrigin.y}%`
-                      : 'center',
-                  }}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center">
-                  <span className={`flex h-16 w-16 items-center justify-center rounded-full ${accentBg} text-white shadow-sm`}>
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                      <circle cx="8.5" cy="8.5" r="1.5" />
-                      <polyline points="21 15 16 10 5 21" />
-                    </svg>
-                  </span>
-                </div>
+    <section className="px-4 pb-14 pt-2 sm:px-6 sm:pb-20">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+        {/* Gallery */}
+        <div className="min-w-0">
+          <div
+            className={`relative aspect-square overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#f6f4ee] ${hasImage ? 'cursor-zoom-in' : ''}`}
+            onMouseMove={hasImage ? handleZoomMove : undefined}
+            onMouseLeave={() => setZoomOrigin(null)}
+          >
+            {hasImage ? (
+              <Image
+                src={url!}
+                alt={`${product.name}, image ${selectedImage + 1} of ${images.length}`}
+                fill
+                className="object-cover transition-transform duration-200 ease-out"
+                style={{
+                  transform: zoomOrigin ? 'scale(2.2)' : 'scale(1)',
+                  transformOrigin: zoomOrigin ? `${zoomOrigin.x}% ${zoomOrigin.y}%` : 'center',
+                }}
+                sizes="(max-width: 1024px) 100vw, 620px"
+                priority
+              />
+            ) : (
+              <div className={`flex h-full w-full items-center justify-center ${accentBg}`} />
+            )}
+            <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+              {isComingSoon && (
+                <span className="rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#fff8e7]">Coming soon</span>
               )}
-              <div className="absolute left-4 top-4 flex flex-col items-start gap-1.5">
-                {isComingSoon && (
-                  <span className={`rounded-full ${accentBg} px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white`}>
-                    Coming Soon
-                  </span>
-                )}
-                {!isComingSoon && hasDiscount && (
-                  <span className="rounded-full bg-gray-900 px-3 py-1 text-xs font-semibold tracking-wide text-white">
-                    {Math.round(
-                      ((product.compare_at_price! - product.price) /
-                        product.compare_at_price!) *
-                        100,
-                    )}
-                    % OFF
-                  </span>
-                )}
-                {!isComingSoon && outOfStock && (
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-wide text-gray-900 ring-1 ring-gray-200">
-                    Out of stock
-                  </span>
-                )}
-              </div>
-
-              {hasImage && images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => goToImage(-1)}
-                    onMouseMove={(e) => e.stopPropagation()}
-                    aria-label="Previous image"
-                    className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-gray-700 ring-1 ring-gray-200 transition-colors hover:bg-gray-50 sm:left-3"
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                      <path d="m15 18-6-6 6-6" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToImage(1)}
-                    onMouseMove={(e) => e.stopPropagation()}
-                    aria-label="Next image"
-                    className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-gray-700 ring-1 ring-gray-200 transition-colors hover:bg-gray-50 sm:right-3"
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
-                  </button>
-                  <span className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 rounded-full bg-gray-900/70 px-2.5 py-0.5 text-[11px] font-medium text-white sm:bottom-3">
-                    {selectedImage + 1} / {images.length}
-                  </span>
-                </>
+              {!isComingSoon && hasDiscount && (
+                <span className="rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#c8f25a]">
+                  {Math.round(((product.compare_at_price! - product.price) / product.compare_at_price!) * 100)}% off
+                </span>
+              )}
+              {!isComingSoon && outOfStock && (
+                <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#121212] ring-1 ring-[#121212]">Out of stock</span>
               )}
             </div>
-            {images.length > 1 && (
-              <div className="mt-3 flex gap-2 overflow-x-auto">
-                {images.map((img, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setSelectedImage(i)}
-                    className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${
-                      i === selectedImage ? 'border-gray-900' : 'border-transparent'
-                    }`}
-                  >
-                    <Image
-                      src={img}
-                      alt={`${product.name} ${i + 1}`}
-                      fill
-                      className="object-cover"
-                      sizes="64px"
-                    />
-                  </button>
-                ))}
-              </div>
+            {hasImage && images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => goToImage(-1)}
+                  onMouseMove={(e) => e.stopPropagation()}
+                  aria-label="Previous image"
+                  className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] hover:bg-[#c8f25a] sm:left-3"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="m15 18-6-6 6-6" /></svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToImage(1)}
+                  onMouseMove={(e) => e.stopPropagation()}
+                  aria-label="Next image"
+                  className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] hover:bg-[#c8f25a] sm:right-3"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+                <span className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[#121212]/80 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  {selectedImage + 1} / {images.length}
+                </span>
+              </>
             )}
           </div>
-
-          {/* Product info */}
-          <div className="flex flex-col justify-center">
-            {/* Tags */}
-            <div className="mb-4 flex w-max items-center gap-2">
-              {isComingSoon && (
-                <span className={`inline-flex items-center rounded-full ${accentBg} px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white`}>
-                  Coming Soon
-                </span>
-              )}
-              <span className="inline-flex items-center rounded-full bg-[#DCFDCC] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gray-800">
-                Made in India
-              </span>
-            </div>
-
-            <h1 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
-              {product.name}
-            </h1>
-
-            {product.price > 0 && (
-              <div className="mt-4 flex items-baseline gap-3">
-                <span className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                  {formatPrice(product.price)}
-                </span>
-                {hasDiscount && (
-                  <span className="text-base text-gray-400 line-through sm:text-lg">
-                    {formatPrice(product.compare_at_price!)}
-                  </span>
-                )}
-                {!isComingSoon && hasDiscount && (
-                  <span className="rounded-full bg-[#DCFDCC] px-2.5 py-0.5 text-xs font-semibold text-gray-800">
-                    Save {formatPrice(product.compare_at_price! - product.price)}
-                  </span>
-                )}
-              </div>
-            )}
-
-            {gummiesPerPack && (
-              <p className="mt-4 inline-flex w-max items-center gap-2 text-sm font-medium text-gray-600">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="h-4 w-4 shrink-0"
-                  stroke="#12BC00"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
+          {images.length > 1 && (
+            <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+              {images.map((img, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => { setZoomOrigin(null); setSelectedImage(i) }}
+                  aria-label={`Show image ${i + 1}`}
+                  aria-current={i === selectedImage}
+                  className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md border-2 sm:h-[72px] sm:w-[72px] ${i === selectedImage ? 'border-[#121212]' : 'border-transparent opacity-80 hover:opacity-100'}`}
                 >
-                  <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
-                  <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9" />
-                  <path d="M12 3v6" />
-                </svg>
-                {gummiesPerPack} gummies per pack
-                {servingsPerContainer ? ` · ${servingsPerContainer} servings` : ''}
-              </p>
-            )}
+                  <Image src={img} alt="" fill className="object-cover" sizes="72px" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
-            {product.short_description && (
-              <p className="mt-5 text-base leading-relaxed text-gray-500 sm:text-lg">
-                {product.short_description}
-              </p>
+        {/* Info */}
+        <div className="flex min-w-0 flex-col">
+          <div className="flex flex-wrap gap-2">
+            {extras.badge && (
+              <span className="rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#c8f25a]">{extras.badge}</span>
             )}
+            <span className="rounded-full border border-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">Lab tested every batch</span>
+          </div>
 
-            {product.description && (
-              <p className="mt-3 text-sm leading-relaxed text-gray-500">
-                {product.description}
-              </p>
-            )}
+          <h1 className="np-display mt-4 text-[44px] sm:text-[60px] lg:text-[68px]">{product.name}</h1>
 
-            {/* Bullet trust points */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-              {['Sugar-Free', '100% Vegan', 'FSSAI Compliant'].map((point) => (
-                <div key={point} className="flex items-center gap-2">
-                  <CheckIcon />
-                  <span className="text-sm font-medium text-gray-600">{point}</span>
+          {(extras.line || product.short_description) && (
+            <p className="mt-3 text-[17px] leading-relaxed text-[#3d3d3d]">{extras.line ?? product.short_description}</p>
+          )}
+
+          {product.price > 0 && (
+            <div className="mt-5 flex flex-wrap items-baseline gap-3">
+              <span className="np-num text-[34px] leading-none">{formatPrice(product.price)}</span>
+              {hasDiscount && (
+                <span className="text-[17px] text-[#666] line-through">{formatPrice(product.compare_at_price!)}</span>
+              )}
+              {!isComingSoon && hasDiscount && (
+                <span className="rounded-full bg-[#c8f25a] px-2.5 py-0.5 text-[12px] font-bold">Save {formatPrice(product.compare_at_price! - product.price)}</span>
+              )}
+              <span className="text-[13px] text-[#555]">Incl. of all taxes</span>
+            </div>
+          )}
+
+          {gummiesPerPack && (
+            <p className="mt-2 text-[14px] font-semibold text-[#3d3d3d]">
+              {gummiesPerPack} gummies per pack{servingsPerContainer ? ` · ${servingsPerContainer} servings` : ''} · 2 a day
+            </p>
+          )}
+
+          {extras.doses.length > 0 && (
+            <div className="mt-5 grid grid-cols-3 gap-2.5">
+              {extras.doses.map((d) => (
+                <div key={d.label} className="rounded-md border-[1.5px] border-[#121212] bg-white p-3">
+                  <div className="np-num text-[20px] leading-tight sm:text-[24px]">{d.amount || '✓'}</div>
+                  <div className="text-[12px] font-semibold sm:text-[13px]">{d.label}</div>
                 </div>
               ))}
             </div>
+          )}
 
-            {/* Coming soon — no purchase yet */}
-            {isComingSoon ? (
-              <div className="mt-8 border-t border-gray-200 pt-6">
-                <button
-                  type="button"
-                  disabled
-                  className="w-full cursor-not-allowed rounded-full bg-gray-900 px-8 py-3.5 text-sm font-semibold text-white opacity-90 sm:text-base"
-                >
-                  Coming Soon
-                </button>
-                <p className="mt-3 text-sm text-gray-500">
-                  This flavour is launching soon. Check back shortly to order it here.
-                </p>
-              </div>
-            ) : (
-            /* Quantity selector + Add to Cart */
-            <div className="mt-8 border-t border-gray-200 pt-6">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-2">
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            {['No added sugar', '100% vegan', 'FSSAI licensed'].map((point) => (
+              <li key={point} className="flex items-center gap-1.5 text-[14px] font-semibold">
+                <CheckIcon />
+                {point}
+              </li>
+            ))}
+          </ul>
+
+          {isComingSoon ? (
+            <div className="mt-7 border-t-[1.5px] border-[#121212] pt-6">
+              <button type="button" disabled className="min-h-[54px] w-full cursor-not-allowed rounded-full bg-[#121212] px-8 text-[14px] font-extrabold uppercase tracking-[0.1em] text-[#fff8e7] opacity-90">
+                Coming soon
+              </button>
+              <p className="mt-3 text-[14px] text-[#555]">This one is launching soon. Check back shortly to order it here.</p>
+            </div>
+          ) : (
+            <div ref={buyRef} className="mt-7 border-t-[1.5px] border-[#121212] pt-6">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center rounded-full border-[1.5px] border-[#121212] bg-white">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={outOfStock || quantity <= 1}
-                    className="flex h-12 w-12 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 transition-colors hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex h-[50px] w-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-30"
                     aria-label="Decrease quantity"
                   >
                     <Minus size={16} />
                   </button>
-                  <span className="w-10 text-center text-base font-semibold text-gray-900">
-                    {quantity}
-                  </span>
+                  <span className="w-7 text-center text-[16px] font-bold" aria-live="polite">{quantity}</span>
                   <button
                     type="button"
-                    onClick={() =>
-                      setQuantity((q) => Math.min(q + 1, product.inventory_count))
-                    }
+                    onClick={() => setQuantity((q) => Math.min(q + 1, product.inventory_count))}
                     disabled={outOfStock || quantity >= product.inventory_count}
-                    className="flex h-12 w-12 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 transition-colors hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex h-[50px] w-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-30"
                     aria-label="Increase quantity"
                   >
                     <Plus size={16} />
                   </button>
                 </div>
-
                 <button
                   type="button"
-                  onClick={handleAddToCart}
+                  onClick={() => handleAddToCart()}
                   disabled={outOfStock}
-                  className="flex-1 rounded-full bg-[#12BC00] px-8 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0fa600] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed sm:text-base"
+                  className="min-h-[54px] flex-1 rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-6 text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] transition-colors hover:bg-[#b5e43f] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {outOfStock ? 'Out of Stock' : 'Add to Cart'}
+                  {outOfStock ? 'Out of stock' : 'Add to cart'}
                 </button>
               </div>
-
               {!outOfStock && product.inventory_count <= 10 && (
-                <p className="mt-3 text-sm font-medium text-orange-600">
-                  Only {product.inventory_count} left in stock
+                <p className="mt-3 text-[14px] font-semibold text-[#C2410C]">Only {product.inventory_count} left in stock</p>
+              )}
+              {coupon && (
+                <p className="mt-4 rounded-md border border-dashed border-[#121212] bg-[#fff1cf] px-4 py-3 text-[14px]">
+                  <strong>{coupon.label}</strong> · use code <strong>{coupon.code}</strong> at checkout
                 </p>
               )}
             </div>
-            )}
-          </div>
+          )}
+
+          <ul className="mt-6 grid grid-cols-1 gap-3 text-[14px] sm:grid-cols-3">
+            <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg>
+              <span><strong>Free shipping</strong> on prepaid orders</span>
+            </li>
+            <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2z" /></svg>
+              <span><strong>Scan the QR</strong> to read your batch&apos;s lab report</span>
+            </li>
+            <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+              <span><strong>Damaged pack?</strong> We replace it. <Link href="/returns" className="underline">Policy</Link></span>
+            </li>
+          </ul>
         </div>
       </div>
+
+      {/* Sticky buy bar on phones */}
+      {!isComingSoon && !outOfStock && (
+        <div
+          className={`fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-[#121212] bg-[#fff8e7] px-4 py-3 transition-transform duration-300 lg:hidden ${showSticky ? 'translate-y-0' : 'translate-y-full'}`}
+          aria-hidden={!showSticky}
+        >
+          <div className="mx-auto flex max-w-[640px] items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-bold uppercase">{product.name}</p>
+              <p className="np-num text-[20px] leading-tight">{formatPrice(product.price)}</p>
+            </div>
+            <button
+              type="button"
+              tabIndex={showSticky ? 0 : -1}
+              onClick={() => handleAddToCart(1)}
+              className="min-h-[50px] rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-6 text-[14px] font-extrabold uppercase tracking-[0.1em]"
+            >
+              Add to cart
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

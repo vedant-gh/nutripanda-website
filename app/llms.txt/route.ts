@@ -32,7 +32,7 @@ export async function GET() {
   lines.push(`> ${SITE_DESCRIPTION}`);
   lines.push("");
   lines.push(
-    `${SITE_NAME} (operated by ${LEGAL_NAME}) is an Indian direct-to-consumer wellness brand selling daily nutrition gummies. All products are 100% vegan (pectin-based, no gelatin), FSSAI-compliant, gluten-free, and made without added sugar. NutriPanda ships across India with free delivery on prepaid orders and a 30-day satisfaction guarantee.`
+    `${SITE_NAME} (operated by ${LEGAL_NAME}) is an Indian direct-to-consumer wellness brand selling daily nutrition gummies. All products are 100% vegan (pectin-based, no gelatin), FSSAI-compliant, gluten-free, and made without added sugar. NutriPanda ships across India with free delivery on prepaid orders and free replacement of damaged or wrong packs.`
   );
   lines.push("");
 

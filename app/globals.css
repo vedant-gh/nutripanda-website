@@ -17,8 +17,8 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8e7;
+  --foreground: #121212;
 }
 
 @theme inline {
@@ -47,8 +47,8 @@
   --color-accent-light-green: #DCFDCC;
 
   /* Fonts */
-  --font-heading: "Uneko Bold", sans-serif;
-  --font-body: "Avenir", sans-serif;
+  --font-heading: "Archivo Variable", "Arial Narrow", sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
 }
 
 body {
@@ -57,8 +57,10 @@ body {
   font-family: var(--font-body);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4, h5, h6, .font-heading {
   font-family: var(--font-heading);
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
 }
 
 @keyframes glow-morph {
@@ -123,8 +125,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--np-ink);
   font-family: "Inter Variable", system-ui, sans-serif;
 }
-.np-home h1, .np-home h2, .np-home h3 { font-family: inherit; }
-.np-home .np-display {
+.np-display {
   font-family: "Archivo Variable", "Arial Narrow", sans-serif;
   font-stretch: 72%;
   font-weight: 900;
@@ -132,11 +133,11 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.01em;
   line-height: 0.95;
 }
-.np-home .np-display em { font-style: italic; }
-.np-home .np-num { font-family: "Archivo Variable", sans-serif; font-weight: 900; }
-.np-home details summary { list-style: none; cursor: pointer; }
-.np-home details summary::-webkit-details-marker { display: none; }
-.np-home details[open] .np-plus { transform: rotate(45deg); }
+.np-display em { font-style: italic; }
+.np-num { font-family: "Archivo Variable", sans-serif; font-weight: 900; }
+details summary { list-style: none; cursor: pointer; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .np-plus { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
-  .np-home .animate-marquee { animation: none; }
+  .animate-marquee { animation: none; }
 }

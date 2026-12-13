@@ -1,7 +1,5 @@
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/archivo/wdth-italic.css";
-import "@fontsource-variable/inter";
-import HomeHeader from "@/components/home/HomeHeader";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import HomeProducts from "@/components/home/HomeProducts";
 import HomeNewsletter from "@/components/home/HomeNewsletter";
 import {
@@ -14,7 +12,6 @@ import {
   HomeProof,
   HomeGram,
   HomeFAQ,
-  HomeFooter,
 } from "@/components/home/HomeSections";
 import { productExtras } from "@/components/home/product-extras";
 import {
@@ -70,7 +67,7 @@ export default async function Home() {
           __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <HomeHeader />
+      <Navbar />
       <main>
         <HomeHero />
         <HomeBand />
@@ -84,7 +81,7 @@ export default async function Home() {
         <HomeFAQ />
       </main>
       <HomeNewsletter />
-      <HomeFooter />
+      <Footer />
     </div>
   );
 }
