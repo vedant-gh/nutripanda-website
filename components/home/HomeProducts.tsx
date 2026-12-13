@@ -9,28 +9,12 @@ import { productExtras, formatRupees } from "@/components/home/product-extras";
 const BTN =
   "inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-5 text-[14px] font-extrabold uppercase tracking-[0.1em] text-[#121212] transition-colors hover:bg-[#b5e43f] disabled:cursor-not-allowed disabled:opacity-50 sm:max-w-[240px]";
 
-export default function HomeProducts({ products }: { products: Product[] }) {
-  if (products.length === 0) return null;
-
+export function ProductTile({ p, priority = false }: { p: Product; priority?: boolean }) {
+  const x = productExtras(p);
+  const img = p.images?.[0];
+  const hasDiscount = p.compare_at_price && p.compare_at_price > p.price;
   return (
-    <section id="shop" className="px-4 pb-20 pt-4 sm:px-6 sm:pb-24">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 sm:gap-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="np-display text-[44px] sm:text-[64px] lg:text-[76px]">
-            The panda <em>favourites</em>
-          </h2>
-          <Link href="/products" className="text-[14px] font-extrabold uppercase tracking-[0.08em] underline underline-offset-4">
-            Explore all →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7">
-          {products.map((p) => {
-            const x = productExtras(p);
-            const img = p.images?.[0];
-            const hasDiscount = p.compare_at_price && p.compare_at_price > p.price;
-            return (
-              <article key={p.id} className="flex flex-col overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-white">
+    <article key={p.id} className="flex flex-col overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-white">
                 <Link href={`/products/${p.slug}`} className="relative block aspect-[5/4] overflow-hidden" style={{ background: x.tint }}>
                   {x.badge && (
                     <span className="absolute left-4 top-4 z-10 rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#fff8e7] sm:text-[12px]">
@@ -43,6 +27,7 @@ export default function HomeProducts({ products }: { products: Product[] }) {
                       alt={p.name}
                       fill
                       sizes="(max-width: 640px) 100vw, 620px"
+                      priority={priority}
                       className="object-contain p-6 mix-blend-multiply transition-transform duration-500 hover:scale-[1.04]"
                     />
                   )}
@@ -80,8 +65,28 @@ export default function HomeProducts({ products }: { products: Product[] }) {
                   </div>
                 </div>
               </article>
-            );
-          })}
+  );
+}
+
+export default function HomeProducts({ products }: { products: Product[] }) {
+  if (products.length === 0) return null;
+
+  return (
+    <section id="shop" className="px-4 pb-20 pt-4 sm:px-6 sm:pb-24">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 sm:gap-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="np-display text-[44px] sm:text-[64px] lg:text-[76px]">
+            The panda <em>favourites</em>
+          </h2>
+          <Link href="/products" className="text-[14px] font-extrabold uppercase tracking-[0.08em] underline underline-offset-4">
+            Explore all →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7">
+          {products.map((p) => (
+            <ProductTile key={p.id} p={p} />
+          ))}
         </div>
       </div>
     </section>
