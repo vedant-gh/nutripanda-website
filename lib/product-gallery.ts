@@ -16,16 +16,29 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/skin/07-vs-others.webp',
     '/assets/products/skin/08-nutrition.webp',
   ],
+  // Draft: built from the Immunity listing images. The live pack shot from
+  // Supabase is shown first (see getProductGallery).
+  immunity: [
+    '/assets/products/immunity/02-key-actives.webp',
+    '/assets/products/immunity/03-benefits.webp',
+    '/assets/products/immunity/04-why.webp',
+    '/assets/products/immunity/05-vs-others.webp',
+    '/assets/products/immunity/06-nutrition.webp',
+    '/assets/products/immunity/07-back-of-pack.webp',
+    '/assets/products/immunity/08-nutrition-label.webp',
+  ],
 }
 
 function galleryKey(product: Pick<Product, 'slug' | 'name'>): string | null {
   const key = `${product.slug} ${product.name}`.toLowerCase()
   if (key.includes('skin')) return 'skin'
+  if (key.includes('immun')) return 'immunity'
   return null
 }
 
 export function getProductGallery(product: Product): string[] {
   const key = galleryKey(product)
+  if (key === 'immunity') return [...(product.images?.slice(0, 1) ?? []), ...GALLERIES.immunity]
   if (key && GALLERIES[key]) return GALLERIES[key]
   return product.images ?? []
 }
