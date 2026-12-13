@@ -1,3 +1,4 @@
+import ScrollingRow from "./ScrollingRow";
 import {
   LeafIcon,
   SproutIcon,
@@ -68,13 +69,13 @@ export default function IngredientsSection() {
         </p>
       </div>
 
-      {/* Ingredients — static, wrapped so every pill can be read */}
-      <div className="mx-auto max-w-5xl px-4">
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+      {/* Row 1 — Ingredients (drifts left; tap to pause, swipe to scroll) */}
+      <div className="mb-4 sm:mb-5">
+        <ScrollingRow label="Ingredients">
           {INGREDIENTS.map((item) => (
             <div
               key={item.name}
-              className="flex items-center gap-3 rounded-full border border-gray-200 bg-black px-4 py-2.5 sm:px-6 sm:py-3.5"
+              className="mx-2 flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-black px-5 py-3 sm:mx-3 sm:px-6 sm:py-3.5"
             >
               <span className="flex shrink-0 items-center justify-center">
                 {item.icon}
@@ -89,25 +90,29 @@ export default function IngredientsSection() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Claims */}
-        <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-3">
-          {BENEFITS.map((item) => (
-            <div
-              key={item.name}
-              className="flex items-center gap-2.5 rounded-full border border-gray-200 bg-black px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3.5"
-            >
-              <span className="flex shrink-0 items-center justify-center">
-                {item.icon}
-              </span>
-              <span className="text-sm font-semibold text-white whitespace-nowrap">
-                {item.name}
-              </span>
-            </div>
-          ))}
-        </div>
+        </ScrollingRow>
       </div>
+
+      {/* Row 2 — Claims (drifts right; tap to pause, swipe to scroll) */}
+      <ScrollingRow reverse label="What our gummies offer">
+        {BENEFITS.map((item) => (
+          <div
+            key={item.name}
+            className="mx-2 flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-black px-5 py-3 sm:mx-3 sm:px-6 sm:py-3.5"
+          >
+            <span className="flex shrink-0 items-center justify-center">
+              {item.icon}
+            </span>
+            <span className="text-sm font-semibold text-white whitespace-nowrap">
+              {item.name}
+            </span>
+          </div>
+        ))}
+      </ScrollingRow>
+
+      <p className="mt-5 text-center text-xs text-gray-400">
+        Tap a row to pause · swipe to scroll
+      </p>
     </section>
   );
 }
