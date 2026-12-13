@@ -78,7 +78,7 @@ export default function HomeProducts({ products }: { products: Product[] }) {
           <h2 className="np-display text-[44px] sm:text-[64px] lg:text-[76px]">
             The panda <em>favourites</em>
           </h2>
-          <Link href="/products" className="text-[14px] font-extrabold uppercase tracking-[0.08em] underline underline-offset-4">
+          <Link href="/products" className="inline-flex min-h-[44px] items-center text-[14px] font-extrabold uppercase tracking-[0.08em] underline underline-offset-4">
             Explore all →
           </Link>
         </div>

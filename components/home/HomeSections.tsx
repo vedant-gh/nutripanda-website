@@ -21,7 +21,7 @@ export function HomeHero() {
             Vegan immunity &amp; skin gummies · Made in India
           </p>
           <h1 className="np-display text-[54px] sm:text-[80px] lg:text-[104px]">
-            Gummies with <em className="text-[#1fa84a]">nothing</em> to hide.
+            Gummies with <em className="text-[#15803d]">nothing</em> to hide.
           </h1>
           <p className="max-w-[520px] text-[17px] leading-relaxed sm:text-[20px]">
             Real doses, <strong>printed on every pack.</strong> Every batch is tested by an NABL-accredited lab, so you can scan the QR and read the report yourself.
@@ -82,7 +82,7 @@ export function HomeBand() {
   );
   return (
     <div className="overflow-hidden pb-14 pt-6 sm:pb-16">
-      <div className="-mx-10 -rotate-[2.5deg] border-y-[1.5px] border-[#121212] bg-[#1fa84a] py-3">
+      <div className="-mx-10 -rotate-[2.5deg] border-y-[1.5px] border-[#121212] bg-[#15803d] py-3">
         <div
           className="flex w-max animate-marquee whitespace-nowrap text-[24px] font-extrabold lowercase italic text-[#fff8e7] [animation-duration:55s] sm:text-[30px]"
           style={{ fontFamily: "'Archivo Variable', sans-serif", fontStretch: "80%" }}
@@ -143,7 +143,7 @@ export function HomeGoals() {
             </span>
             <Image src="/assets/home/panda-mascot.webp" alt="" aria-hidden width={565} height={800} className="h-auto w-[110px] shrink-0 sm:w-[140px]" />
           </Link>
-          <Link href="#skin" className="flex min-h-[190px] items-center justify-between gap-4 overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#1fa84a] p-6 sm:p-8">
+          <Link href="#skin" className="flex min-h-[190px] items-center justify-between gap-4 overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#15803d] p-6 sm:p-8">
             <span className="flex flex-col gap-2.5">
               <span className="text-[12px] font-bold uppercase tracking-[0.1em]">Skin</span>
               <span className="np-display text-[36px] text-[#fff8e7] sm:text-[44px]">Skin feeling<br />dull and dry?</span>

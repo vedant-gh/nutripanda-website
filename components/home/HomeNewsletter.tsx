@@ -33,7 +33,7 @@ export default function HomeNewsletter() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t-[1.5px] border-[#121212] bg-[#1fa84a] px-4 py-16 sm:px-6 sm:py-20">
+    <section id="contact" className="scroll-mt-20 border-t-[1.5px] border-[#121212] bg-[#15803d] px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-col gap-4 lg:max-w-[560px] lg:flex-1">
           <h2 className="np-display text-[40px] text-[#fff8e7] sm:text-[60px]">

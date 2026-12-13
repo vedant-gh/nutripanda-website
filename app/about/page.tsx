@@ -178,7 +178,7 @@ export default function AboutPage() {
               <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
                 We make vitamins
                 <br />
-                you&apos;ll <span className="text-[#12BC00]">actually take.</span>
+                you&apos;ll <span className="text-[#15803d]">actually take.</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#555] sm:text-lg lg:max-w-md">
@@ -431,7 +431,7 @@ export default function AboutPage() {
                     <span className="flex h-12 w-12 items-center justify-center text-[#12BC00] [&>svg]:h-7 [&>svg]:w-7">
                       {item.icon}
                     </span>
-                    <span className="font-heading text-2xl font-bold text-gray-200 transition-colors group-hover:text-gray-300 sm:text-3xl">
+                    <span className="font-heading text-2xl font-bold text-[#767676] transition-colors group-hover:text-[#121212] sm:text-3xl">
                       {item.number}
                     </span>
                   </div>

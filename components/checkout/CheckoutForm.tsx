@@ -276,7 +276,7 @@ export default function CheckoutForm({
               <span className="block text-xs text-[#555]">Pay when your order arrives</span>
             </span>
           </span>
-          <span className="shrink-0 rounded-full bg-[#c8f25a] px-2.5 py-1 text-xs font-semibold text-[#12BC00]">
+          <span className="shrink-0 rounded-full bg-[#c8f25a] px-2.5 py-1 text-xs font-semibold text-[#121212]">
             +₹{Math.round(codFee / 100)}
           </span>
         </button>

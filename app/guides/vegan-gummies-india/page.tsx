@@ -219,7 +219,7 @@ export default function VeganGummiesGuidePage() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="inline-flex min-h-11 items-center hover:text-[#12BC00]"
+                    className="inline-flex min-h-11 items-center hover:text-[#15803d]"
                   >
                     {i + 1}. {item.label}
                   </a>
@@ -251,7 +251,7 @@ export default function VeganGummiesGuidePage() {
               citrus peel and apples. It is the same thing that sets homemade jam. Gelatin
               is boiled out of animal skin, bones and connective tissue.
             </p>
-            <div className="mt-6 overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="Comparison table" className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[480px] border-collapse text-left text-sm sm:text-base">
                 <thead>
                   <tr className="border-b-2 border-gray-900">
@@ -295,7 +295,7 @@ export default function VeganGummiesGuidePage() {
               A pack can say &ldquo;gelatin-free&rdquo; and still not be vegan. These are
               the ingredients that most often slip through:
             </p>
-            <div className="mt-6 overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="Comparison table" className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
                 <thead>
                   <tr className="border-b-2 border-gray-900">
@@ -434,19 +434,19 @@ export default function VeganGummiesGuidePage() {
               See the full labels for{' '}
               <Link
                 href="/products/immunity-support"
-                className="font-semibold text-[#12BC00] underline underline-offset-2"
+                className="font-semibold text-[#15803d] underline underline-offset-2"
               >
                 Immunity Support
               </Link>{' '}
               and{' '}
               <Link
                 href="/products/skin-support"
-                className="font-semibold text-[#12BC00] underline underline-offset-2"
+                className="font-semibold text-[#15803d] underline underline-offset-2"
               >
                 Skin Support
               </Link>
               , or read{' '}
-              <Link href="/about" className="font-semibold text-[#12BC00] underline underline-offset-2">
+              <Link href="/about" className="font-semibold text-[#15803d] underline underline-offset-2">
                 why we started NutriPanda
               </Link>
               .

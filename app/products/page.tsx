@@ -42,7 +42,7 @@ export default async function ProductsPage() {
             <span className="font-semibold text-[#121212]">Shop</span>
           </nav>
           <h1 className="np-display text-[52px] sm:text-[80px] lg:text-[96px]">
-            Shop all <em className="text-[#1fa84a]">gummies</em>
+            Shop all <em className="text-[#15803d]">gummies</em>
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed sm:text-[19px]">
             Real ingredients at real doses, printed on every pack. Vegan, no added sugar, and lab tested every batch.

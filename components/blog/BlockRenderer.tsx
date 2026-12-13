@@ -112,7 +112,7 @@ function Block({ block }: { block: BlogBlock }) {
 
     case 'list':
       return block.style === 'number' ? (
-        <ol className="my-4 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-[#2b2b2b] marker:text-[#12BC00] marker:font-semibold">
+        <ol className="my-4 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-[#2b2b2b] marker:text-[#15803d] marker:font-semibold">
           {block.items.map((item, i) => (
             <li
               key={i}
@@ -121,7 +121,7 @@ function Block({ block }: { block: BlogBlock }) {
           ))}
         </ol>
       ) : (
-        <ul className="my-4 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-[#2b2b2b] marker:text-[#12BC00]">
+        <ul className="my-4 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-[#2b2b2b] marker:text-[#15803d]">
           {block.items.map((item, i) => (
             <li
               key={i}

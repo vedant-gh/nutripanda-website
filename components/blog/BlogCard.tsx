@@ -33,7 +33,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="font-heading text-2xl font-bold text-[#12BC00]/60">
+            <span className="font-heading text-2xl font-bold text-[#15803d]/70">
               NutriPanda
             </span>
           </div>
@@ -47,7 +47,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
           </span>
         )}
 
-        <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-[#121212] transition-colors group-hover:text-[#12BC00]">
+        <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-[#121212] transition-colors group-hover:text-[#15803d]">
           {post.title}
         </h3>
 

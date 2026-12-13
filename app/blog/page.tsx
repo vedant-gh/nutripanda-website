@@ -49,7 +49,7 @@ function FeaturedHero({ post }: { post: BlogPost }) {
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="font-heading text-4xl font-bold text-[#12BC00]/60">
+            <span className="font-heading text-4xl font-bold text-[#15803d]/70">
               NutriPanda
             </span>
           </div>
@@ -68,7 +68,7 @@ function FeaturedHero({ post }: { post: BlogPost }) {
           )}
         </div>
 
-        <h2 className="font-heading text-2xl font-bold leading-tight tracking-tight text-[#121212] transition-colors group-hover:text-[#12BC00] sm:text-3xl lg:text-4xl">
+        <h2 className="font-heading text-2xl font-bold leading-tight tracking-tight text-[#121212] transition-colors group-hover:text-[#15803d] sm:text-3xl lg:text-4xl">
           {post.title}
         </h2>
 
@@ -84,7 +84,7 @@ function FeaturedHero({ post }: { post: BlogPost }) {
           {post.reading_time ? <span>{post.reading_time} min read</span> : null}
         </div>
 
-        <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#12BC00]">
+        <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803d]">
           Read article
           <svg
             viewBox="0 0 24 24"
@@ -137,7 +137,7 @@ export default async function BlogIndexPage() {
           <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
             Wellness,
             <br />
-            <span className="text-[#12BC00]">made simple.</span>
+            <span className="text-[#15803d]">made simple.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#555] sm:text-lg">
             Science-backed, easy-to-read stories on nutrition, immunity, and the

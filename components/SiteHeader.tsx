@@ -53,7 +53,7 @@ export default function HomeHeader() {
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           <nav aria-label="Main" className="hidden flex-1 items-center gap-5 whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.05em] lg:flex">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="hover:opacity-70">
+              <Link key={n.href} href={n.href} className="inline-flex min-h-[44px] items-center hover:opacity-70">
                 {n.label}
               </Link>
             ))}

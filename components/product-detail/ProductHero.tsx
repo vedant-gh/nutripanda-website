@@ -341,6 +341,7 @@ export default function ProductHero({
         <div
           className={`fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-[#121212] bg-[#fff8e7] px-4 py-3 transition-transform duration-300 lg:hidden ${showSticky ? 'translate-y-0' : 'translate-y-full'}`}
           aria-hidden={!showSticky}
+          inert={!showSticky}
         >
           <div className="mx-auto flex max-w-[640px] items-center gap-3">
             <div className="min-w-0 flex-1">

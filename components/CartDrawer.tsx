@@ -50,6 +50,7 @@ export default function CartDrawer() {
         aria-modal="true"
         aria-label="Cart"
         aria-hidden={!isOpen}
+        inert={!isOpen}
         className={`fixed right-0 top-0 z-[70] flex h-full w-full max-w-md flex-col border-l-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}

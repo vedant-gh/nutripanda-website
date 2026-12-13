@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/archivo/wdth-italic.css";
-import "@fontsource-variable/inter";
+import { preload } from "react-dom";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 import {
@@ -81,6 +79,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preload("/fonts/np/archivo-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/np/inter-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html lang="en-IN">
       <body className="antialiased">
