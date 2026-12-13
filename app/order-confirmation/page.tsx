@@ -111,8 +111,8 @@ function LoadingState() {
       <Navbar />
       <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-14 w-14 animate-spin rounded-full border-4 border-gray-200 border-t-brand-green" />
-          <p className="text-sm text-gray-500">Loading your order...</p>
+          <div className="h-14 w-14 animate-spin rounded-full border-4 border-[#121212]/15 border-t-brand-green" />
+          <p className="text-sm text-[#555]">Loading your order...</p>
         </div>
       </main>
       <Footer />
@@ -183,13 +183,13 @@ export default function OrderConfirmationPage() {
       <>
         <Navbar />
         <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-[#666]">
             <AlertCircle className="h-8 w-8" strokeWidth={1.5} />
           </span>
-          <h1 className="font-heading mt-5 text-2xl font-bold text-gray-900 sm:text-3xl">
+          <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
             We couldn&apos;t open that order
           </h1>
-          <p className="mt-3 max-w-sm text-sm text-gray-500">
+          <p className="mt-3 max-w-sm text-sm text-[#555]">
             {error === 'missing'
               ? 'Open this page immediately after placing your order to view its secure confirmation.'
               : 'The secure confirmation may have expired. Contact us and we will help with your order.'}
@@ -197,14 +197,14 @@ export default function OrderConfirmationPage() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-[#12BC00] px-8 py-3 text-sm font-semibold text-white transition-all hover:bg-[#0fa600] active:scale-[0.98]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] font-extrabold uppercase tracking-[0.08em] text-[#121212] hover:bg-[#b5e43f] px-8 text-sm"
             >
               <ShoppingBag size={16} />
               Continue Shopping
             </Link>
             <a
               href="mailto:contact@nutripanda.in"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-gray-900 px-8 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-900 hover:text-white active:scale-[0.98]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border-[1.5px] border-[#121212] px-8 text-sm font-extrabold uppercase tracking-[0.08em] text-[#121212] transition-colors hover:bg-[#121212] hover:text-[#c8f25a]"
             >
               <Mail size={16} />
               Contact Support
@@ -223,29 +223,29 @@ export default function OrderConfirmationPage() {
     <>
       <Navbar />
 
-      <section className="bg-[#f7fdf6]">
+      <section className="bg-[#fff8e7] border-b-[1.5px] border-[#121212]">
         <div className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8">
           <span className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full text-white ${needsRefundReview ? 'bg-amber-500' : 'bg-[#12BC00]'}`}>
             {needsRefundReview
               ? <AlertCircle className="h-7 w-7" strokeWidth={2.5} />
               : <Check className="h-7 w-7" strokeWidth={3} />}
           </span>
-          <h1 className="font-heading mt-5 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+          <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
             {needsRefundReview
               ? `Payment received, ${order.customer_first_name}`
               : `Thank you, ${order.customer_first_name}!`}
           </h1>
-          <p className="mt-3 text-base text-gray-500 sm:text-lg">
+          <p className="mt-3 text-base text-[#555] sm:text-lg">
             {needsRefundReview
               ? 'This order cannot be fulfilled and will not be shipped. A full Razorpay refund must be reconciled.'
               : 'Your order is confirmed. We\'re packing it with love.'}
           </p>
 
-          <div className="mx-auto mt-6 inline-flex flex-col items-center gap-1 rounded-2xl bg-white px-6 py-3 shadow-sm ring-1 ring-gray-200 sm:flex-row sm:gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+          <div className="mx-auto mt-6 inline-flex flex-col items-center gap-1 rounded-lg bg-white px-6 py-3 shadow-sm ring-1 ring-gray-200 sm:flex-row sm:gap-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#666]">
               Order
             </span>
-            <span className="font-heading text-base font-bold text-gray-900">
+            <span className="font-heading text-base font-bold text-[#121212]">
               {order.order_number}
             </span>
           </div>
@@ -253,29 +253,29 @@ export default function OrderConfirmationPage() {
       </section>
 
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mb-8 overflow-hidden rounded-2xl border border-gray-200 bg-white">
-          <div className="border-b border-gray-100 bg-[#fafafa] px-5 py-3">
-            <h2 className="text-sm font-semibold text-gray-900">Order Summary</h2>
+        <div className="mb-8 overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-white">
+          <div className="border-b border-[#121212]/10 bg-[#fff1cf] px-5 py-3">
+            <h2 className="text-sm font-semibold text-[#121212]">Order Summary</h2>
           </div>
           <div className="divide-y divide-gray-100">
             {order.items.map((item, index) => (
               <div key={`${item.name}-${index}`} className="flex items-center gap-4 px-5 py-4">
                 <div className="flex-1">
-                  <p className="font-medium text-gray-900">{item.name}</p>
-                  <p className="text-sm text-gray-500">
+                  <p className="font-medium text-[#121212]">{item.name}</p>
+                  <p className="text-sm text-[#555]">
                     Qty: {item.quantity} · {formatPrice(item.unit_price)} each
                   </p>
                 </div>
-                <p className="font-medium text-gray-900">{formatPrice(item.line_total)}</p>
+                <p className="font-medium text-[#121212]">{formatPrice(item.line_total)}</p>
               </div>
             ))}
           </div>
-          <div className="space-y-1.5 border-t border-gray-200 bg-[#fafafa] px-5 py-4">
-            <div className="flex justify-between text-sm text-gray-600">
+          <div className="space-y-1.5 border-t border-[#121212]/15 bg-[#fff1cf] px-5 py-4">
+            <div className="flex justify-between text-sm text-[#3d3d3d]">
               <span>Subtotal</span>
               <span>{formatPrice(order.subtotal)}</span>
             </div>
-            <div className="flex justify-between text-sm text-gray-600">
+            <div className="flex justify-between text-sm text-[#3d3d3d]">
               <span>Shipping</span>
               <span className="font-medium text-brand-green">
                 {order.shipping_cost === 0 ? 'Free' : formatPrice(order.shipping_cost)}
@@ -288,12 +288,12 @@ export default function OrderConfirmationPage() {
               </div>
             )}
             {order.cod_fee > 0 && (
-              <div className="flex justify-between text-sm text-gray-600">
+              <div className="flex justify-between text-sm text-[#3d3d3d]">
                 <span>COD fee</span>
                 <span>{formatPrice(order.cod_fee)}</span>
               </div>
             )}
-            <div className="flex justify-between border-t border-gray-200 pt-2 text-base font-bold text-gray-900">
+            <div className="flex justify-between border-t border-[#121212]/15 pt-2 text-base font-bold text-[#121212]">
               <span>{needsRefundReview ? 'Payment captured' : isCod ? 'Pay on Delivery' : 'Total Paid'}</span>
               <span>{formatPrice(order.total_amount)}</span>
             </div>
@@ -301,7 +301,7 @@ export default function OrderConfirmationPage() {
         </div>
 
         {needsRefundReview && (
-          <div className="mb-8 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-left">
+          <div className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-left">
             <p className="text-sm font-semibold text-amber-950">Do not retry this payment</p>
             <p className="mt-1 text-sm leading-relaxed text-amber-900/80">
               Your payment is recorded, but this order was safely stopped before fulfilment.
@@ -319,11 +319,11 @@ export default function OrderConfirmationPage() {
         )}
 
         {isCod && !needsRefundReview && (
-          <div className="mb-8 flex items-center gap-3 rounded-2xl border border-[#12BC00]/30 bg-[#DCFDCC]/40 p-5">
+          <div className="mb-8 flex items-center gap-3 rounded-lg border border-[#12BC00]/30 bg-[#c8f25a]/40 p-5">
             <span className="text-2xl" aria-hidden>💵</span>
             <div>
-              <p className="text-sm font-semibold text-gray-900">Cash on Delivery</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-gray-600">
+              <p className="text-sm font-semibold text-[#121212]">Cash on Delivery</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#3d3d3d]">
                 Please keep {formatPrice(order.total_amount)} ready when your order arrives.
               </p>
             </div>
@@ -331,24 +331,24 @@ export default function OrderConfirmationPage() {
         )}
 
         {!needsRefundReview && <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-[#fafafa] p-5">
+          <div className="flex items-start gap-3 rounded-lg border border-[#121212]/10 bg-[#fff1cf] p-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center text-[#12BC00]">
               <Mail className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div>
-              <p className="text-sm font-semibold text-gray-900">Email confirmation</p>
-              <p className="mt-1 text-xs leading-relaxed text-gray-500">
+              <p className="text-sm font-semibold text-[#121212]">Email confirmation</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#555]">
                 Your receipt is being sent to the email used at checkout.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-[#fafafa] p-5">
+          <div className="flex items-start gap-3 rounded-lg border border-[#121212]/10 bg-[#fff1cf] p-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center text-[#12BC00]">
               <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div>
-              <p className="text-sm font-semibold text-gray-900">Tracking updates</p>
-              <p className="mt-1 text-xs leading-relaxed text-gray-500">
+              <p className="text-sm font-semibold text-[#121212]">Tracking updates</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#555]">
                 We will share tracking once your order ships.
               </p>
             </div>
@@ -358,7 +358,7 @@ export default function OrderConfirmationPage() {
         <div className="flex justify-center">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 rounded-full bg-[#12BC00] px-10 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0fa600] active:scale-[0.98]"
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] font-extrabold uppercase tracking-[0.08em] text-[#121212] hover:bg-[#b5e43f] px-10 text-sm"
           >
             <ShoppingBag size={16} />
             Continue Shopping

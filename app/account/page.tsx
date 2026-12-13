@@ -28,7 +28,7 @@ export default async function AccountPage() {
   const email = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value)
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
       <Navbar />
       <main className="mx-auto min-h-[60vh] max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         {email ? <OrdersView email={email} /> : <LoginForm />}
@@ -45,15 +45,15 @@ async function OrdersView({ email }: { email: string }) {
     <>
       <div className="mb-8 flex items-start justify-between gap-4">
         <div>
-          <h1 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
             My Orders
           </h1>
-          <p className="mt-1 text-sm text-gray-500">{email}</p>
+          <p className="mt-1 text-sm text-[#555]">{email}</p>
         </div>
         <form action="/api/account/logout" method="post">
           <button
             type="submit"
-            className="shrink-0 rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:border-gray-400 hover:text-gray-900"
+            className="shrink-0 rounded-full border border-[#121212]/40 px-4 py-2 text-sm font-medium text-[#3d3d3d] transition-colors hover:border-gray-400 hover:text-[#121212]"
           >
             Log out
           </button>
@@ -61,11 +61,11 @@ async function OrdersView({ email }: { email: string }) {
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-gray-200 bg-[#fafafa] py-16 text-center">
-          <p className="text-sm text-gray-500">No orders found for this email yet.</p>
+        <div className="rounded-lg border border-dashed border-[#121212]/15 bg-[#fff1cf] py-16 text-center">
+          <p className="text-sm text-[#555]">No orders found for this email yet.</p>
           <Link
             href="/products"
-            className="mt-4 inline-block rounded-full bg-[#12BC00] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="mt-4 inline-flex min-h-[48px] items-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] font-extrabold uppercase tracking-[0.08em] text-[#121212] hover:bg-[#b5e43f] px-6 text-sm"
           >
             Shop now
           </Link>
@@ -82,29 +82,29 @@ async function OrdersView({ email }: { email: string }) {
             return (
               <article
                 key={order.id}
-                className="rounded-2xl border border-gray-200 bg-white p-5"
+                className="rounded-lg border-[1.5px] border-[#121212] bg-white p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-gray-900">#{order.order_number}</p>
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="text-sm font-bold text-[#121212]">#{order.order_number}</p>
+                    <p className="mt-0.5 text-xs text-[#555]">
                       {date} · {itemCount} {itemCount === 1 ? 'item' : 'items'}
                       {order.payment_method === 'cod' ? ' · COD' : ''}
                     </p>
                   </div>
                   <span
                     className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold capitalize ${
-                      STATUS_STYLES[order.order_status] ?? 'bg-gray-100 text-gray-700'
+                      STATUS_STYLES[order.order_status] ?? 'bg-gray-100 text-[#2b2b2b]'
                     }`}
                   >
                     {order.order_status}
                   </span>
                 </div>
-                <div className="mt-3 flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
-                  <span className="truncate text-xs text-gray-500">
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#121212]/10 pt-3">
+                  <span className="truncate text-xs text-[#555]">
                     {order.items.map((i) => i.name).join(', ')}
                   </span>
-                  <span className="shrink-0 text-sm font-bold text-gray-900">
+                  <span className="shrink-0 text-sm font-bold text-[#121212]">
                     {formatPrice(order.total_amount)}
                   </span>
                 </div>

@@ -20,9 +20,9 @@ export default function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-white transition-shadow hover:shadow-md"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#DCFDCC]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#c8f25a]">
         {post.cover_image_url ? (
           <Image
             src={post.cover_image_url}
@@ -42,22 +42,22 @@ export default function BlogCard({ post }: { post: BlogPost }) {
 
       <div className="flex flex-1 flex-col p-5">
         {chip && (
-          <span className="mb-3 inline-flex w-fit items-center rounded-full bg-[#DCFDCC] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-800">
+          <span className="mb-3 inline-flex w-fit items-center rounded-full bg-[#c8f25a] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#2b2b2b]">
             {chip}
           </span>
         )}
 
-        <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-gray-900 transition-colors group-hover:text-[#12BC00]">
+        <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-[#121212] transition-colors group-hover:text-[#12BC00]">
           {post.title}
         </h3>
 
         {post.excerpt && (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-500">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#555]">
             {post.excerpt}
           </p>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#666]">
           {date && <span>{date}</span>}
           {date && post.reading_time ? <span aria-hidden="true">·</span> : null}
           {post.reading_time ? <span>{post.reading_time} min read</span> : null}

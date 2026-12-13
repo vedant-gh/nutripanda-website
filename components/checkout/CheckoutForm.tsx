@@ -86,11 +86,11 @@ export default function CheckoutForm({
   }
 
   const inputClass =
-    'w-full border-0 border-b-2 border-gray-300 bg-transparent px-0 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition-colors focus:border-[#12BC00] focus:ring-0'
+    'w-full border-0 border-b-2 border-[#121212]/40 bg-transparent px-0 py-3 text-sm text-[#121212] placeholder-[#777] outline-none transition-colors focus:border-[#121212] focus:ring-0'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-      <h2 className="text-lg font-bold text-gray-900 mb-3">Customer Details</h2>
+      <h2 className="mb-3 text-[20px] font-extrabold uppercase tracking-[0.02em]">Customer Details</h2>
 
       {/* Name */}
       <div>
@@ -139,13 +139,13 @@ export default function CheckoutForm({
           name="whatsappOptIn"
           checked={form.whatsappOptIn}
           onChange={handleChange}
-          className="h-4 w-4 rounded border-gray-300 text-brand-green accent-brand-green"
+          className="h-4 w-4 rounded border-[#121212]/40 text-brand-green accent-brand-green"
         />
-        <span className="text-sm text-gray-600">Send order updates on WhatsApp</span>
+        <span className="text-sm text-[#3d3d3d]">Send order updates on WhatsApp</span>
       </label>
 
       <div className="pt-4">
-        <h2 className="text-lg font-bold text-gray-900 mb-3">Shipping Address</h2>
+        <h2 className="mb-3 text-[20px] font-extrabold uppercase tracking-[0.02em]">Shipping Address</h2>
       </div>
 
       {/* Address Line 1 */}
@@ -206,7 +206,7 @@ export default function CheckoutForm({
           name="state"
           value={form.state}
           onChange={handleChange}
-          className={`${inputClass} ${!form.state ? 'text-gray-400' : ''} cursor-pointer`}
+          className={`${inputClass} ${!form.state ? 'text-[#666]' : ''} cursor-pointer`}
         >
           <option value="" disabled>Select State *</option>
           {INDIAN_STATES.map((s) => (
@@ -218,7 +218,7 @@ export default function CheckoutForm({
 
       {/* Payment Method */}
       <div className="pt-4">
-        <h2 className="text-lg font-bold text-gray-900 mb-3">Payment Method</h2>
+        <h2 className="mb-3 text-[20px] font-extrabold uppercase tracking-[0.02em]">Payment Method</h2>
       </div>
 
       <div className="space-y-3">
@@ -229,14 +229,14 @@ export default function CheckoutForm({
           aria-pressed={paymentMethod === 'prepaid'}
           className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
             paymentMethod === 'prepaid'
-              ? 'border-[#12BC00] ring-1 ring-[#12BC00] bg-[#DCFDCC]/30'
-              : 'border-gray-300 hover:border-gray-400'
+              ? 'border-[#12BC00] ring-1 ring-[#12BC00] bg-[#c8f25a]/30'
+              : 'border-[#121212]/40 hover:border-gray-400'
           }`}
         >
           <span className="flex items-center gap-3">
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                paymentMethod === 'prepaid' ? 'border-[#12BC00]' : 'border-gray-300'
+                paymentMethod === 'prepaid' ? 'border-[#12BC00]' : 'border-[#121212]/40'
               }`}
             >
               {paymentMethod === 'prepaid' && (
@@ -244,8 +244,8 @@ export default function CheckoutForm({
               )}
             </span>
             <span>
-              <span className="block text-sm font-semibold text-gray-900">Pay Online</span>
-              <span className="block text-xs text-gray-500">UPI · Cards · Net Banking via Razorpay</span>
+              <span className="block text-sm font-semibold text-[#121212]">Pay Online</span>
+              <span className="block text-xs text-[#555]">UPI · Cards · Net Banking via Razorpay</span>
             </span>
           </span>
         </button>
@@ -257,14 +257,14 @@ export default function CheckoutForm({
           aria-pressed={paymentMethod === 'cod'}
           className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
             paymentMethod === 'cod'
-              ? 'border-[#12BC00] ring-1 ring-[#12BC00] bg-[#DCFDCC]/30'
-              : 'border-gray-300 hover:border-gray-400'
+              ? 'border-[#12BC00] ring-1 ring-[#12BC00] bg-[#c8f25a]/30'
+              : 'border-[#121212]/40 hover:border-gray-400'
           }`}
         >
           <span className="flex items-center gap-3">
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                paymentMethod === 'cod' ? 'border-[#12BC00]' : 'border-gray-300'
+                paymentMethod === 'cod' ? 'border-[#12BC00]' : 'border-[#121212]/40'
               }`}
             >
               {paymentMethod === 'cod' && (
@@ -272,11 +272,11 @@ export default function CheckoutForm({
               )}
             </span>
             <span>
-              <span className="block text-sm font-semibold text-gray-900">Cash on Delivery</span>
-              <span className="block text-xs text-gray-500">Pay when your order arrives</span>
+              <span className="block text-sm font-semibold text-[#121212]">Cash on Delivery</span>
+              <span className="block text-xs text-[#555]">Pay when your order arrives</span>
             </span>
           </span>
-          <span className="shrink-0 rounded-full bg-[#DCFDCC] px-2.5 py-1 text-xs font-semibold text-[#12BC00]">
+          <span className="shrink-0 rounded-full bg-[#c8f25a] px-2.5 py-1 text-xs font-semibold text-[#12BC00]">
             +₹{Math.round(codFee / 100)}
           </span>
         </button>
@@ -285,7 +285,7 @@ export default function CheckoutForm({
       <button
         type="submit"
         disabled={isLoading}
-        className="mt-6 w-full rounded-full bg-black px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-gray-900 active:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="mt-6 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] font-extrabold uppercase tracking-[0.08em] text-[#121212] hover:bg-[#b5e43f] px-6 text-[15px] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isLoading ? (
           <>
@@ -304,7 +304,7 @@ export default function CheckoutForm({
           </>
         )}
       </button>
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-gray-400">
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#666]">
         <Lock size={12} />
         {paymentMethod === 'cod'
           ? 'Pay in cash when your order is delivered.'
