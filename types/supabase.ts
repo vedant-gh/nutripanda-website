@@ -72,6 +72,21 @@ export interface Testimonial {
   created_at: string
 }
 
+export interface ProductReview {
+  id: string
+  product_id: string
+  reviewer_name: string
+  reviewer_city: string | null
+  rating: number
+  body: string
+  created_at: string
+}
+
+export interface ReviewSummary {
+  count: number
+  average: number
+}
+
 export interface Order {
   id: string
   order_number: string

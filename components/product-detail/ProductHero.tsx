@@ -8,7 +8,8 @@ import { getActivePublicCoupon } from '@/lib/utils/coupons'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
-import type { Product } from '@/types/supabase'
+import type { Product, ReviewSummary } from '@/types/supabase'
+import { Stars } from '@/components/product-detail/ProductReviews'
 import toast from 'react-hot-toast'
 import { Minus, Plus } from 'lucide-react'
 
@@ -37,7 +38,13 @@ function CheckIcon() {
   )
 }
 
-export default function ProductHero({ product }: { product: Product }) {
+export default function ProductHero({
+  product,
+  reviewSummary,
+}: {
+  product: Product
+  reviewSummary?: ReviewSummary
+}) {
   const images = product.images?.length ? product.images : []
   const [selectedImage, setSelectedImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
@@ -201,6 +208,22 @@ export default function ProductHero({ product }: { product: Product }) {
           </div>
 
           <h1 className="np-display mt-4 text-[44px] sm:text-[60px] lg:text-[68px]">{product.name}</h1>
+
+          {!isComingSoon && (
+            <a href="#reviews" className="mt-3 inline-flex min-h-[32px] w-max items-center gap-2 text-[14px]">
+              {reviewSummary && reviewSummary.count > 0 ? (
+                <>
+                  <Stars value={reviewSummary.average} />
+                  <span className="font-bold">{reviewSummary.average.toFixed(1)}</span>
+                  <span className="underline underline-offset-4">
+                    ({reviewSummary.count} {reviewSummary.count === 1 ? 'review' : 'reviews'})
+                  </span>
+                </>
+              ) : (
+                <span className="font-semibold underline underline-offset-4">Be the first to review</span>
+              )}
+            </a>
+          )}
 
           {(extras.line || product.short_description) && (
             <p className="mt-3 text-[17px] leading-relaxed text-[#3d3d3d]">{extras.line ?? product.short_description}</p>
