@@ -16,7 +16,7 @@ export function inlineMarkdownToHtml(input: string): string {
   return escaped
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#12BC00] underline underline-offset-2 hover:text-[#0fa600]">$1</a>'
+      '<a href="$2" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#121212] underline underline-offset-2 hover:text-[#15803d]">$1</a>'
     )
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')

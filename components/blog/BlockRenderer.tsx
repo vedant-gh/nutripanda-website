@@ -98,7 +98,7 @@ function Block({ block }: { block: BlogBlock }) {
 
     case 'quote':
       return (
-        <blockquote className="my-8 border-l-4 border-[#12BC00] pl-5 sm:pl-6">
+        <blockquote className="my-8 border-l-4 border-[#121212] pl-5 sm:pl-6">
           <p className="font-heading text-xl leading-relaxed text-[#121212] sm:text-2xl">
             {block.text}
           </p>
@@ -135,7 +135,7 @@ function Block({ block }: { block: BlogBlock }) {
       const tone = block.tone
       const toneClass =
         tone === 'green'
-          ? 'bg-[#c8f25a] border-[#12BC00]/30'
+          ? 'bg-[#c8f25a] border-[#121212]'
           : tone === 'yellow'
             ? 'bg-amber-50 border-amber-300'
             : 'bg-[#fff1cf] border-[#121212]/15'
