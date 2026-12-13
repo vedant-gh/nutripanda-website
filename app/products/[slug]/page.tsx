@@ -91,7 +91,7 @@ function RelatedProductCard({ product }: { product: Product }) {
             src={url!}
             alt={product.name}
             fill
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className={`${url!.startsWith('/assets/products/') ? 'object-cover' : 'object-contain p-5'} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
             sizes="(max-width: 640px) 100vw, 400px"
           />
         )}

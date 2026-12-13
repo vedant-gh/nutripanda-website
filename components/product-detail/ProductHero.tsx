@@ -48,6 +48,8 @@ export default function ProductHero({ product }: { product: Product }) {
   const outOfStock = product.inventory_count <= 0
   const accentBg = ACCENT_BG[product.color_theme ?? ''] ?? 'bg-brand-green'
   const url = images[selectedImage]
+  // Curated square gallery images fill the frame; other (portrait) shots are shown whole.
+  const fit = (src?: string) => (src?.startsWith('/assets/products/') ? 'object-cover' : 'object-contain p-4')
   const hasImage = !!url && !url.includes('placehold.co')
 
   const hasDiscount =
@@ -121,7 +123,7 @@ export default function ProductHero({ product }: { product: Product }) {
                 src={url!}
                 alt={`${product.name}, image ${selectedImage + 1} of ${images.length}`}
                 fill
-                className="object-cover transition-transform duration-200 ease-out"
+                className={`${fit(url)} transition-transform duration-200 ease-out`}
                 style={{
                   transform: zoomOrigin ? 'scale(2.2)' : 'scale(1)',
                   transformOrigin: zoomOrigin ? `${zoomOrigin.x}% ${zoomOrigin.y}%` : 'center',
@@ -182,7 +184,7 @@ export default function ProductHero({ product }: { product: Product }) {
                   aria-current={i === selectedImage}
                   className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md border-2 sm:h-[72px] sm:w-[72px] ${i === selectedImage ? 'border-[#121212]' : 'border-transparent opacity-80 hover:opacity-100'}`}
                 >
-                  <Image src={img} alt="" fill className="object-cover" sizes="72px" />
+                  <Image src={img} alt="" fill className={fit(img) === 'object-cover' ? 'object-cover' : 'object-contain p-1'} sizes="72px" />
                 </button>
               ))}
             </div>
