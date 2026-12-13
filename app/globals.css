@@ -112,3 +112,31 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-15px) translateX(3px);
   }
 }
+
+/* ---------- Homepage redesign (scoped to .np-home) ---------- */
+.np-home {
+  --np-cream: #fff8e7;
+  --np-ink: #121212;
+  --np-lime: #c8f25a;
+  --np-green: #1fa84a;
+  background: var(--np-cream);
+  color: var(--np-ink);
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+.np-home h1, .np-home h2, .np-home h3 { font-family: inherit; }
+.np-home .np-display {
+  font-family: "Archivo Variable", "Arial Narrow", sans-serif;
+  font-stretch: 72%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+.np-home .np-display em { font-style: italic; }
+.np-home .np-num { font-family: "Archivo Variable", sans-serif; font-weight: 900; }
+.np-home details summary { list-style: none; cursor: pointer; }
+.np-home details summary::-webkit-details-marker { display: none; }
+.np-home details[open] .np-plus { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .np-home .animate-marquee { animation: none; }
+}

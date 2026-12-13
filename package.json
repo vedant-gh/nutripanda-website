@@ -12,6 +12,8 @@
     "test:shipping": "node --experimental-strip-types --test tests/proship-policy.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
     "@netlify/plugin-nextjs": "^5.15.9",
     "@supabase/supabase-js": "^2.112.4",
     "framer-motion": "^12.34.3",
