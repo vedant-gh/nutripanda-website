@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        width: 1024,
-        height: 939,
-        alt: "NutriPanda daily wellness gummies",
+        width: 1200,
+        height: 630,
+        alt: "NutriPanda: gummies with nothing to hide",
       },
     ],
   },

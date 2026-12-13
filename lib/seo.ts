@@ -29,9 +29,8 @@ export const KEYWORDS = [
 // Social / authority profiles (Organization sameAs).
 export const SAME_AS = ['https://instagram.com/nutripanda_og']
 
-// Default social-share image. A dedicated 1200×630 og-image is ideal; the hero
-// is used as a sensible fallback until one is designed.
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/hero.png`
+// Default 1200×630 social-share image (redesign).
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`
 export const LOGO_URL = `${SITE_URL}/assets/logo-main.png`
 
 /** Absolute URL for a site-relative path. */
@@ -56,9 +55,9 @@ export interface PageMetadataOptions {
 
 export const DEFAULT_SOCIAL_IMAGE: SocialImage = {
   url: DEFAULT_OG_IMAGE,
-  width: 1024,
-  height: 939,
-  alt: 'NutriPanda nutrition gummies',
+  width: 1200,
+  height: 630,
+  alt: 'NutriPanda: gummies with nothing to hide',
 }
 
 /** Build consistent canonical, Open Graph, and X/Twitter metadata for a page. */

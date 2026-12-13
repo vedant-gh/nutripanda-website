@@ -18,7 +18,7 @@ import {
 } from '@/lib/supabase/queries'
 import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils/format'
-import type { Product, Ingredient } from '@/types/supabase'
+import type { Product, Ingredient, ProductReview, ReviewSummary } from '@/types/supabase'
 
 // Always render from the live database so product/status changes show immediately.
 export const dynamic = 'force-dynamic'
@@ -124,7 +124,15 @@ function RelatedProductCard({ product }: { product: Product }) {
 
 // ── JSON-LD Structured Data ──
 
-function ProductJsonLd({ product }: { product: Product }) {
+function ProductJsonLd({
+  product,
+  reviews = [],
+  summary,
+}: {
+  product: Product
+  reviews?: ProductReview[]
+  summary?: ReviewSummary
+}) {
   const productUrl = absoluteUrl(`/products/${encodeURIComponent(product.slug)}`)
   const productImages = getProductGallery(product)
     .filter((image) => !image.includes('placehold.co'))
@@ -158,6 +166,25 @@ function ProductJsonLd({ product }: { product: Product }) {
         name: 'NutriPanda',
       },
     },
+    // Only real, published customer reviews — never placeholder ratings.
+    ...(summary && summary.count > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: summary.average.toFixed(1),
+            reviewCount: summary.count,
+            bestRating: 5,
+            worstRating: 1,
+          },
+          review: reviews.slice(0, 5).map((r) => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: r.reviewer_name },
+            datePublished: r.created_at.slice(0, 10),
+            reviewBody: r.body,
+            reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+          })),
+        }
+      : {}),
   }
 
   const breadcrumbJsonLd = {
@@ -220,7 +247,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
-      <ProductJsonLd product={product} />
+      <ProductJsonLd product={product} reviews={reviews} summary={reviewSummary} />
       <TrackProductView
         productId={product.id}
         productName={product.name}
