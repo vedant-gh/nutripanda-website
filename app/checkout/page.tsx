@@ -167,10 +167,10 @@ export default function CheckoutPage() {
     return (
       <>
         <Navbar />
-        <main className="mx-auto min-h-[60vh] max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <main className="mx-auto min-h-[60vh] max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8">
           <div className="animate-pulse space-y-6">
             <div className="h-8 w-48 rounded bg-gray-200" />
-            <div className="h-64 rounded-2xl bg-gray-100" />
+            <div className="h-64 rounded-lg bg-gray-100" />
           </div>
         </main>
         <Footer />
@@ -439,29 +439,29 @@ export default function CheckoutPage() {
       <Navbar />
 
       {/* Hero band */}
-      <section className="bg-[#f7fdf6]">
-        <div className="mx-auto max-w-7xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
-          <nav className="mb-5 text-xs text-gray-400 sm:text-sm">
-            <Link href="/products" className="transition-colors hover:text-gray-600">
+      <section className="bg-[#fff8e7] border-b-[1.5px] border-[#121212]">
+        <div className="mx-auto max-w-[1280px] px-4 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+          <nav className="mb-5 text-xs text-[#666] sm:text-sm">
+            <Link href="/products" className="transition-colors hover:text-[#3d3d3d]">
               Products
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-gray-700">Checkout</span>
+            <span className="text-[#2b2b2b]">Checkout</span>
           </nav>
-          <h1 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+          <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
             Checkout
           </h1>
-          <p className="mt-3 max-w-xl text-sm text-gray-500 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm text-[#555] sm:text-base">
             Enter your details below. Payment is secured by Razorpay.
           </p>
         </div>
       </section>
 
-      <main className="mx-auto min-h-[60vh] max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <main className="mx-auto min-h-[60vh] max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-start lg:gap-12">
           {/* Form — left on desktop, bottom on mobile */}
           <div className="flex-1 lg:max-w-[60%]">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+            <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-6 sm:p-8">
               <CheckoutForm
                 onSubmit={handleCheckout}
                 isLoading={isLoading}
@@ -484,17 +484,17 @@ export default function CheckoutPage() {
               />
 
               {/* Coupon code input */}
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
-                <h3 className="mb-3 text-sm font-semibold text-gray-900">Have a coupon?</h3>
+              <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-5 sm:p-6">
+                <h3 className="mb-3 text-sm font-semibold text-[#121212]">Have a coupon?</h3>
                 {couponApplied ? (
-                  <div className="flex items-center justify-between rounded-xl border border-[#12BC00]/30 bg-[#DCFDCC]/50 px-4 py-3">
+                  <div className="flex items-center justify-between rounded-xl border border-[#12BC00]/30 bg-[#c8f25a]/50 px-4 py-3">
                     <div>
-                      <span className="text-sm font-semibold text-gray-900">{couponCode}</span>
-                      <span className="ml-2 text-xs font-medium text-[#0fa600]">Applied</span>
+                      <span className="text-sm font-semibold text-[#121212]">{couponCode}</span>
+                      <span className="ml-2 text-xs font-medium text-[#15803D]">Applied</span>
                     </div>
                     <button
                       onClick={handleRemoveCoupon}
-                      className="text-xs font-medium text-gray-500 transition-colors hover:text-gray-900"
+                      className="text-xs font-medium text-[#555] transition-colors hover:text-[#121212]"
                     >
                       Remove
                     </button>
@@ -507,12 +507,12 @@ export default function CheckoutPage() {
                         placeholder="Enter coupon code"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                        className="flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-1 focus:ring-brand-green"
+                        className="min-w-0 flex-1 rounded-full border border-[#121212]/40 bg-white px-4 py-2.5 text-sm text-[#121212] placeholder:text-[#666] focus:border-[#121212] focus:outline-none focus:ring-1 focus:ring-[#121212]"
                       />
                       <button
                         onClick={() => handleApplyCoupon()}
                         disabled={couponLoading || !couponInput.trim()}
-                        className="rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                        className="min-h-[44px] shrink-0 rounded-full bg-[#121212] px-5 text-sm font-bold uppercase tracking-[0.06em] text-[#c8f25a] transition-opacity hover:opacity-90 disabled:opacity-50"
                       >
                         {couponLoading ? '...' : 'Apply'}
                       </button>
@@ -522,11 +522,11 @@ export default function CheckoutPage() {
               </div>
 
               {/* Trust strip */}
-              <div className="rounded-2xl border border-gray-200 bg-[#fafafa] p-5 sm:p-6">
-                <ul className="space-y-2.5 text-xs text-gray-600 sm:text-sm">
+              <div className="rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] p-5 sm:p-6">
+                <ul className="space-y-2.5 text-xs text-[#3d3d3d] sm:text-sm">
                   {[
                     'Free shipping on prepaid orders',
-                    '30-day satisfaction guarantee',
+                    'Damaged or wrong pack? We replace it',
                     'Secure payment via Razorpay',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2.5">

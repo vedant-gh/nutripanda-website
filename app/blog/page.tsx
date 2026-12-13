@@ -35,9 +35,9 @@ function FeaturedHero({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group grid overflow-hidden rounded-3xl border border-gray-200 bg-white transition-shadow hover:shadow-lg lg:grid-cols-2"
+      className="group grid overflow-hidden rounded-lg border border-[#121212]/15 bg-white transition-shadow hover:shadow-lg lg:grid-cols-2"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#DCFDCC] lg:aspect-auto lg:min-h-[380px]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#c8f25a] lg:aspect-auto lg:min-h-[380px]">
         {post.cover_image_url ? (
           <Image
             src={post.cover_image_url}
@@ -58,27 +58,27 @@ function FeaturedHero({ post }: { post: BlogPost }) {
 
       <div className="flex flex-col justify-center p-6 sm:p-10">
         <div className="mb-4 flex items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-[#12BC00] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+          <span className="inline-flex items-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] uppercase tracking-wide text-[#121212]">
             Featured
           </span>
           {chip && (
-            <span className="inline-flex items-center rounded-full bg-[#DCFDCC] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-800">
+            <span className="inline-flex items-center rounded-full bg-[#c8f25a] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#2b2b2b]">
               {chip}
             </span>
           )}
         </div>
 
-        <h2 className="font-heading text-2xl font-bold leading-tight tracking-tight text-gray-900 transition-colors group-hover:text-[#12BC00] sm:text-3xl lg:text-4xl">
+        <h2 className="font-heading text-2xl font-bold leading-tight tracking-tight text-[#121212] transition-colors group-hover:text-[#12BC00] sm:text-3xl lg:text-4xl">
           {post.title}
         </h2>
 
         {post.excerpt && (
-          <p className="mt-4 line-clamp-3 text-base leading-relaxed text-gray-500">
+          <p className="mt-4 line-clamp-3 text-base leading-relaxed text-[#555]">
             {post.excerpt}
           </p>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-400">
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#666]">
           {date && <span>{date}</span>}
           {date && post.reading_time ? <span aria-hidden="true">·</span> : null}
           {post.reading_time ? <span>{post.reading_time} min read</span> : null}
@@ -114,50 +114,50 @@ export default async function BlogIndexPage() {
     : posts
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
       <Navbar />
 
       {/* Hero band */}
-      <section className="bg-[#f7fdf6]">
-        <div className="mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8">
-          <nav className="mb-6 text-xs text-gray-400 sm:text-sm">
-            <Link href="/" className="transition-colors hover:text-gray-600">
+      <section className="bg-[#fff8e7] border-b-[1.5px] border-[#121212]">
+        <div className="mx-auto max-w-[1280px] px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8">
+          <nav className="mb-6 text-xs text-[#666] sm:text-sm">
+            <Link href="/" className="transition-colors hover:text-[#3d3d3d]">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-gray-700">Journal</span>
+            <span className="text-[#2b2b2b]">Journal</span>
           </nav>
 
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#DCFDCC] px-4 py-1.5">
-            <span className="text-xs font-semibold tracking-wide text-gray-800">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#c8f25a] px-4 py-1.5">
+            <span className="text-xs font-semibold tracking-wide text-[#2b2b2b]">
               The NutriPanda Journal
             </span>
           </div>
 
-          <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
+          <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
             Wellness,
             <br />
             <span className="text-[#12BC00]">made simple.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-500 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#555] sm:text-lg">
             Science-backed, easy-to-read stories on nutrition, immunity, and the
             small daily habits that add up. No jargon, no hype — just good stuff.
           </p>
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <main className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         {posts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-200 bg-[#fafafa] py-20 text-center">
-            <p className="font-heading text-xl font-bold text-gray-900">
+          <div className="rounded-lg border border-dashed border-[#121212]/15 bg-[#fff1cf] py-20 text-center">
+            <p className="font-heading text-xl font-bold text-[#121212]">
               Nothing here yet
             </p>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#555]">
               We are writing our first stories. Check back soon.
             </p>
             <Link
               href="/products"
-              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#12BC00] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0fa600]"
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-7 py-3 text-sm font-extrabold uppercase tracking-[0.06em] text-[#121212] transition-colors hover:bg-[#b5e43f]"
             >
               Shop the range
             </Link>
@@ -173,7 +173,7 @@ export default async function BlogIndexPage() {
             {rest.length > 0 && (
               <>
                 <div className="mb-8 sm:mb-10">
-                  <h2 className="font-heading text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                  <h2 className="font-heading text-2xl font-bold tracking-tight text-[#121212] sm:text-3xl">
                     Latest stories
                   </h2>
                 </div>

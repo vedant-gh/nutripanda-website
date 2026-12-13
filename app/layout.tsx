@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/archivo/wdth-italic.css";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 import {

@@ -1,12 +1,19 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import ProductCards from "@/components/ProductCards";
-import BrandSection from "@/components/BrandSection";
-import IngredientsSection from "@/components/IngredientsSection";
-import FounderStorySection from "@/components/FounderStorySection";
-import FAQSection from "@/components/FAQSection";
-import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import HomeProducts from "@/components/home/HomeProducts";
+import HomeNewsletter from "@/components/home/HomeNewsletter";
+import {
+  HomeHero,
+  HomeBand,
+  HomePlaybook,
+  HomeGoals,
+  HomeSpotlights,
+  HomeFounder,
+  HomeProof,
+  HomeGram,
+  HomeFAQ,
+} from "@/components/home/HomeSections";
+import { productExtras } from "@/components/home/product-extras";
 import {
   getFeaturedProducts,
   getComingSoonProducts,
@@ -48,8 +55,12 @@ export default async function Home() {
     ...comingSoon.filter((p) => !featuredIds.has(p.id)),
   ];
 
+  const live = featured.filter((p) => !p.is_coming_soon);
+  const immunity = live.find((p) => productExtras(p).kind === "immunity");
+  const skin = live.find((p) => productExtras(p).kind === "skin");
+
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="np-home min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -57,13 +68,19 @@ export default async function Home() {
         }}
       />
       <Navbar />
-      <HeroSection />
-      <ProductCards products={products} />
-      <BrandSection />
-      <IngredientsSection />
-      <FounderStorySection />
-      <FAQSection />
-      <ContactSection />
+      <main>
+        <HomeHero />
+        <HomeBand />
+        <HomeProducts products={products} />
+        <HomePlaybook />
+        <HomeGoals />
+        <HomeSpotlights immunity={immunity} skin={skin} />
+        <HomeFounder />
+        <HomeProof />
+        <HomeGram />
+        <HomeFAQ />
+      </main>
+      <HomeNewsletter />
       <Footer />
     </div>
   );

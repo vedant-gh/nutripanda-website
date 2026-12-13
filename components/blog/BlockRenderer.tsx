@@ -21,11 +21,11 @@ function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case 'heading':
       return block.level === 3 ? (
-        <h3 className="font-heading mt-8 mb-3 text-xl font-bold leading-snug tracking-tight text-gray-900 sm:text-2xl">
+        <h3 className="font-heading mt-8 mb-3 text-xl font-bold leading-snug tracking-tight text-[#121212] sm:text-2xl">
           {block.text}
         </h3>
       ) : (
-        <h2 className="font-heading mt-10 mb-4 text-2xl font-bold leading-snug tracking-tight text-gray-900 sm:text-3xl">
+        <h2 className="font-heading mt-10 mb-4 text-2xl font-bold leading-snug tracking-tight text-[#121212] sm:text-3xl">
           {block.text}
         </h2>
       )
@@ -33,7 +33,7 @@ function Block({ block }: { block: BlogBlock }) {
     case 'paragraph':
       return (
         <p
-          className="my-4 text-[1.0625rem] leading-8 text-gray-700"
+          className="my-4 text-[1.0625rem] leading-8 text-[#2b2b2b]"
           dangerouslySetInnerHTML={{ __html: inlineMarkdownToHtml(block.text) }}
         />
       )
@@ -48,7 +48,7 @@ function Block({ block }: { block: BlogBlock }) {
             : 'my-8'
       return (
         <figure className={wrapperClass}>
-          <div className="relative w-full overflow-hidden rounded-2xl bg-[#f3f3f3]">
+          <div className="relative w-full overflow-hidden rounded-lg bg-white">
             <Image
               src={block.url}
               alt={block.alt ?? ''}
@@ -59,7 +59,7 @@ function Block({ block }: { block: BlogBlock }) {
             />
           </div>
           {block.caption && (
-            <figcaption className="mt-2 text-center text-sm italic text-gray-500">
+            <figcaption className="mt-2 text-center text-sm italic text-[#555]">
               {block.caption}
             </figcaption>
           )}
@@ -76,7 +76,7 @@ function Block({ block }: { block: BlogBlock }) {
         <div className={`my-8 grid grid-cols-1 gap-4 ${cols}`}>
           {block.images.map((img, i) => (
             <figure key={i} className="flex flex-col">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f3f3f3]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
                 <Image
                   src={img.url}
                   alt={img.caption ?? ''}
@@ -86,7 +86,7 @@ function Block({ block }: { block: BlogBlock }) {
                 />
               </div>
               {img.caption && (
-                <figcaption className="mt-2 text-center text-sm italic text-gray-500">
+                <figcaption className="mt-2 text-center text-sm italic text-[#555]">
                   {img.caption}
                 </figcaption>
               )}
@@ -99,11 +99,11 @@ function Block({ block }: { block: BlogBlock }) {
     case 'quote':
       return (
         <blockquote className="my-8 border-l-4 border-[#12BC00] pl-5 sm:pl-6">
-          <p className="font-heading text-xl leading-relaxed text-gray-900 sm:text-2xl">
+          <p className="font-heading text-xl leading-relaxed text-[#121212] sm:text-2xl">
             {block.text}
           </p>
           {block.attribution && (
-            <cite className="mt-3 block text-sm font-medium not-italic text-gray-500">
+            <cite className="mt-3 block text-sm font-medium not-italic text-[#555]">
               — {block.attribution}
             </cite>
           )}
@@ -112,7 +112,7 @@ function Block({ block }: { block: BlogBlock }) {
 
     case 'list':
       return block.style === 'number' ? (
-        <ol className="my-4 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-gray-700 marker:text-[#12BC00] marker:font-semibold">
+        <ol className="my-4 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-[#2b2b2b] marker:text-[#12BC00] marker:font-semibold">
           {block.items.map((item, i) => (
             <li
               key={i}
@@ -121,7 +121,7 @@ function Block({ block }: { block: BlogBlock }) {
           ))}
         </ol>
       ) : (
-        <ul className="my-4 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-gray-700 marker:text-[#12BC00]">
+        <ul className="my-4 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-[#2b2b2b] marker:text-[#12BC00]">
           {block.items.map((item, i) => (
             <li
               key={i}
@@ -135,13 +135,13 @@ function Block({ block }: { block: BlogBlock }) {
       const tone = block.tone
       const toneClass =
         tone === 'green'
-          ? 'bg-[#DCFDCC] border-[#12BC00]/30'
+          ? 'bg-[#c8f25a] border-[#12BC00]/30'
           : tone === 'yellow'
             ? 'bg-amber-50 border-amber-300'
-            : 'bg-gray-50 border-gray-200'
+            : 'bg-[#fff1cf] border-[#121212]/15'
       return (
         <div
-          className={`my-8 flex gap-3 rounded-2xl border p-5 sm:p-6 ${toneClass}`}
+          className={`my-8 flex gap-3 rounded-lg border p-5 sm:p-6 ${toneClass}`}
         >
           {block.emoji && (
             <span className="shrink-0 text-2xl leading-7" aria-hidden="true">
@@ -150,12 +150,12 @@ function Block({ block }: { block: BlogBlock }) {
           )}
           <div className="min-w-0">
             {block.title && (
-              <p className="font-heading mb-1 text-base font-bold text-gray-900">
+              <p className="font-heading mb-1 text-base font-bold text-[#121212]">
                 {block.title}
               </p>
             )}
             <p
-              className="text-[1.0625rem] leading-7 text-gray-700"
+              className="text-[1.0625rem] leading-7 text-[#2b2b2b]"
               dangerouslySetInnerHTML={{
                 __html: inlineMarkdownToHtml(block.text),
               }}
@@ -167,14 +167,14 @@ function Block({ block }: { block: BlogBlock }) {
 
     case 'divider':
       return (
-        <hr className="mx-auto my-10 w-24 border-0 border-t border-gray-200" />
+        <hr className="mx-auto my-10 w-24 border-0 border-t border-[#121212]/15" />
       )
 
     case 'cta': {
       const isPrimary = (block.style ?? 'primary') === 'primary'
       const btnClass = isPrimary
-        ? 'bg-[#12BC00] text-white hover:bg-[#0fa600]'
-        : 'border border-gray-300 bg-white text-gray-900 hover:border-gray-400'
+        ? 'border-[1.5px] border-[#121212] bg-[#c8f25a] text-[#121212] hover:bg-[#b5e43f]'
+        : 'border border-[#121212]/40 bg-white text-[#121212] hover:border-gray-400'
       const classes = `inline-flex min-h-[44px] items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition-colors ${btnClass}`
       const isInternal = block.href.startsWith('/')
       return (
@@ -203,7 +203,7 @@ function Block({ block }: { block: BlogBlock }) {
       if (!embedUrl) return null
       return (
         <figure className="my-8">
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+          <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
             <iframe
               src={embedUrl}
               title={block.caption ?? 'YouTube video'}
@@ -213,7 +213,7 @@ function Block({ block }: { block: BlogBlock }) {
             />
           </div>
           {block.caption && (
-            <figcaption className="mt-2 text-center text-sm italic text-gray-500">
+            <figcaption className="mt-2 text-center text-sm italic text-[#555]">
               {block.caption}
             </figcaption>
           )}

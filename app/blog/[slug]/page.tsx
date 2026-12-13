@@ -128,7 +128,7 @@ export default async function BlogPostPage({
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
       <Navbar />
 
       <script
@@ -148,7 +148,7 @@ export default async function BlogPostPage({
         {/* Back link */}
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#555] transition-colors hover:text-[#121212]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -169,7 +169,7 @@ export default async function BlogPostPage({
         {(chip || (post.tags && post.tags.length > 0)) && (
           <div className="mt-8 flex flex-wrap items-center gap-2">
             {chip && (
-              <span className="inline-flex items-center rounded-full bg-[#DCFDCC] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-800">
+              <span className="inline-flex items-center rounded-full bg-[#c8f25a] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#2b2b2b]">
                 {chip}
               </span>
             )}
@@ -177,20 +177,20 @@ export default async function BlogPostPage({
         )}
 
         {/* Title */}
-        <h1 className="font-heading mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+        <h1 className="np-display text-[34px] sm:text-[48px] lg:text-[56px]">
           {post.title}
         </h1>
 
         {post.excerpt && (
-          <p className="mt-4 text-lg leading-relaxed text-gray-500">
+          <p className="mt-4 text-lg leading-relaxed text-[#555]">
             {post.excerpt}
           </p>
         )}
 
         {/* Meta row */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-400">
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#666]">
           {post.author && (
-            <span className="font-medium text-gray-600">{post.author}</span>
+            <span className="font-medium text-[#3d3d3d]">{post.author}</span>
           )}
           {post.author && date ? <span aria-hidden="true">·</span> : null}
           {date && <span>{date}</span>}
@@ -202,7 +202,7 @@ export default async function BlogPostPage({
 
         {/* Cover image */}
         {post.cover_image_url && (
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#DCFDCC] sm:mt-10">
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#c8f25a] sm:mt-10">
             <Image
               src={post.cover_image_url}
               alt={post.title}
@@ -221,11 +221,11 @@ export default async function BlogPostPage({
 
         {/* Tags footer */}
         {post.tags && post.tags.length > 0 && (
-          <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-8">
+          <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-[#121212]/10 pt-8">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600"
+                className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-[#3d3d3d]"
               >
                 #{tag}
               </span>
@@ -236,9 +236,9 @@ export default async function BlogPostPage({
 
       {/* Related reading */}
       {related.length > 0 && (
-        <section className="border-t border-gray-100 bg-[#f7fdf6]">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-            <h2 className="font-heading mb-8 text-2xl font-bold tracking-tight text-gray-900 sm:mb-10 sm:text-3xl">
+        <section className="border-t border-[#121212]/10 bg-[#fff8e7] border-b-[1.5px] border-[#121212]">
+          <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+            <h2 className="font-heading mb-8 text-2xl font-bold tracking-tight text-[#121212] sm:mb-10 sm:text-3xl">
               Related reading
             </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
