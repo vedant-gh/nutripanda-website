@@ -95,7 +95,7 @@ export default function ProductHero({ product }: { product: Product }) {
           {/* Image gallery */}
           <div>
             <div
-              className={`relative aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-white ${
+              className={`relative aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-[#f6f4ee] ${
                 hasImage ? 'cursor-zoom-in' : ''
               }`}
               onMouseMove={hasImage ? handleZoomMove : undefined}
@@ -106,7 +106,7 @@ export default function ProductHero({ product }: { product: Product }) {
                   src={url!}
                   alt={product.name}
                   fill
-                  className="object-contain p-6 transition-transform duration-200 ease-out"
+                  className="object-cover transition-transform duration-200 ease-out"
                   style={{
                     transform: zoomOrigin ? 'scale(2.2)' : 'scale(1)',
                     transformOrigin: zoomOrigin
@@ -195,7 +195,7 @@ export default function ProductHero({ product }: { product: Product }) {
                       src={img}
                       alt={`${product.name} ${i + 1}`}
                       fill
-                      className="bg-white object-contain p-1"
+                      className="object-cover"
                       sizes="64px"
                     />
                   </button>
