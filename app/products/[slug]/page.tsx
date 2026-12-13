@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ProductHero from '@/components/product-detail/ProductHero'
+import { getProductGallery } from '@/lib/product-gallery'
 import TrackProductView from '@/components/product-detail/TrackProductView'
 import ProductStory from '@/components/product-detail/ProductStory'
 import { getProductContent } from '@/lib/product-content'
@@ -240,7 +241,9 @@ function RelatedProductCard({ product }: { product: Product }) {
 
 function ProductJsonLd({ product }: { product: Product }) {
   const productUrl = absoluteUrl(`/products/${encodeURIComponent(product.slug)}`)
-  const productImages = product.images?.filter((image) => !image.includes('placehold.co')) ?? []
+  const productImages = getProductGallery(product)
+    .filter((image) => !image.includes('placehold.co'))
+    .map((image) => (image.startsWith('/') ? absoluteUrl(image) : image))
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -350,7 +353,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       </div>
 
       {/* Hero: image + info + add to cart */}
-      <ProductHero product={product} />
+      <ProductHero product={{ ...product, images: getProductGallery(product) }} />
 
       {/* Ingredients */}
       {product.ingredients && product.ingredients.length > 0 && (
