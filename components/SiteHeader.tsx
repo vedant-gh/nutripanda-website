@@ -96,7 +96,7 @@ export default function HomeHeader() {
 
           {/* Centre: logo */}
           <Link href="/" aria-label="NutriPanda home" className="flex justify-center">
-            <Image src="/assets/logo-main.png" alt="NutriPanda" width={160} height={57} priority className="h-8 w-auto sm:h-9" />
+            <Image src="/assets/logo-main.png" alt="NutriPanda" width={160} height={57} priority className="h-9 w-auto sm:h-10" />
           </Link>
 
           {/* Right: account + cart */}
