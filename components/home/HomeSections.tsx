@@ -3,69 +3,10 @@ import Link from "next/link";
 import type { Product } from "@/types/supabase";
 import { SpotlightBuy } from "@/components/home/HomeProducts";
 import { FAQS } from "@/lib/faq-data";
-
-function Check() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2.6" aria-hidden>
-      <path d="M5 12l5 5 9-10" />
-    </svg>
-  );
-}
+import HeroCarousel from "@/components/home/HeroCarousel";
 
 export function HomeHero() {
-  return (
-    <section className="relative overflow-hidden border-b-[1.5px] border-[#121212] bg-[#c8f25a]">
-      {/* Studio photo: tall crop on phones, wide crop from lg up */}
-      <Image
-        src="/assets/home/hero-studio-desktop.webp"
-        alt="Skin Support and Immunity Support Gummies boxes on a lime studio set with green gummy bears"
-        fill
-        priority
-        sizes="100vw"
-        className="hidden object-cover object-right lg:block"
-      />
-      <div className="relative mx-auto flex max-w-[1280px] flex-col px-4 pt-8 sm:px-6 lg:min-h-[640px] lg:justify-center lg:pb-16 lg:pt-14 xl:min-h-[700px]">
-        <div className="flex w-full min-w-0 flex-col gap-5 lg:max-w-[560px] lg:gap-6">
-          <p className="self-start rounded-full bg-[#121212] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#c8f25a] sm:text-[12px]">
-            Vegan immunity &amp; skin gummies · Made in India
-          </p>
-          <h1 className="np-display text-[54px] sm:text-[80px] lg:text-[96px]">
-            Gummies with <em className="text-[#15803d]">nothing</em> to hide.
-          </h1>
-          <p className="max-w-[520px] text-[17px] leading-relaxed sm:text-[20px]">
-            Real doses, <strong>printed on every pack.</strong> Every batch is tested by an NABL-accredited lab, so you can scan the QR and read the report yourself.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="#shop" className="inline-flex min-h-[54px] items-center rounded-full bg-[#121212] px-8 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a] hover:opacity-90">
-              Shop gummies
-            </Link>
-            <Link href="#lab-reports" className="inline-flex min-h-[54px] items-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7]/70 px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] hover:bg-[#fff8e7]">
-              See the lab reports
-            </Link>
-          </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-[14px] font-semibold">
-            {["100% vegan", "No added sugar", "FSSAI licensed", "Made in India"].map((t) => (
-              <li key={t} className="inline-flex items-center gap-1.5">
-                <Check />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="relative -mx-4 mt-6 aspect-[1080/1250] sm:-mx-6 lg:hidden">
-          <Image
-            src="/assets/home/hero-studio-mobile.webp"
-            alt="Skin Support and Immunity Support Gummies boxes on a lime studio set with green gummy bears"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div aria-hidden className="absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-[#c8f25a] to-transparent" />
-        </div>
-      </div>
-    </section>
-  );
+  return <HeroCarousel />;
 }
 
 export function HomeBand() {

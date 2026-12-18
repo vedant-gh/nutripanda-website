@@ -7,6 +7,7 @@ import type { Product } from '@/types/supabase'
  */
 const GALLERIES: Record<string, string[]> = {
   skin: [
+    '/assets/products/skin/00-hero.webp',
     '/assets/products/skin/01-pack.webp',
     '/assets/products/skin/02-in-hand.webp',
     '/assets/products/skin/03-benefits.webp',
@@ -19,6 +20,7 @@ const GALLERIES: Record<string, string[]> = {
   // Draft: built from the Immunity listing images. The live pack shot from
   // Supabase is shown first (see getProductGallery).
   immunity: [
+    '/assets/products/immunity/00-hero.webp',
     '/assets/products/immunity/02-key-actives.webp',
     '/assets/products/immunity/03-benefits.webp',
     '/assets/products/immunity/04-why.webp',
@@ -38,7 +40,7 @@ function galleryKey(product: Pick<Product, 'slug' | 'name'>): string | null {
 
 export function getProductGallery(product: Product): string[] {
   const key = galleryKey(product)
-  if (key === 'immunity') return [...(product.images?.slice(0, 1) ?? []), ...GALLERIES.immunity]
+  if (key === 'immunity') return [GALLERIES.immunity[0], ...(product.images?.slice(0, 1) ?? []), ...GALLERIES.immunity.slice(1)]
   if (key && GALLERIES[key]) return GALLERIES[key]
   return product.images ?? []
 }
