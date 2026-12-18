@@ -14,13 +14,22 @@ function Check() {
 
 export function HomeHero() {
   return (
-    <section className="relative">
-      <div className="mx-auto flex max-w-[1280px] flex-col-reverse items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:flex-row lg:gap-10 lg:pb-14 lg:pt-14">
-        <div className="flex w-full min-w-0 flex-col gap-5 lg:flex-1 lg:gap-6">
+    <section className="relative overflow-hidden border-b-[1.5px] border-[#121212] bg-[#c8f25a]">
+      {/* Studio photo: tall crop on phones, wide crop from lg up */}
+      <Image
+        src="/assets/home/hero-studio-desktop.webp"
+        alt="Skin Support and Immunity Support Gummies boxes on a lime studio set with green gummy bears"
+        fill
+        priority
+        sizes="100vw"
+        className="hidden object-cover object-right lg:block"
+      />
+      <div className="relative mx-auto flex max-w-[1280px] flex-col px-4 pt-8 sm:px-6 lg:min-h-[640px] lg:justify-center lg:pb-16 lg:pt-14 xl:min-h-[700px]">
+        <div className="flex w-full min-w-0 flex-col gap-5 lg:max-w-[560px] lg:gap-6">
           <p className="self-start rounded-full bg-[#121212] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#c8f25a] sm:text-[12px]">
             Vegan immunity &amp; skin gummies · Made in India
           </p>
-          <h1 className="np-display text-[54px] sm:text-[80px] lg:text-[104px]">
+          <h1 className="np-display text-[54px] sm:text-[80px] lg:text-[96px]">
             Gummies with <em className="text-[#15803d]">nothing</em> to hide.
           </h1>
           <p className="max-w-[520px] text-[17px] leading-relaxed sm:text-[20px]">
@@ -30,7 +39,7 @@ export function HomeHero() {
             <Link href="#shop" className="inline-flex min-h-[54px] items-center rounded-full bg-[#121212] px-8 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a] hover:opacity-90">
               Shop gummies
             </Link>
-            <Link href="#lab-reports" className="inline-flex min-h-[54px] items-center rounded-full border-[1.5px] border-[#121212] px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] hover:bg-[#121212]/5">
+            <Link href="#lab-reports" className="inline-flex min-h-[54px] items-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7]/70 px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] hover:bg-[#fff8e7]">
               See the lab reports
             </Link>
           </div>
@@ -43,25 +52,16 @@ export function HomeHero() {
             ))}
           </ul>
         </div>
-        <div className="relative flex w-full max-w-[520px] items-end justify-center lg:flex-1">
-          <div aria-hidden className="absolute left-[7%] top-[4%] aspect-square w-[86%] rounded-full bg-[#c8f25a]" />
+        <div className="relative -mx-4 mt-6 aspect-[1080/1250] sm:-mx-6 lg:hidden">
           <Image
-            src="/assets/home/hero-skin-cut.webp"
-            alt="NutriPanda panda mascot holding a Skin Support Gummies pack"
-            width={882}
-            height={1000}
+            src="/assets/home/hero-studio-mobile.webp"
+            alt="Skin Support and Immunity Support Gummies boxes on a lime studio set with green gummy bears"
+            fill
             priority
-            sizes="(max-width: 1024px) 80vw, 480px"
-            className="relative h-auto w-[78%] max-w-[460px]"
+            sizes="100vw"
+            className="object-cover"
           />
-          <Image
-            src="/assets/home/gummy-green.webp"
-            alt=""
-            aria-hidden
-            width={333}
-            height={500}
-            className="absolute bottom-6 left-[2%] h-auto w-[15%] max-w-[86px] -rotate-[14deg]"
-          />
+          <div aria-hidden className="absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-[#c8f25a] to-transparent" />
         </div>
       </div>
     </section>
@@ -135,21 +135,21 @@ export function HomeGoals() {
           What are you <em>working on?</em>
         </h2>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <Link href="#immunity" className="flex min-h-[190px] items-center justify-between gap-4 overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#F15A22] p-6 sm:p-8">
-            <span className="flex flex-col gap-2.5">
+          <Link href="#immunity" className="flex min-h-[220px] items-stretch justify-between overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#F15A22]">
+            <span className="flex flex-col justify-center gap-2.5 p-6 sm:p-8">
               <span className="text-[12px] font-bold uppercase tracking-[0.1em]">Immunity</span>
               <span className="np-display text-[36px] text-[#fff8e7] sm:text-[44px]">Sick every<br />season change?</span>
               <span className="text-[14px] font-extrabold uppercase tracking-[0.08em]">Shop immunity →</span>
             </span>
-            <Image src="/assets/home/panda-mascot.webp" alt="" aria-hidden width={565} height={800} className="h-auto w-[110px] shrink-0 sm:w-[140px]" />
+            <span className="relative w-[40%] shrink-0 border-l-[1.5px] border-[#121212]"><Image src="/assets/home/portrait-catch.webp" alt="" aria-hidden fill sizes="(max-width: 768px) 40vw, 260px" className="object-cover" /></span>
           </Link>
-          <Link href="#skin" className="flex min-h-[190px] items-center justify-between gap-4 overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#15803d] p-6 sm:p-8">
-            <span className="flex flex-col gap-2.5">
+          <Link href="#skin" className="flex min-h-[220px] items-stretch justify-between overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#15803d]">
+            <span className="flex flex-col justify-center gap-2.5 p-6 sm:p-8">
               <span className="text-[12px] font-bold uppercase tracking-[0.1em]">Skin</span>
               <span className="np-display text-[36px] text-[#fff8e7] sm:text-[44px]">Skin feeling<br />dull and dry?</span>
               <span className="text-[14px] font-extrabold uppercase tracking-[0.08em]">Shop skin →</span>
             </span>
-            <Image src="/assets/home/gummy-green.webp" alt="" aria-hidden width={333} height={500} className="h-auto w-[80px] shrink-0 rotate-[10deg] sm:w-[100px]" />
+            <span className="relative w-[40%] shrink-0 border-l-[1.5px] border-[#121212]"><Image src="/assets/home/portrait-smile.webp" alt="" aria-hidden fill sizes="(max-width: 768px) 40vw, 260px" className="object-cover object-[center_30%]" /></span>
           </Link>
         </div>
       </div>
@@ -172,8 +172,8 @@ export function HomeSpotlights({ immunity, skin }: { immunity?: Product; skin?: 
       {immunity && (
         <section id="immunity" className="scroll-mt-20 px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:flex-row lg:items-stretch lg:gap-10">
-            <div className="relative min-h-[340px] overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#fce3d3] lg:min-h-[460px] lg:flex-1">
-              <Image src="/assets/home/panda-immunity.webp" alt="NutriPanda mascot holding Immunity Support Gummies" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-contain p-6" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#ff8a3d] lg:aspect-auto lg:min-h-[560px] lg:flex-1">
+              <Image src="/assets/home/spot-immunity.webp" alt="Immunity Support Gummies box on an orange set with dark green spirulina gummy bears" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
             </div>
             <div className="flex flex-col justify-center gap-5 lg:flex-1">
               <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#C2410C]">Immunity Support Gummies</span>
@@ -193,8 +193,8 @@ export function HomeSpotlights({ immunity, skin }: { immunity?: Product; skin?: 
       {skin && (
         <section id="skin" className="scroll-mt-20 px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-16">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:flex-row-reverse lg:items-stretch lg:gap-10">
-            <div className="relative min-h-[380px] overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#d9f2c9] lg:min-h-[460px] lg:flex-1">
-              <Image src="/assets/home/skin-hand.webp" alt="Hand holding a Skin Support Gummies box with green bear gummies" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover object-[center_35%]" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#cfeedd] lg:aspect-auto lg:min-h-[560px] lg:flex-1">
+              <Image src="/assets/home/spot-skin.webp" alt="Skin Support Gummies box on a mint set with lime-green gummy bears" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
             </div>
             <div className="flex flex-col justify-center gap-5 lg:flex-1">
               <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#15803D]">Skin Support Gummies</span>
@@ -270,14 +270,19 @@ export function HomeGram() {
         href="https://instagram.com/nutripanda_og"
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-6 rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] p-7 sm:flex-row sm:p-10"
+        className="mx-auto flex max-w-[1280px] flex-col overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] sm:flex-row"
       >
+        <span className="relative aspect-square w-full shrink-0 border-b-[1.5px] border-[#121212] sm:aspect-auto sm:w-[38%] sm:border-b-0 sm:border-r-[1.5px]">
+          <Image src="/assets/home/gummy-texture.webp" alt="A pile of lime and spirulina-green NutriPanda gummy bears" fill sizes="(max-width: 640px) 100vw, 480px" className="object-cover" />
+        </span>
+        <span className="flex flex-1 flex-col items-start justify-center gap-5 p-7 sm:p-10">
         <span className="flex flex-col gap-3">
           <span className="np-display text-[44px] sm:text-[60px]">On the <em>#gram</em></span>
           <span className="text-[16px] leading-relaxed">Panda memes, ingredient breakdowns and the odd lab report. Come say hi.</span>
         </span>
         <span className="inline-flex min-h-[52px] shrink-0 items-center rounded-full bg-[#121212] px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a]">
           Follow @nutripanda_og
+        </span>
         </span>
       </a>
     </section>
