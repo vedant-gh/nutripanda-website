@@ -6,11 +6,6 @@ import Image from "next/image";
 import { useCartStore } from "@/lib/cart/store";
 import { getActivePublicCoupon } from "@/lib/utils/coupons";
 
-const PRODUCTS = [
-  { href: "/products/immunity-support", label: "Immunity", line: "Spirulina · Giloy · Zinc", img: "/assets/home/panda-immunity.webp", tint: "bg-[#ffe3c7]" },
-  { href: "/products/skin-support", label: "Skin", line: "Hyaluronic acid · Sea buckthorn", img: "/assets/products/skin/01-pack.webp", tint: "bg-[#e4f7c4]" },
-];
-
 const MAIN_LINKS = [
   { href: "/products", label: "Shop all" },
   { href: "/#lab-reports", label: "Lab reports" },
@@ -147,22 +142,7 @@ export default function HomeHeader() {
         </div>
 
         <div className="flex-1 overflow-y-auto px-4 pb-6 pt-5">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#121212]/60">Shop gummies</p>
-          <div className="grid grid-cols-2 gap-3">
-            {PRODUCTS.map((p) => (
-              <Link key={p.href} href={p.href} onClick={close} className="group overflow-hidden rounded-2xl border-[1.5px] border-[#121212] bg-white">
-                <div className={`relative aspect-square ${p.tint}`}>
-                  <Image src={p.img} alt="" fill sizes="180px" className="object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
-                </div>
-                <div className="border-t-[1.5px] border-[#121212] px-3 py-2.5">
-                  <p className="np-display text-[20px] leading-none">{p.label}</p>
-                  <p className="mt-1 text-[11px] leading-snug text-[#121212]/70">{p.line}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <nav aria-label="Main" className="mt-6 border-t-[1.5px] border-[#121212]">
+          <nav aria-label="Main" className="border-t-[1.5px] border-[#121212]">
             {MAIN_LINKS.map((n) => (
               <Link
                 key={n.href}
