@@ -172,7 +172,10 @@ export function HomeFounder() {
             Read our story
           </Link>
         </div>
-        <Image src="/assets/home/panda-upside.webp" alt="Panda mascot hanging upside down holding a gummy" width={700} height={534} className="h-auto w-full max-w-[340px]" />
+        <figure className="w-full lg:max-w-[560px] lg:flex-1">
+          <Image src="/assets/home/founder-stall.webp" alt="Founder Vedant Rinwa explaining NutriPanda gummies to a visitor at the NutriPanda stall" width={2040} height={1449} sizes="(max-width: 1024px) 100vw, 560px" className="h-auto w-full rounded-lg" />
+          <figcaption className="mt-3 text-[13px] text-[#bdb6a6]">Vedant Rinwa, founder, at the NutriPanda stall.</figcaption>
+        </figure>
       </div>
     </section>
   );

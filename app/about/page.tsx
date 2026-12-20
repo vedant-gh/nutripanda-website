@@ -25,7 +25,7 @@ const FOUNDER: {
 } = {
   name: 'Vedant Rinwa',
   role: 'Founder',
-  photo: null,
+  photo: '/assets/about/vedant.webp',
   bio: [
     'A microbiologist by training. Before starting NutriPanda in 2025, Vedant interned at DRDO and IIT Jodhpur and completed an industrial internship.',
   ],
@@ -349,6 +349,35 @@ export default function AboutPage() {
                     {line}
                   </p>
                 ))}
+              </div>
+            </div>
+
+            {/* In person */}
+            <div className="mt-12">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#555]">In person</p>
+              <h3 className="font-heading mt-1 text-2xl font-bold text-[#121212] sm:text-3xl">
+                We&apos;d rather explain it face to face
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#3d3d3d]">
+                At our stall, Vedant walks visitors through every dose on the pack and how to check the lab report. Ask us the same questions online: we answer every message.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <Image
+                  src="/assets/about/stall-visitor-2.webp"
+                  alt="Vedant explaining NutriPanda Skin and Immunity gummies to a visitor at the NutriPanda stall"
+                  width={2316}
+                  height={1449}
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="h-full w-full rounded-lg object-cover"
+                />
+                <Image
+                  src="/assets/about/stall-visitor-1.webp"
+                  alt="A visitor reading a NutriPanda pack while Vedant explains the ingredients"
+                  width={2576}
+                  height={1449}
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="h-full w-full rounded-lg object-cover"
+                />
               </div>
             </div>
           </div>
