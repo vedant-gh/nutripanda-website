@@ -47,19 +47,19 @@ const PLAYBOOK = [
 
 export function HomePlaybook() {
   return (
-    <section className="bg-[#121212] px-4 py-20 text-[#fff8e7] sm:px-6 sm:py-24">
+    <section className="bg-[#fff1cf] px-4 py-20 text-[#121212] sm:px-6 sm:py-24">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 sm:gap-12">
         <h2 className="np-display text-center text-[44px] sm:text-[64px] lg:text-[76px]">
-          Our panda <em className="text-[#c8f25a]">playbook</em>
+          Our panda <em className="text-[#15803d]">playbook</em>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {PLAYBOOK.map((c) => (
-            <div key={c.t} className="flex flex-col gap-3 rounded-md border-[1.5px] border-[#fff8e7] p-6 sm:p-7">
-              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" strokeWidth="2.5" aria-hidden>
+            <div key={c.t} className="flex flex-col gap-3 rounded-xl bg-white p-6 sm:p-7">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#15803d" strokeWidth="2.5" aria-hidden>
                 {c.icon}
               </svg>
               <h3 className="text-[19px] font-extrabold uppercase tracking-[0.02em]">{c.t}</h3>
-              <p className="text-[15px] leading-relaxed text-[#e6e0d0]">{c.d}</p>
+              <p className="text-[15px] leading-relaxed text-[#3d3d3d]">{c.d}</p>
             </div>
           ))}
         </div>
@@ -192,7 +192,7 @@ export function HomeProof() {
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {steps.map((s) => (
-            <div key={s.n} className="flex flex-col gap-2.5 rounded-lg border-[1.5px] border-[#121212] bg-[#fff8e7] p-6 sm:p-7">
+            <div key={s.n} className="flex flex-col gap-2.5 rounded-xl bg-[#fff8e7] p-6 sm:p-7">
               <span className="np-num text-[48px] leading-none">{s.n}</span>
               <h3 className="text-[19px] font-extrabold uppercase">{s.t}</h3>
               <p className="text-[15px] leading-relaxed">{s.d}</p>
@@ -211,9 +211,9 @@ export function HomeGram() {
         href="https://instagram.com/nutripanda_og"
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-auto flex max-w-[1280px] flex-col overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] sm:flex-row"
+        className="mx-auto flex max-w-[1280px] flex-col overflow-hidden rounded-xl bg-[#fff1cf] sm:flex-row"
       >
-        <span className="relative aspect-square w-full shrink-0 border-b-[1.5px] border-[#121212] sm:aspect-auto sm:w-[38%] sm:border-b-0 sm:border-r-[1.5px]">
+        <span className="relative aspect-square w-full shrink-0 sm:aspect-auto sm:w-[38%]">
           <Image src="/assets/home/gummy-texture.webp" alt="A pile of lime and spirulina-green NutriPanda gummy bears" fill sizes="(max-width: 640px) 100vw, 480px" className="object-cover" />
         </span>
         <span className="flex flex-1 flex-col items-start justify-center gap-5 p-7 sm:p-10">
