@@ -188,7 +188,7 @@ export function HomeProof() {
     <section id="lab-reports" className="scroll-mt-20 border-y-[1.5px] border-[#121212] bg-[#c8f25a] px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10">
         <h2 className="np-display text-center text-[44px] sm:text-[64px] lg:text-[76px]">
-          Don&apos;t trust us. <em>Scan us.</em>
+          Don&apos;t trust us? <em>Scan us.</em>
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {steps.map((s) => (
