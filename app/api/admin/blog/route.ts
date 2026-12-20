@@ -1,3 +1,4 @@
+import { revalidatePublicPages } from '@/lib/cache/revalidate-public'
 import { NextResponse } from 'next/server'
 import { requireDashboardRole } from '@/lib/utils/admin-auth'
 import { handleCors, withCors } from '@/lib/utils/api-helpers'
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
 
   try {
     const post = await createBlogPost(parsed.data)
+    revalidatePublicPages()
     return blogResponse(request, { post }, { status: 201 })
   } catch (error) {
     console.error('Admin create blog post error:', error)

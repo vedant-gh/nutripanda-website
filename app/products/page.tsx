@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ProductTile } from '@/components/home/HomeProducts'
 import { getAllProducts, getComingSoonProducts } from '@/lib/supabase/queries'
-import { buildPageMetadata } from '@/lib/seo'
+import { absoluteUrl, buildPageMetadata, SITE_URL } from '@/lib/seo'
 
 export const metadata = buildPageMetadata({
   title: 'Shop Daily Wellness Gummies | NutriPanda',
@@ -12,8 +12,9 @@ export const metadata = buildPageMetadata({
   path: '/products',
 })
 
-// Always render from the live database so product/status changes show immediately.
-export const dynamic = 'force-dynamic'
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 const TRUST_POINTS = [
   'Free shipping on prepaid orders',
@@ -30,8 +31,36 @@ export default async function ProductsPage() {
   const liveIds = new Set(products.map((p) => p.id))
   const upcoming = comingSoon.filter((p) => !liveIds.has(p.id))
 
+  const listed = [...products, ...comingSoon.filter((c) => !products.some((p) => p.id === c.id))]
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${absoluteUrl('/products')}#collection`,
+    url: absoluteUrl('/products'),
+    name: 'NutriPanda vegan gummies',
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: listed.length,
+      itemListElement: listed.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absoluteUrl(`/products/${encodeURIComponent(p.slug)}`),
+        name: p.name,
+      })),
+    },
+  }
+
   return (
     <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(collectionJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <Navbar />
 
       <section className="border-b-[1.5px] border-[#121212] px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-8">

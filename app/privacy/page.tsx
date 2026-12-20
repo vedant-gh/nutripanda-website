@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy | NutriPanda",
   description:
     "How Nutripanda Life Care collects, uses, and protects your personal information on nutripanda.in.",
   path: "/privacy",

@@ -8,6 +8,7 @@ import { getActivePublicCoupon } from '@/lib/utils/coupons'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
+import { productImageAlt } from '@/lib/utils/image-alt'
 import type { Product, ReviewSummary } from '@/types/supabase'
 import { Stars } from '@/components/product-detail/ProductReviews'
 import toast from 'react-hot-toast'
@@ -128,7 +129,7 @@ export default function ProductHero({
             {hasImage ? (
               <Image
                 src={url!}
-                alt={`${product.name}, image ${selectedImage + 1} of ${images.length}`}
+                alt={productImageAlt(product.name, url!, selectedImage)}
                 fill
                 className={`${fit(url)} transition-transform duration-200 ease-out`}
                 style={{
@@ -187,7 +188,7 @@ export default function ProductHero({
                   key={i}
                   type="button"
                   onClick={() => { setZoomOrigin(null); setSelectedImage(i) }}
-                  aria-label={`Show image ${i + 1}`}
+                  aria-label={`Show ${productImageAlt(product.name, img, i)}`}
                   aria-current={i === selectedImage}
                   className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md border-2 sm:h-[72px] sm:w-[72px] ${i === selectedImage ? 'border-[#121212]' : 'border-transparent opacity-80 hover:opacity-100'}`}
                 >

@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Return, Refund & Replacement Policy",
+  title: "Return, Refund and Replacement Policy | NutriPanda",
   description:
     "Eligibility, claim process, refunds, and cancellation terms for Nutripanda orders.",
   path: "/returns",
