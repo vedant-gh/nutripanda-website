@@ -18,7 +18,7 @@ export function productExtras(p: Product): ProductExtras {
       line: "Spirulina, giloy and zinc to support your immune system, every day.",
       tint: "#fce3d3",
       doses: [
-        { label: "Spirulina", amount: "300mg" },
+        { label: "Spirulina", amount: "600mg" },
         { label: "Giloy", amount: "200mg" },
         { label: "Zinc", amount: "10mg" },
       ],

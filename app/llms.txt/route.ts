@@ -43,7 +43,7 @@ export async function GET() {
     "- Every batch is tested by an independent NABL-accredited lab. A QR code on each pack opens the Certificate of Analysis for that batch."
   );
   lines.push(
-    "- Immunity Support (per serving): spirulina 300 mg, giloy extract 200 mg, elemental zinc 10 mg."
+    "- Immunity Support (per serving): spirulina 600 mg, giloy extract 200 mg, elemental zinc 10 mg."
   );
   lines.push(
     "- Skin Support (per serving): hyaluronic acid 99 mg, sea buckthorn extract 100 mg, plus vitamin C, zinc, rosehip, grapeseed and bamboo silica."

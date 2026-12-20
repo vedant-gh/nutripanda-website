@@ -84,7 +84,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       heading: 'Why we made Immunity Support',
       paragraphs: [
         'A lot of supplements in India list impressive ingredients at amounts too small to matter. The industry calls it "angel dusting": a pinch of the hero ingredient so it can go on the label. We started NutriPanda to do the opposite and put real, label-declared doses in a format people will actually keep taking.',
-        'So every serving states exactly what you get: 300 mg of spirulina, 200 mg of giloy (Tinospora cordifolia, a herb used in Ayurveda for generations) and 10 mg of elemental zinc. Elemental means the zinc itself, not the weight of the whole compound, which is the number that actually counts. Zinc contributes to the normal function of the immune system.',
+        'So every serving states exactly what you get: 600 mg of spirulina, 200 mg of giloy (Tinospora cordifolia, a herb used in Ayurveda for generations) and 10 mg of elemental zinc. Elemental means the zinc itself, not the weight of the whole compound, which is the number that actually counts. Zinc contributes to the normal function of the immune system.',
         'Those amounts are not a promise on the front of the pack. An independent NABL-accredited lab tests every batch against them, and the QR code on your pack opens the report for your batch.',
       ],
     },
@@ -102,7 +102,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         },
         {
           pain: '"Greens? Most days it\'s chai and whatever\'s quick."',
-          help: 'Spirulina is a green algae people add when their meals skip the greens. You get 300 mg of it in every serving.',
+          help: 'Spirulina is a green algae people add when their meals skip the greens. You get 600 mg of it in every serving.',
         },
         {
           pain: '"I buy tablets, then forget them after a week."',
@@ -129,7 +129,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       {
         question: 'What is in each serving of Immunity Support?',
         answer:
-          'Two gummies give you 300 mg of spirulina, 200 mg of giloy and 10 mg of elemental zinc, set with fruit pectin and sweetened with monk fruit. The full ingredient list is in Key Ingredients above.',
+          'Two gummies give you 600 mg of spirulina, 200 mg of giloy and 10 mg of elemental zinc, set with fruit pectin and sweetened with monk fruit. The full ingredient list is in Key Ingredients above.',
       },
       {
         question: 'Does Immunity Support contain sugar?',

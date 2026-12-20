@@ -79,7 +79,7 @@ const SLIDES: Slide[] = [
     ),
     body: (
       <>
-        <strong>Spirulina 300mg, giloy 200mg and zinc 10mg</strong> in 2 vegan gummies. Zinc contributes to normal immune function.
+        <strong>Spirulina 600mg, giloy 200mg and zinc 10mg</strong> in 2 vegan gummies. Zinc contributes to normal immune function.
       </>
     ),
     primary: { href: "/products/immunity-support", label: "Shop Immunity" },

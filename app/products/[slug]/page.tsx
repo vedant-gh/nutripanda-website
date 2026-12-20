@@ -62,6 +62,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   })
 }
 
+// Per-serving doses (2 gummies) as printed on the pack. Overrides stale values in
+// the shared database without touching the live site.
+const DOSE_FIXES: Record<string, { amount: string; unit: string }> = {
+  spirulina: { amount: '600', unit: 'mg' },
+}
+
+function withLabelDoses(ingredients: Ingredient[]): Ingredient[] {
+  return ingredients.map((ing) => {
+    const fix = DOSE_FIXES[(ing.name ?? '').trim().toLowerCase()]
+    return fix && ing.amount ? { ...ing, ...fix } : ing
+  })
+}
+
 // ── Sub-sections ──
 
 function IngredientsSection({
@@ -288,7 +301,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </h2>
             <p className="-mt-4 mb-8 text-[15px] text-[#3d3d3d]">Every dose per serving, exactly as printed on the pack.</p>
             <IngredientsSection
-              ingredients={product.ingredients}
+              ingredients={withLabelDoses(product.ingredients)}
               colorTheme={product.color_theme}
             />
           </div>

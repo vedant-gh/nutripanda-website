@@ -11,7 +11,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "What ingredients are in your gummies?",
     answer:
-      "Immunity Support has spirulina (300 mg), giloy extract (200 mg) and elemental zinc (10 mg) per serving. Skin Support has hyaluronic acid (99 mg), sea buckthorn extract (100 mg), vitamin C, zinc, rosehip, grapeseed and bamboo silica. Both use a fruit-pectin base and monk fruit, with no added sugar. Every dose is printed on the pack and each product page lists the full breakdown.",
+      "Immunity Support has spirulina (600 mg), giloy extract (200 mg) and elemental zinc (10 mg) per serving. Skin Support has hyaluronic acid (99 mg), sea buckthorn extract (100 mg), vitamin C, zinc, rosehip, grapeseed and bamboo silica. Both use a fruit-pectin base and monk fruit, with no added sugar. Every dose is printed on the pack and each product page lists the full breakdown.",
   },
   {
     question: "Are your products vegan?",

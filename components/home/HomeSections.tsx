@@ -121,7 +121,7 @@ export function HomeSpotlights({ immunity, skin }: { immunity?: Product; skin?: 
               <h2 className="np-display text-[40px] sm:text-[56px] lg:text-[64px]">Your daily <em>immunity</em> habit</h2>
               <p className="max-w-[540px] text-[17px] leading-relaxed">Spirulina, giloy and zinc in one tasty, vegan gummy that supports your immune system every day. For teens and adults.</p>
               <div className="grid max-w-[560px] grid-cols-3 gap-2.5 sm:gap-3">
-                <DoseTile amount="300mg" label="Spirulina" />
+                <DoseTile amount="600mg" label="Spirulina" />
                 <DoseTile amount="200mg" label="Giloy extract" />
                 <DoseTile amount="10mg" label="Elemental zinc" />
               </div>
