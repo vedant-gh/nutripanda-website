@@ -7,7 +7,7 @@ import Footer from '@/components/Footer'
 import ProductHero from '@/components/product-detail/ProductHero'
 import { getProductGallery } from '@/lib/product-gallery'
 import TrackProductView from '@/components/product-detail/TrackProductView'
-import ProductStory from '@/components/product-detail/ProductStory'
+import ProductStory, { ProductPainPoints } from '@/components/product-detail/ProductStory'
 import ProductReviews from '@/components/product-detail/ProductReviews'
 import { getProductContent } from '@/lib/product-content'
 import {
@@ -275,6 +275,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       {/* Hero: image + info + add to cart */}
       <ProductHero product={{ ...product, images: getProductGallery(product) }} reviewSummary={reviewSummary} />
+
+      {/* Pain points + who it's for */}
+      {content && <ProductPainPoints content={content} />}
 
       {/* Ingredients */}
       {product.ingredients && product.ingredients.length > 0 && (

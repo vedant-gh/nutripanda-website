@@ -20,8 +20,11 @@ export interface ProductContent {
   summary: string
   /** "Why we made it" paragraphs. */
   why: { heading: string; paragraphs: string[] }
+  /** "Sound familiar?" block shown right under the hero. */
+  painPoints: { heading: string; intro: string; items: { pain: string; help: string }[] }
+  /** Who should take it, as short personas. */
+  personas: { title: string; body: string }[]
   howToTake: string[]
-  whoItsFor: string[]
   notFor: string[]
   faqs: ProductFaq[]
 }
@@ -85,13 +88,37 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         'Those amounts are not a promise on the front of the pack. An independent NABL-accredited lab tests every batch against them, and the QR code on your pack opens the report for your batch.',
       ],
     },
-    howToTake: SHARED_HOW_TO_TAKE,
-    whoItsFor: [
-      'Adults who want a simple daily zinc and spirulina routine without swallowing tablets.',
-      'People who read labels and want to know the actual dose, not just the ingredient name.',
-      'Vegans and vegetarians: the gummies are 100% plant-based, set with fruit pectin.',
-      'Anyone avoiding added sugar: monk fruit does the sweetening.',
+    painPoints: {
+      heading: 'Sound familiar?',
+      intro: 'Immunity Support is for the days when your routine is doing a lot and your plate is not.',
+      items: [
+        {
+          pain: '"Every time the season changes, I\'m the first one down."',
+          help: 'Each serving gives you 10 mg of zinc, which contributes to the normal function of the immune system. Two gummies a day keeps it steady through the switch.',
+        },
+        {
+          pain: '"Office, metro, flights. Whatever is going around, I\'m around it."',
+          help: 'Crowded days are when a daily habit matters most. No water, no tablet, no fuss: chew two and go.',
+        },
+        {
+          pain: '"Greens? Most days it\'s chai and whatever\'s quick."',
+          help: 'Spirulina is a green algae people add when their meals skip the greens. You get 300 mg of it in every serving.',
+        },
+        {
+          pain: '"I buy tablets, then forget them after a week."',
+          help: 'They taste like a treat, so you actually look forward to them. Habits that taste good are the ones that stick.',
+        },
+      ],
+    },
+    personas: [
+      { title: 'Office-goers and commuters', body: 'Packed metros, shared ACs and back-to-back meetings.' },
+      { title: 'Students and hostel life', body: 'Mess food, late nights and exam season.' },
+      { title: 'Frequent travellers', body: 'New cities, new food, broken routines.' },
+      { title: 'Busy parents', body: 'Looking after everyone else first. This one is for you.' },
+      { title: 'Season-change sufferers', body: 'Anyone who dreads the switch to monsoon or winter.' },
+      { title: 'Tablet-haters', body: 'Anyone who wants a daily routine without swallowing pills.' },
     ],
+    howToTake: SHARED_HOW_TO_TAKE,
     notFor: SHARED_NOT_FOR,
     faqs: [
       {
@@ -136,15 +163,39 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         'We started NutriPanda because too many supplements in India rely on "angel dusting": a token amount of the hero ingredient so it can appear on the front of the pack. Every Skin Support batch is tested by an independent NABL-accredited lab, and the report is one QR scan away.',
       ],
     },
+    painPoints: {
+      heading: 'Sound familiar?',
+      intro: 'Skin Support is for skin that is doing its best against long days, dry air and too little water.',
+      items: [
+        {
+          pain: '"My skin feels tight and dry by 4 pm, no matter what I put on it."',
+          help: 'Creams work on the outside. Each serving has 99 mg of hyaluronic acid for hydration support from within.',
+        },
+        {
+          pain: '"AC all day at work, heater all night in winter."',
+          help: 'Dry air pulls moisture from your skin. A daily serving pairs with your water bottle and moisturiser, not instead of them.',
+        },
+        {
+          pain: '"Late nights and screens. My face looks as tired as I feel."',
+          help: 'Vitamin C contributes to normal collagen formation for the normal function of the skin, and zinc contributes to the maintenance of normal skin.',
+        },
+        {
+          pain: '"I have a 7-step routine and still feel like something is missing."',
+          help: 'Skin care is also what you put in. Two gummies a day add sea buckthorn, rosehip and grapeseed to the routine.',
+        },
+      ],
+    },
+    personas: [
+      { title: 'AC-all-day workers', body: 'Eight hours of dry office air shows on your skin.' },
+      { title: 'Screen-heavy, sleep-light', body: 'Late nights, long screen hours, tired-looking skin.' },
+      { title: 'Winter-dry skin', body: 'Anyone whose skin feels tight when the weather turns.' },
+      { title: 'Low water drinkers', body: 'You know you should drink more. This is a backup, not a replacement.' },
+      { title: 'Skincare lovers', body: 'Already doing the outside. Add the inside.' },
+      { title: 'Pill-avoiders', body: 'Want a skin supplement that does not feel like medicine.' },
+    ],
     howToTake: [
       ...SHARED_HOW_TO_TAKE,
       'Give it time. Skin renews over weeks, so judge it after consistent daily use rather than after a few days.',
-    ],
-    whoItsFor: [
-      'Adults who want a hyaluronic acid supplement with a meaningful, declared dose.',
-      'People who prefer a chewable over capsules or powders.',
-      'Vegans and vegetarians: set with fruit pectin, no gelatin, no animal-derived ingredients.',
-      'Anyone who wants to check the lab report for their own batch before trusting the label.',
     ],
     notFor: SHARED_NOT_FOR,
     faqs: [

@@ -82,17 +82,9 @@ export default function ProductStory({
           </div>
           <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-6 sm:p-8">
             <h2 className="np-display mb-5 text-[30px] sm:text-[38px]">
-              Who it&apos;s for
+              Before you start
             </h2>
-            <ul className="space-y-3 text-[16px] text-[#2b2b2b]">
-              {content.whoItsFor.map((line) => (
-                <li key={line} className="flex gap-3">
-                  <Tick />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-            <h3 className="mb-3 mt-6 text-[15px] font-extrabold uppercase tracking-[0.04em]">
+            <h3 className="mb-3 text-[15px] font-extrabold uppercase tracking-[0.04em]">
               Check with a doctor first
             </h3>
             <ul className="space-y-3 text-[14px] text-[#555]">
@@ -167,5 +159,52 @@ export default function ProductStory({
         </div>
       </section>
     </>
+  )
+}
+
+/**
+ * "Sound familiar?" + "Made for" block, shown right under the product hero
+ * so the page opens on the buyer's problem, not the ingredient list.
+ */
+export function ProductPainPoints({ content }: { content: ProductContent }) {
+  const { painPoints, personas } = content
+  return (
+    <section className="border-t-[1.5px] border-[#121212] bg-[#c8f25a] px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-[1280px]">
+        <h2 className="np-display mb-3 text-[40px] sm:text-[60px]">
+          {painPoints.heading.replace('?', '')}<em>?</em>
+        </h2>
+        <p className="mb-10 max-w-2xl text-[17px] leading-relaxed text-[#2b2b2b]">{painPoints.intro}</p>
+        <div className="grid gap-4 md:grid-cols-2">
+          {painPoints.items.map((item) => (
+            <div key={item.pain} className="flex flex-col gap-3 rounded-xl bg-[#fff8e7] p-6 sm:p-8">
+              <p className="np-display text-[22px] leading-tight sm:text-[26px]">{item.pain}</p>
+              <p className="text-[15px] leading-relaxed text-[#3d3d3d]">
+                <span className="font-bold text-[#15803d]">How it helps: </span>
+                {item.help}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="np-display mb-6 mt-16 text-[36px] sm:text-[52px]">
+          Made <em>for</em>
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {personas.map((p) => (
+            <div key={p.title} className="flex gap-3 rounded-xl bg-white p-5">
+              <Tick className="text-[#15803d]" />
+              <div>
+                <p className="text-[16px] font-extrabold">{p.title}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#555]">{p.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-[13px] text-[#3d3d3d]">
+          For adults. A nutritional supplement, not a medicine. Use alongside a balanced diet, water and sleep.
+        </p>
+      </div>
+    </section>
   )
 }
