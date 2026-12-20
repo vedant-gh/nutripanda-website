@@ -364,8 +364,8 @@ export default function AboutPage() {
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <Image
                   src="/assets/about/stall-visitor-2.webp"
-                  alt="Vedant explaining NutriPanda Skin and Immunity gummies to a visitor at the NutriPanda stall"
-                  width={2316}
+                  alt="Vedant talking two visitors through NutriPanda Skin and Immunity gummies at the NutriPanda stall"
+                  width={2240}
                   height={1449}
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="h-full w-full rounded-lg object-cover"

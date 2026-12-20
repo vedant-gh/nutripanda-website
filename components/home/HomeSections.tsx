@@ -173,7 +173,7 @@ export function HomeFounder() {
           </Link>
         </div>
         <figure className="w-full lg:max-w-[560px] lg:flex-1">
-          <Image src="/assets/home/founder-stall.webp" alt="Founder Vedant Rinwa explaining NutriPanda gummies to a visitor at the NutriPanda stall" width={2040} height={1449} sizes="(max-width: 1024px) 100vw, 560px" className="h-auto w-full rounded-lg" />
+          <Image src="/assets/home/founder-stall.webp" alt="Founder Vedant Rinwa explaining NutriPanda gummies to a visitor at the NutriPanda stall" width={2240} height={1449} sizes="(max-width: 1024px) 100vw, 560px" className="h-auto w-full rounded-lg" />
           <figcaption className="mt-3 text-[13px] text-[#bdb6a6]">Vedant Rinwa, founder, at the NutriPanda stall.</figcaption>
         </figure>
       </div>
