@@ -318,8 +318,8 @@ export default function AboutPage() {
               ))}
             </ul>
             <p className="mt-6 text-base leading-relaxed text-gray-600 sm:text-lg">
-              We also sell only on nutripanda.in, with no marketplaces in between, so every
-              pack ships straight from us.
+              Buy direct on nutripanda.in or from our official NutriPanda store on Amazon.
+              Either way, scan the QR on your pack to see that batch&apos;s lab report.
             </p>
 
             {/* Founder card */}
