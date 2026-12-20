@@ -10,11 +10,17 @@ import {
   getBlogPostBySlug,
   getRelatedBlogPosts,
 } from '@/lib/supabase/queries'
-import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
+import { absoluteUrl, DEFAULT_SOCIAL_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 // Statically generated and cached at the edge; refreshed every 5 minutes and
 // immediately whenever content is changed through the admin API.
 export const revalidate = 300
+
+// Render each page on its first visit, then serve it from the cache (ISR).
+// Without this, Next.js renders these dynamic routes on every request.
+export async function generateStaticParams() {
+  return []
+}
 
 function formatDate(value: string | null): string | null {
   if (!value) return null
@@ -49,9 +55,11 @@ export async function generateMetadata({
     post.excerpt ??
     `Read ${post.title} in the NutriPanda Journal.`
   const canonical = absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`)
-  const images = post.cover_image_url
-    ? [{ url: post.cover_image_url, alt: post.title }]
-    : undefined
+  const images = [
+    post.cover_image_url
+      ? { url: post.cover_image_url, alt: post.title }
+      : { url: DEFAULT_SOCIAL_IMAGE.url, alt: DEFAULT_SOCIAL_IMAGE.alt },
+  ]
 
   return {
     title: { absolute: browserTitle },
@@ -64,7 +72,7 @@ export async function generateMetadata({
       locale: 'en_IN',
       url: canonical,
       siteName: SITE_NAME,
-      images: images?.map((image) => image.url),
+      images: images.map((image) => image.url),
       ...(post.published_at ? { publishedTime: post.published_at } : {}),
       ...(post.updated_at ? { modifiedTime: post.updated_at } : {}),
     },

@@ -8,7 +8,7 @@ import { QUALITY_FACTS } from '@/lib/product-content'
 export const metadata = buildPageMetadata({
   title: 'Our Story: Why NutriPanda Exists | NutriPanda',
   description:
-    'Founded in 2025 by microbiologist Vedant Rinwa to end "angel dusting" in Indian supplements: real label doses, NABL lab-tested batches and a QR-linked CoA on every pack.',
+    'Microbiologist Vedant Rinwa started NutriPanda in 2025 to end "angel dusting": real label doses, NABL lab-tested batches and a QR lab report on every pack.',
   path: '/about',
 })
 

@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Contact & Grievance Redressal",
+  title: "Contact & Grievance Redressal | NutriPanda",
   description:
     "Customer support channels and the grievance officer details for Nutripanda Life Care.",
   path: "/grievance",

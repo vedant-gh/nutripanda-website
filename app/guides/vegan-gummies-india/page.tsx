@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL, absoluteUrl, buildPageMetadata } from '@/lib/seo'
 const PATH = '/guides/vegan-gummies-india'
 const TITLE = 'Vegan Gummies in India: How to Choose a Supplement That Is Actually Vegan'
 const DESCRIPTION =
-  'A plain-English guide to vegan gummy supplements in India: pectin vs gelatin, hidden animal ingredients, the green dot vs the vegan logo, sugar, real doses and how to check lab reports.'
+  'How to pick truly vegan gummies in India: pectin vs gelatin, hidden animal ingredients, green dot vs vegan logo, real doses and checking lab reports.'
 const PUBLISHED = '2026-12-12'
 const UPDATED = '2026-12-12'
 

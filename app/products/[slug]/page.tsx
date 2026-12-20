@@ -24,6 +24,12 @@ import type { Product, Ingredient, ProductReview, ReviewSummary } from '@/types/
 // immediately whenever content is changed through the admin API.
 export const revalidate = 300
 
+// Render each page on its first visit, then serve it from the cache (ISR).
+// Without this, Next.js renders these dynamic routes on every request.
+export async function generateStaticParams() {
+  return []
+}
+
 // ── SEO Metadata ──
 
 interface PageProps {
