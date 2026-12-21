@@ -18,8 +18,7 @@ export default function TermsPage() {
       <section>
         <h2>1.1 About Us</h2>
         <p>
-          nutripanda.in (&ldquo;Website&rdquo;) is owned and operated by Nutripanda Life
-          Care, a D2C functional gummy supplement brand headquartered in Jaipur, Rajasthan,
+          nutripanda.in (&ldquo;Website&rdquo;) is owned and operated by Nutripanda Lifecare LLP, a D2C functional gummy supplement brand headquartered in Jaipur, Rajasthan,
           India. By accessing or purchasing from this Website, you agree to be legally bound
           by the terms set out below.
         </p>
