@@ -1,5 +1,11 @@
 import posthog from 'posthog-js'
 import { trackMetaEvent } from '@/lib/meta/pixel'
+import { isLiveSite } from '@/lib/utils/live-site'
+
+function capture(event: string, properties: Record<string, unknown>) {
+  if (!isLiveSite()) return
+  posthog.capture(event, properties)
+}
 
 // Fires Meta InitiateCheckout once per page load; the checkout page re-runs
 // trackCheckoutStarted whenever the cart changes.
@@ -14,7 +20,7 @@ export function trackProductViewed(product: {
   color_theme: string | null
   slug: string
 }) {
-  posthog.capture('product_viewed', {
+  capture('product_viewed', {
     product_id: product.product_id,
     product_name: product.product_name,
     price_paise: product.price,
@@ -38,7 +44,7 @@ export function trackAddToCart(product: {
   quantity: number
   color_theme: string | null
 }) {
-  posthog.capture('add_to_cart', {
+  capture('add_to_cart', {
     product_id: product.product_id,
     product_name: product.product_name,
     price_paise: product.price,
@@ -60,14 +66,14 @@ export function trackRemoveFromCart(product: {
   product_id: string
   product_name: string
 }) {
-  posthog.capture('remove_from_cart', {
+  capture('remove_from_cart', {
     product_id: product.product_id,
     product_name: product.product_name,
   })
 }
 
 export function trackCartOpened(itemCount: number, cartTotal: number) {
-  posthog.capture('cart_opened', {
+  capture('cart_opened', {
     item_count: itemCount,
     cart_total_paise: cartTotal,
     cart_total_inr: cartTotal / 100,
@@ -75,7 +81,7 @@ export function trackCartOpened(itemCount: number, cartTotal: number) {
 }
 
 export function trackCheckoutStarted(itemCount: number, cartTotal: number) {
-  posthog.capture('checkout_started', {
+  capture('checkout_started', {
     item_count: itemCount,
     cart_total_paise: cartTotal,
     cart_total_inr: cartTotal / 100,
@@ -90,8 +96,22 @@ export function trackCheckoutStarted(itemCount: number, cartTotal: number) {
   }
 }
 
+// Recordings are off at checkout, so these show where people stop. They carry
+// field names only, never what was typed.
+export function trackCheckoutFieldCompleted(field: string) {
+  capture('checkout_field_completed', { field })
+}
+
+export function trackCheckoutFormError(fields: string[]) {
+  capture('checkout_form_error', { fields })
+}
+
+export function trackPaymentMethodSelected(method: 'prepaid' | 'cod') {
+  capture('checkout_payment_method_selected', { payment_method: method })
+}
+
 export function trackPaymentInitiated(amount: number) {
-  posthog.capture('payment_initiated', {
+  capture('payment_initiated', {
     amount_paise: amount,
     amount_inr: amount / 100,
   })
@@ -102,7 +122,7 @@ export function trackPaymentCompleted(order: {
   item_count: number
   payment_method: 'prepaid' | 'cod'
 }) {
-  posthog.capture('payment_completed', {
+  capture('payment_completed', {
     total_paise: order.total_amount,
     total_inr: order.total_amount / 100,
     item_count: order.item_count,
@@ -111,13 +131,13 @@ export function trackPaymentCompleted(order: {
 }
 
 export function trackPaymentFailed(reason?: string) {
-  posthog.capture('payment_failed', {
+  capture('payment_failed', {
     reason: reason || 'unknown',
   })
 }
 
 export function trackCouponApplied(discountPercent: number) {
-  posthog.capture('coupon_applied', {
+  capture('coupon_applied', {
     discount_percent: discountPercent,
   })
 }

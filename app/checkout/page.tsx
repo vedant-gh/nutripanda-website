@@ -11,7 +11,7 @@ import OrderSummary from '@/components/checkout/OrderSummary'
 import CheckoutForm, { type CheckoutFormData } from '@/components/checkout/CheckoutForm'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { trackCheckoutStarted, trackPaymentInitiated, trackPaymentFailed, trackCouponApplied } from '@/lib/posthog/events'
+import { trackCheckoutStarted, trackPaymentMethodSelected, trackPaymentInitiated, trackPaymentFailed, trackCouponApplied } from '@/lib/posthog/events'
 
 const CONFIRMATION_SESSION_KEY = 'nutripanda-order-confirmation'
 const CHECKOUT_ATTEMPT_STORAGE_KEY = 'nutripanda-checkout-attempt'
@@ -132,6 +132,35 @@ function clearStoredCheckoutAttempt() {
   }
 }
 
+function TrustStrip() {
+  return (
+    <div className="rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] p-5 sm:p-6">
+      <ul className="space-y-2.5 text-xs text-[#3d3d3d] sm:text-sm">
+        {[
+          'Free shipping on prepaid orders',
+          'Damaged or wrong pack? We replace it',
+          'Secure payment via Razorpay',
+        ].map((point) => (
+          <li key={point} className="flex items-center gap-2.5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-4 w-4 shrink-0"
+              stroke="#12BC00"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export default function CheckoutPage() {
   const router = useRouter()
   const { items, isHydrated, getSubtotal } = useCartStore()
@@ -144,6 +173,7 @@ export default function CheckoutPage() {
   const [couponApplied, setCouponApplied] = useState(false)
   const [couponLoading, setCouponLoading] = useState(false)
   const checkoutAttempt = useRef<CheckoutAttempt | null>(null)
+  const checkoutTracked = useRef(false)
 
   useEffect(() => {
     const storedAttempt = readStoredCheckoutAttempt()
@@ -157,7 +187,8 @@ export default function CheckoutPage() {
     if (isHydrated && items.length === 0) {
       router.replace('/products')
     }
-    if (isHydrated && items.length > 0) {
+    if (isHydrated && items.length > 0 && !checkoutTracked.current) {
+      checkoutTracked.current = true
       trackCheckoutStarted(items.reduce((sum, i) => sum + i.quantity, 0), getSubtotal())
     }
   }, [isHydrated, items, router, getSubtotal])
@@ -440,25 +471,25 @@ export default function CheckoutPage() {
 
       {/* Hero band */}
       <section className="bg-[#fff8e7] border-b-[1.5px] border-[#121212]">
-        <div className="mx-auto max-w-[1280px] px-4 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
-          <nav className="mb-5 text-xs text-[#666] sm:text-sm">
+        <div className="mx-auto max-w-[1280px] px-4 pt-5 pb-5 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+          <nav className="mb-2 text-xs sm:mb-5 text-[#666] sm:text-sm">
             <Link href="/products" className="transition-colors hover:text-[#3d3d3d]">
               Products
             </Link>
             <span className="mx-2">/</span>
             <span className="text-[#2b2b2b]">Checkout</span>
           </nav>
-          <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
+          <h1 className="np-display text-[34px] sm:text-[60px] lg:text-[72px]">
             Checkout
           </h1>
-          <p className="mt-3 max-w-xl text-sm text-[#555] sm:text-base">
+          <p className="mt-1 max-w-xl text-sm sm:mt-3 text-[#555] sm:text-base">
             Enter your details below. Payment is secured by Razorpay.
           </p>
         </div>
       </section>
 
-      <main className="mx-auto min-h-[60vh] max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-start lg:gap-12">
+      <main className="mx-auto min-h-[60vh] max-w-[1280px] px-4 py-5 sm:px-6 sm:py-14 lg:px-8">
+        <div className="flex flex-col-reverse gap-4 sm:gap-8 lg:flex-row lg:items-start lg:gap-12">
           {/* Form — left on desktop, bottom on mobile */}
           <div className="flex-1 lg:max-w-[60%]">
             <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-6 sm:p-8">
@@ -466,9 +497,15 @@ export default function CheckoutPage() {
                 onSubmit={handleCheckout}
                 isLoading={isLoading}
                 paymentMethod={paymentMethod}
-                onPaymentMethodChange={setPaymentMethod}
-                codFee={codFee}
+                onPaymentMethodChange={(method) => {
+                  setPaymentMethod(method)
+                  trackPaymentMethodSelected(method)
+                }}
+                codFee={COD_FEE}
               />
+            </div>
+            <div className="mt-4 lg:hidden">
+              <TrustStrip />
             </div>
           </div>
 
@@ -484,8 +521,8 @@ export default function CheckoutPage() {
               />
 
               {/* Coupon code input */}
-              <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-5 sm:p-6">
-                <h3 className="mb-3 text-sm font-semibold text-[#121212]">Have a coupon?</h3>
+              <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-4 sm:p-6">
+                <h3 className="mb-2 text-sm sm:mb-3 font-semibold text-[#121212]">Have a coupon?</h3>
                 {couponApplied ? (
                   <div className="flex items-center justify-between rounded-xl border border-[#12BC00]/30 bg-[#c8f25a]/50 px-4 py-3">
                     <div>
@@ -521,30 +558,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              {/* Trust strip */}
-              <div className="rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] p-5 sm:p-6">
-                <ul className="space-y-2.5 text-xs text-[#3d3d3d] sm:text-sm">
-                  {[
-                    'Free shipping on prepaid orders',
-                    'Damaged or wrong pack? We replace it',
-                    'Secure payment via Razorpay',
-                  ].map((point) => (
-                    <li key={point} className="flex items-center gap-2.5">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="h-4 w-4 shrink-0"
-                        stroke="#12BC00"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="hidden lg:block">
+                <TrustStrip />
               </div>
             </div>
           </div>

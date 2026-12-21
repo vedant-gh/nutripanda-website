@@ -3,6 +3,9 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { SITE_URL, absoluteUrl, buildPageMetadata } from '@/lib/seo'
+import { getFeaturedProducts } from '@/lib/supabase/queries'
+import { BuyCards } from '@/components/home/HomeProducts'
+import ShopBar from '@/components/home/ShopBar'
 import { QUALITY_FACTS } from '@/lib/product-content'
 
 export const metadata = buildPageMetadata({
@@ -146,7 +149,12 @@ function CheckIcon() {
   )
 }
 
-export default function AboutPage() {
+// Prices and stock on the buy cards refresh like the homepage.
+export const revalidate = 300
+
+export default async function AboutPage() {
+  const live = (await getFeaturedProducts()).filter((p) => !p.is_coming_soon)
+
   return (
     <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
       <AboutJsonLd />
@@ -545,14 +553,19 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <section data-buy className="py-16 sm:py-24">
+          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="font-heading text-3xl font-bold tracking-tight text-[#121212] sm:text-4xl">
               Ready to try NutriPanda?
             </h2>
             <p className="mt-4 text-base text-[#555] sm:text-lg">
               Real doses, lab-tested batches and a gummy you&apos;ll look forward to.
             </p>
+            {live.length > 0 && (
+              <div className="mt-8">
+                <BuyCards products={live} />
+              </div>
+            )}
             <Link
               href="/products"
               className="mt-8 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-10 py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-[#121212] transition-all hover:bg-[#b5e43f] active:scale-[0.98] sm:text-base"
@@ -563,6 +576,7 @@ export default function AboutPage() {
         </section>
       </main>
       <Footer />
+      <ShopBar products={live} />
     </div>
   )
 }

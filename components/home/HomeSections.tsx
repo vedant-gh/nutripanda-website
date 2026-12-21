@@ -111,7 +111,7 @@ export function HomeSpotlights({ immunity, skin }: { immunity?: Product; skin?: 
   return (
     <>
       {immunity && (
-        <section id="immunity" className="scroll-mt-20 px-4 py-14 sm:px-6 sm:py-16">
+        <section id="immunity" data-buy className="scroll-mt-20 px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:flex-row lg:items-stretch lg:gap-10">
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#ff8a3d] lg:aspect-auto lg:min-h-[560px] lg:flex-1">
               <Image src="/assets/home/spot-immunity.webp" alt="Immunity Support Gummies box on an orange set with dark green spirulina gummy bears" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
@@ -132,7 +132,7 @@ export function HomeSpotlights({ immunity, skin }: { immunity?: Product; skin?: 
         </section>
       )}
       {skin && (
-        <section id="skin" className="scroll-mt-20 px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-16">
+        <section id="skin" data-buy className="scroll-mt-20 px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-16">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:flex-row-reverse lg:items-stretch lg:gap-10">
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#cfeedd] lg:aspect-auto lg:min-h-[560px] lg:flex-1">
               <Image src="/assets/home/spot-skin.webp" alt="Skin Support Gummies box on a mint set with lime-green gummy bears" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />

@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import type { CartItem } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
@@ -13,10 +16,28 @@ interface OrderSummaryProps {
 
 export default function OrderSummary({ items, subtotal, discount = 0, couponCode, codFee = 0 }: OrderSummaryProps) {
   const total = subtotal + SHIPPING_COST + codFee - discount
+  const [open, setOpen] = useState(false)
+  const count = items.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-5 sm:p-6">
-      <h2 className="mb-4 text-[20px] font-extrabold uppercase tracking-[0.02em]">Order Summary</h2>
+    <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-4 sm:p-6">
+      {/* Phones: one line with the total, so the form is on the first screen */}
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls="order-summary"
+        className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left lg:hidden"
+      >
+        <span className="text-[14px] font-bold">
+          Your order · {count} {count === 1 ? 'item' : 'items'}
+          <span className="ml-2 text-[13px] font-semibold underline underline-offset-4">{open ? 'Hide' : 'View'}</span>
+        </span>
+        <span className="text-[17px] font-extrabold">{formatPrice(total)}</span>
+      </button>
+
+      <div id="order-summary" className={`${open ? 'block pt-4' : 'hidden'} lg:block lg:pt-0`}>
+      <h2 className="mb-4 hidden lg:block text-[20px] font-extrabold uppercase tracking-[0.02em]">Order Summary</h2>
 
       <div className="space-y-3 mb-5">
         {items.map((item) => (
@@ -78,6 +99,7 @@ export default function OrderSummary({ items, subtotal, discount = 0, couponCode
           <span className="text-base font-bold text-[#121212]">Total</span>
           <span className="text-lg font-bold text-[#121212]">{formatPrice(total)}</span>
         </div>
+      </div>
       </div>
     </div>
   )

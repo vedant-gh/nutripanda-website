@@ -8,6 +8,8 @@
 // The pixel script itself never runs on checkout, order confirmation or account
 // pages (see SENSITIVE_PATHS). Events from those pages go server-side only.
 
+import { isLiveSite } from '@/lib/utils/live-site'
+
 type Fbq = (...args: unknown[]) => void
 
 declare global {
@@ -67,7 +69,7 @@ function sendToServer(eventName: MetaBrowserEventName, eventId: string, params: 
 }
 
 export function trackMetaEvent(eventName: MetaBrowserEventName, params: MetaEventParams) {
-  if (typeof window === 'undefined' || !META_PIXEL_ID) return
+  if (!isLiveSite() || !META_PIXEL_ID) return
   const eventId = newEventId(eventName)
 
   if (!isMetaSensitivePath(window.location.pathname) && typeof window.fbq === 'function') {

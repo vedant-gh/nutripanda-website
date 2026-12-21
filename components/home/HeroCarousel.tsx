@@ -25,7 +25,7 @@ const SLIDES: Slide[] = [
     bg: "#c1da66",
     desktop: "/assets/home/hero-studio-desktop.webp",
     mobile: "/assets/home/hero-studio-mobile.webp",
-    mobileRatio: "aspect-square",
+    mobileRatio: "aspect-[3/2]",
     alt: "Skin Support and Immunity Support Gummies boxes on a lime studio set with green gummy bears",
     eyebrow: "Vegan immunity & skin gummies · Made in India",
     title: (
@@ -47,7 +47,7 @@ const SLIDES: Slide[] = [
     bg: "#a9c8b7",
     desktop: "/assets/home/hero-skin-desktop.webp",
     mobile: "/assets/home/hero-skin-mobile.webp",
-    mobileRatio: "aspect-square",
+    mobileRatio: "aspect-[3/2]",
     alt: "Skin Support Gummies box on a mint studio set with lime-green gummy bears",
     eyebrow: "Skin Support Gummies",
     title: (
@@ -69,7 +69,7 @@ const SLIDES: Slide[] = [
     bg: "#d97736",
     desktop: "/assets/home/hero-immunity-desktop.webp",
     mobile: "/assets/home/hero-immunity-mobile.webp",
-    mobileRatio: "aspect-square",
+    mobileRatio: "aspect-[3/2]",
     alt: "Immunity Support Gummies box on an orange studio set with dark green spirulina gummy bears",
     eyebrow: "Immunity Support Gummies",
     title: (
@@ -154,26 +154,26 @@ export default function HeroCarousel() {
                 sizes="100vw"
                 className="hidden object-cover object-right lg:block"
               />
-              <div className="relative mx-auto flex h-full max-w-[1280px] flex-col px-4 pt-8 sm:px-6 lg:min-h-[640px] lg:justify-center lg:pb-20 lg:pt-14 xl:min-h-[700px]">
-                <div className="flex w-full min-w-0 flex-col gap-5 lg:max-w-[560px] lg:gap-6">
-                  <p className="self-start rounded-full bg-[#121212] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#c8f25a] sm:text-[12px]">
+              <div className="relative mx-auto flex h-full max-w-[1280px] flex-col px-4 pt-5 sm:px-6 sm:pt-8 lg:min-h-[640px] lg:justify-center lg:pb-20 lg:pt-14 xl:min-h-[700px]">
+                <div className="flex w-full min-w-0 flex-col gap-3.5 sm:gap-5 lg:max-w-[560px] lg:gap-6">
+                  <p className="self-start rounded-full bg-[#121212] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.06em] sm:px-3.5 sm:py-2 sm:tracking-[0.1em] text-[#c8f25a] sm:text-[12px]">
                     {s.eyebrow}
                   </p>
                   {n === 0 ? (
-                    <h1 className="np-display text-[54px] sm:text-[80px] lg:text-[96px]">{s.title}</h1>
+                    <h1 className="np-display text-[46px] sm:text-[80px] lg:text-[96px]">{s.title}</h1>
                   ) : (
-                    <p className="np-display text-[54px] leading-[0.92] sm:text-[80px] lg:text-[96px]">{s.title}</p>
+                    <p className="np-display text-[46px] leading-[0.92] sm:text-[80px] lg:text-[96px]">{s.title}</p>
                   )}
-                  <p className="max-w-[520px] text-[17px] leading-relaxed text-[#121212] sm:text-[20px]">{s.body}</p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link href={s.primary.href} className="inline-flex min-h-[54px] items-center rounded-full bg-[#121212] px-8 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a] hover:opacity-90">
+                  <p className="max-w-[520px] text-[15px] leading-normal text-[#121212] sm:leading-relaxed sm:text-[20px]">{s.body}</p>
+                  <div className="flex flex-wrap gap-2 sm:gap-3">
+                    <Link href={s.primary.href} className="inline-flex min-h-[48px] items-center rounded-full bg-[#121212] px-5 text-[12px] font-extrabold uppercase tracking-[0.04em] sm:min-h-[54px] sm:px-8 sm:text-[14px] sm:tracking-[0.08em] text-[#c8f25a] hover:opacity-90">
                       {s.primary.label}
                     </Link>
-                    <Link href={s.secondary.href} className="inline-flex min-h-[54px] items-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7]/70 px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#121212] hover:bg-[#fff8e7]">
+                    <Link href={s.secondary.href} className="inline-flex min-h-[48px] items-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7]/70 px-4 text-[12px] font-extrabold uppercase tracking-[0.04em] sm:min-h-[54px] sm:px-7 sm:text-[14px] sm:tracking-[0.08em] text-[#121212] hover:bg-[#fff8e7]">
                       {s.secondary.label}
                     </Link>
                   </div>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-[14px] font-semibold text-[#121212]">
+                  <ul className="hidden flex-wrap gap-x-5 gap-y-2 pt-1 text-[14px] font-semibold text-[#121212] sm:flex">
                     {["100% vegan", "No added sugar", "FSSAI licensed", "Made in India"].map((t) => (
                       <li key={t} className="inline-flex items-center gap-1.5">
                         <Check />
@@ -182,9 +182,9 @@ export default function HeroCarousel() {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-6 flex-1 lg:hidden" aria-hidden />
+                <div className="mt-1 flex-1 sm:mt-6 lg:hidden" aria-hidden />
                 <div className={`relative -mx-4 sm:-mx-6 lg:hidden ${s.mobileRatio}`}>
-                  <Image src={s.mobile} alt={s.alt} fill priority={n === 0} sizes="100vw" className="object-cover" />
+                  <Image src={s.mobile} alt={s.alt} fill priority={n === 0} sizes="100vw" className="object-cover object-[50%_60%]" />
                   <div aria-hidden className="absolute inset-x-0 top-0 h-[22%]" style={{ background: `linear-gradient(to bottom, ${s.bg}, transparent)` }} />
                 </div>
               </div>

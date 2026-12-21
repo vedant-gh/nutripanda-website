@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { validateEmail, validatePhone, validatePincode } from '@/lib/utils/validators'
+import { trackCheckoutFieldCompleted, trackCheckoutFormError } from '@/lib/posthog/events'
 import { INDIAN_STATES } from '@/lib/utils/constants'
 import { Loader2, Lock, Package } from 'lucide-react'
 
@@ -46,6 +47,16 @@ export default function CheckoutForm({
     pincode: '',
   })
   const [errors, setErrors] = useState<FormErrors>({})
+  const formRef = useRef<HTMLFormElement>(null)
+  const trackedFields = useRef(new Set<string>())
+
+  // Records that a field was filled, never its value.
+  function handleBlur(e: React.FocusEvent<HTMLFormElement>) {
+    const { name, value, type } = e.target as unknown as HTMLInputElement
+    if (!name || type === 'checkbox' || !value.trim() || trackedFields.current.has(name)) return
+    trackedFields.current.add(name)
+    trackCheckoutFieldCompleted(name)
+  }
 
   function validate(): FormErrors {
     const errs: FormErrors = {}
@@ -68,7 +79,11 @@ export default function CheckoutForm({
     setErrors(errs)
     if (Object.keys(errs).length === 0) {
       onSubmit(form)
+      return
     }
+    const fields = Object.keys(errs)
+    trackCheckoutFormError(fields)
+    formRef.current?.querySelector<HTMLElement>(`[name="${fields[0]}"]`)?.focus()
   }
 
   function handleChange(
@@ -86,10 +101,10 @@ export default function CheckoutForm({
   }
 
   const inputClass =
-    'w-full border-0 border-b-2 border-[#121212]/40 bg-transparent px-0 py-3 text-sm text-[#121212] placeholder-[#777] outline-none transition-colors focus:border-[#121212] focus:ring-0'
+    'w-full border-0 border-b-2 border-[#121212]/40 bg-transparent px-0 py-3 text-base text-[#121212] placeholder-[#777] outline-none transition-colors focus:border-[#121212] focus:ring-0'
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} onBlur={handleBlur} className="space-y-5" noValidate>
       <h2 className="mb-3 text-[20px] font-extrabold uppercase tracking-[0.02em]">Customer Details</h2>
 
       {/* Name */}
@@ -100,6 +115,8 @@ export default function CheckoutForm({
           value={form.name}
           onChange={handleChange}
           placeholder="Full Name *"
+          aria-label="Full name"
+          autoComplete="name"
           className={inputClass}
         />
         {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
@@ -113,6 +130,8 @@ export default function CheckoutForm({
           value={form.email}
           onChange={handleChange}
           placeholder="Email Address *"
+          aria-label="Email address"
+          autoComplete="email"
           className={inputClass}
         />
         {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
@@ -126,6 +145,9 @@ export default function CheckoutForm({
           value={form.phone}
           onChange={handleChange}
           placeholder="Phone Number (10 digits) *"
+          aria-label="Phone number, 10 digits"
+          autoComplete="tel-national"
+          inputMode="numeric"
           maxLength={10}
           className={inputClass}
         />
@@ -156,6 +178,8 @@ export default function CheckoutForm({
           value={form.addressLine1}
           onChange={handleChange}
           placeholder="Address Line 1 *"
+          aria-label="Address line 1"
+          autoComplete="address-line1"
           className={inputClass}
         />
         {errors.addressLine1 && <p className="mt-1 text-xs text-red-500">{errors.addressLine1}</p>}
@@ -169,6 +193,8 @@ export default function CheckoutForm({
           value={form.addressLine2}
           onChange={handleChange}
           placeholder="Address Line 2 (optional)"
+          aria-label="Address line 2, optional"
+          autoComplete="address-line2"
           className={inputClass}
         />
       </div>
@@ -182,6 +208,8 @@ export default function CheckoutForm({
             value={form.city}
             onChange={handleChange}
             placeholder="City *"
+            aria-label="City"
+            autoComplete="address-level2"
             className={inputClass}
           />
           {errors.city && <p className="mt-1 text-xs text-red-500">{errors.city}</p>}
@@ -193,6 +221,9 @@ export default function CheckoutForm({
             value={form.pincode}
             onChange={handleChange}
             placeholder="Pincode *"
+            aria-label="Pincode"
+            autoComplete="postal-code"
+            inputMode="numeric"
             maxLength={6}
             className={inputClass}
           />
@@ -204,6 +235,8 @@ export default function CheckoutForm({
       <div>
         <select
           name="state"
+          aria-label="State"
+          autoComplete="address-level1"
           value={form.state}
           onChange={handleChange}
           className={`${inputClass} ${!form.state ? 'text-[#666]' : ''} cursor-pointer`}
