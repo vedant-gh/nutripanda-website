@@ -62,17 +62,48 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   })
 }
 
-// Per-serving doses (2 gummies) as printed on the pack. Overrides stale values in
-// the shared database without touching the live site.
-const DOSE_FIXES: Record<string, { amount: string; unit: string }> = {
-  spirulina: { amount: '600', unit: 'mg' },
+// The product rows in Supabase are shared with the live site, so corrections for
+// the new site are applied here. Amounts are per serving of 2 gummies; the pack
+// lists spirulina (300 mg) and giloy (200 mg) per gummy. Descriptions stay within
+// what a supplement may claim: no "fights infection" or "fights inflammation".
+const INGREDIENT_FIXES: Record<string, Partial<Ingredient>> = {
+  spirulina: {
+    amount: '600',
+    unit: 'mg',
+    description: 'A blue-green algae that naturally contains protein, beta carotene and phycocyanin, its blue pigment.',
+  },
+  'giloy extract': {
+    amount: '400',
+    unit: 'mg',
+    description: 'Tinospora cordifolia, a climbing plant used in Ayurveda for generations.',
+  },
+  'elemental zinc': {
+    description: 'An essential mineral that contributes to the normal function of the immune system.',
+  },
+  'hyaluronic acid': { description: 'A molecule found naturally in skin that holds on to water. Included for hydration support.' },
+  'vitamin c': { description: 'Contributes to normal collagen formation for the normal function of the skin.' },
+  zinc: { description: 'Contributes to the maintenance of normal skin.' },
+  'rosehip extract': { description: 'From the fruit of the rose plant, a natural source of antioxidants.' },
+  'grapeseed extract': { description: 'A plant extract that naturally contains polyphenols.' },
+  'bamboo silica': { description: 'A plant source of silica, from bamboo extract.' },
 }
 
-function withLabelDoses(ingredients: Ingredient[]): Ingredient[] {
-  return ingredients.map((ing) => {
-    const fix = DOSE_FIXES[(ing.name ?? '').trim().toLowerCase()]
-    return fix && ing.amount ? { ...ing, ...fix } : ing
-  })
+function correctedIngredients(slug: string, ingredients: Ingredient[]): Ingredient[] {
+  const list = ingredients.map((ing) => ({
+    ...ing,
+    ...INGREDIENT_FIXES[(ing.name ?? '').trim().toLowerCase()],
+  }))
+  // The database row for Skin Support is missing one of its headline actives.
+  if (slug === 'skin-support' && !list.some((i) => /sea buckthorn/i.test(i.name ?? ''))) {
+    list.splice(1, 0, {
+      ...list[0],
+      name: 'Sea Buckthorn Extract',
+      amount: '100',
+      unit: 'mg',
+      description: 'From an orange Himalayan berry, a natural source of omega-7 fatty acids.',
+    })
+  }
+  return list
 }
 
 // ── Sub-sections ──
@@ -276,8 +307,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
       <Navbar />
 
       {/* Breadcrumbs */}
-      <div className="mx-auto max-w-[1280px] px-4 py-4 sm:px-6">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-[#555]">
+      <div className="px-4 py-4 sm:px-6">
+        <nav aria-label="Breadcrumb" className="mx-auto max-w-[1280px] text-[13px] text-[#555]">
           <Link href="/" className="hover:underline">Home</Link>
           <span className="mx-2" aria-hidden>/</span>
           <Link href="/products" className="hover:underline">Shop</Link>
@@ -299,9 +330,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <h2 className="np-display mb-8 text-[40px] sm:text-[60px]">
               What&apos;s <em>inside</em>
             </h2>
-            <p className="-mt-4 mb-8 text-[15px] text-[#3d3d3d]">Every dose per serving, exactly as printed on the pack.</p>
+            <p className="-mt-4 mb-8 text-[15px] text-[#3d3d3d]">{product.slug === 'immunity-support'
+                ? 'Amounts are per serving of 2 gummies. The pack lists spirulina (300mg) and giloy (200mg) per gummy.'
+                : 'Amounts are per serving of 2 gummies, where a dose is listed.'}</p>
             <IngredientsSection
-              ingredients={withLabelDoses(product.ingredients)}
+              ingredients={correctedIngredients(product.slug, product.ingredients)}
               colorTheme={product.color_theme}
             />
           </div>

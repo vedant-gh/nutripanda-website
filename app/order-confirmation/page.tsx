@@ -151,6 +151,11 @@ export default function OrderConfirmationPage() {
 
         setOrder(data.order)
         clearCart()
+        try {
+          sessionStorage.removeItem('nutripanda-checkout-coupon')
+        } catch {
+          // Nothing stored.
+        }
         localStorage.removeItem(CHECKOUT_ATTEMPT_STORAGE_KEY)
 
         if (!data.order.payment_review_required && !confirmationAccess.tracked) {

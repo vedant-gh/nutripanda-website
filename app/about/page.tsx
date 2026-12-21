@@ -11,7 +11,7 @@ import { QUALITY_FACTS } from '@/lib/product-content'
 export const metadata = buildPageMetadata({
   title: 'Our Story: Why NutriPanda Exists | NutriPanda',
   description:
-    'Microbiologist Vedant Rinwa started NutriPanda in 2025 to end "angel dusting": real label doses, NABL lab-tested batches and a QR lab report on every pack.',
+    'Microbiologist Vedant Rinwa started NutriPanda in 2025 to end "angel dusting": real doses in plain numbers and a published NABL lab report.',
   path: '/about',
 })
 
@@ -130,7 +130,7 @@ const STATS = [
   { value: '0g', label: 'Added sugar' },
   { value: '100%', label: 'Vegan formulas' },
   { value: 'FSSAI', label: 'Certified facility' },
-  { value: 'Every', label: 'Batch lab tested' },
+  { value: 'NABL', label: 'Accredited lab tested' },
 ]
 
 function CheckIcon() {
@@ -255,14 +255,14 @@ export default async function AboutPage() {
               </p>
               <p>
                 So NutriPanda was built to do the opposite: put real, meaningful
-                amounts on the label, then prove they are in the pack. And put them in a
+                amounts in, and say what they are. And put them in a
                 gummy, because the best supplement is the one you actually keep taking.
               </p>
               <p>
                 You can see it in the formulas. Skin Support carries 99&nbsp;mg of
                 hyaluronic acid, where many beauty gummies use around 5&nbsp;mg, plus
-                100&nbsp;mg of sea buckthorn extract. Immunity Support states its
-                spirulina, giloy and elemental zinc to the milligram. Both are sweetened with
+                100&nbsp;mg of sea buckthorn extract. Immunity Support has
+                600&nbsp;mg of spirulina, 400&nbsp;mg of giloy and 10&nbsp;mg of elemental zinc per serving. Both are sweetened with
                 monk fruit instead of added sugar and set with fruit pectin instead of
                 gelatin. Gelatin is made from animals; pectin comes from fruit, which keeps
                 every NutriPanda gummy 100% vegan.
@@ -308,7 +308,7 @@ export default async function AboutPage() {
             </blockquote>
 
             <h3 className="font-heading text-2xl font-bold tracking-tight text-[#121212] sm:text-3xl">
-              Every dose. Verified.
+              Check us yourself.
             </h3>
             <p className="mt-4 text-base leading-relaxed text-[#3d3d3d] sm:text-lg">
               Saying &ldquo;clean&rdquo; is easy. So we made it checkable:
@@ -327,7 +327,7 @@ export default async function AboutPage() {
             </ul>
             <p className="mt-6 text-base leading-relaxed text-[#3d3d3d] sm:text-lg">
               Buy direct on nutripanda.in or from our official NutriPanda store on Amazon.
-              Either way, scan the QR on your pack to see that batch&apos;s lab report.
+              Either way, the QR on the pack opens our published lab report.
             </p>
 
             {/* Founder card */}
@@ -496,14 +496,14 @@ export default async function AboutPage() {
                   For Indian routines, Indian taste buds.
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[#555] sm:text-lg">
-                  We formulate, manufacture, and ship from India. Every batch is tested
-                  for purity and potency before it reaches your door.
+                  We formulate, manufacture, and ship from India. Our gummies
+                  are tested by an independent, NABL-accredited lab.
                 </p>
 
                 <ul className="mt-6 space-y-3">
                   {[
                     'FSSAI-certified manufacturing',
-                    'Third-party lab tested batches',
+                    'Third-party lab tested',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2.5">
                       <CheckIcon />
@@ -559,7 +559,7 @@ export default async function AboutPage() {
               Ready to try NutriPanda?
             </h2>
             <p className="mt-4 text-base text-[#555] sm:text-lg">
-              Real doses, lab-tested batches and a gummy you&apos;ll look forward to.
+              Real doses, lab tested, and a gummy you&apos;ll look forward to.
             </p>
             {live.length > 0 && (
               <div className="mt-8">

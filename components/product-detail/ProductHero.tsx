@@ -155,32 +155,31 @@ export default function ProductHero({
                 <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#121212] ring-1 ring-[#121212]">Out of stock</span>
               )}
             </div>
-            {hasImage && images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => goToImage(-1)}
-                  onMouseMove={(e) => e.stopPropagation()}
-                  aria-label="Previous image"
-                  className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] hover:bg-[#c8f25a] sm:left-3"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="m15 18-6-6 6-6" /></svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goToImage(1)}
-                  onMouseMove={(e) => e.stopPropagation()}
-                  aria-label="Next image"
-                  className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] hover:bg-[#c8f25a] sm:right-3"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="m9 18 6-6-6-6" /></svg>
-                </button>
-                <span className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[#121212]/80 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                  {selectedImage + 1} / {images.length}
-                </span>
-              </>
-            )}
           </div>
+          {/* Below the photo, so they never cover the text printed on it */}
+          {hasImage && images.length > 1 && (
+            <div className="mt-3 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => goToImage(-1)}
+                aria-label="Previous image"
+                className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] hover:bg-[#c8f25a]"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <span className="min-w-12 text-center text-[14px] font-semibold" aria-live="polite">
+                {selectedImage + 1} / {images.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => goToImage(1)}
+                aria-label="Next image"
+                className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] hover:bg-[#c8f25a]"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          )}
           {images.length > 1 && (
             <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
               {images.map((img, i) => (
@@ -205,7 +204,7 @@ export default function ProductHero({
             {extras.badge && (
               <span className="rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#c8f25a]">{extras.badge}</span>
             )}
-            <span className="rounded-full border border-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">Lab tested every batch</span>
+            <span className="rounded-full border border-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">NABL lab tested</span>
           </div>
 
           <h1 className="np-display mt-4 text-[44px] sm:text-[60px] lg:text-[68px]">{product.name}</h1>
@@ -323,15 +322,15 @@ export default function ProductHero({
           <ul className="mt-6 grid grid-cols-1 gap-3 text-[14px] sm:grid-cols-3">
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg>
-              <span><strong>Free shipping</strong> on prepaid orders</span>
+              <span><strong>Arrives in 5–9 business days.</strong> Free shipping prepaid, or cash on delivery (+₹20)</span>
             </li>
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2z" /></svg>
-              <span><strong>Scan the QR</strong> to read your batch&apos;s lab report</span>
+              <span><strong>NABL lab tested.</strong> <Link href="/#lab-reports" className="underline">{extras.kind === 'immunity' ? 'Read the report' : 'See our Immunity report'}</Link></span>
             </li>
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
-              <span><strong>Damaged pack?</strong> We replace it. <Link href="/returns" className="underline">Policy</Link></span>
+              <span><strong>Damaged pack?</strong> We replace it. Film the unboxing and tell us within 48 hours. <Link href="/returns" className="underline">Policy</Link></span>
             </li>
           </ul>
         </div>

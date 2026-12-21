@@ -11,7 +11,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "What ingredients are in your gummies?",
     answer:
-      "Immunity Support has spirulina (600 mg), giloy extract (200 mg) and elemental zinc (10 mg) per serving. Skin Support has hyaluronic acid (99 mg), sea buckthorn extract (100 mg), vitamin C, zinc, rosehip, grapeseed and bamboo silica. Both use a fruit-pectin base and monk fruit, with no added sugar. Every dose is printed on the pack and each product page lists the full breakdown.",
+      "Immunity Support has spirulina (600 mg), giloy extract (400 mg) and elemental zinc (10 mg) per serving. Skin Support has hyaluronic acid (99 mg), sea buckthorn extract (100 mg), vitamin C, zinc, rosehip, grapeseed and bamboo silica. Both use a fruit-pectin base and monk fruit, with no added sugar. Each product page lists the full breakdown.",
   },
   {
     question: "Are your products vegan?",
@@ -36,6 +36,6 @@ export const FAQS: FaqItem[] = [
   {
     question: "How many gummies should I take per day?",
     answer:
-      "We recommend 2 gummies per day for adults. Take them at any time, with or without food. For best results, make them part of your daily routine. Do not exceed the recommended dosage. Consult your physician if you are pregnant, nursing, or on medication.",
+      "Adults: 2 gummies a day. Children above 12: 1 gummy a day, or as directed by a dietitian. Take them at any time, with or without food. For best results, make them part of your daily routine. Do not exceed the recommended dosage. Consult your physician if you are pregnant, nursing, or on medication.",
   },
 ];

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { validateEmail, validatePhone, validatePincode } from '@/lib/utils/validators'
 import { trackCheckoutFieldCompleted, trackCheckoutFormError } from '@/lib/posthog/events'
+import { formatPrice } from '@/lib/utils/format'
 import { INDIAN_STATES } from '@/lib/utils/constants'
 import { Loader2, Lock, Package } from 'lucide-react'
 
@@ -24,6 +25,7 @@ interface CheckoutFormProps {
   paymentMethod: 'prepaid' | 'cod'
   onPaymentMethodChange: (method: 'prepaid' | 'cod') => void
   codFee: number // in paise; ₹20 = 2000
+  total: number // in paise, for the chosen payment method
 }
 
 type FormErrors = Partial<Record<keyof CheckoutFormData, string>>
@@ -34,6 +36,7 @@ export default function CheckoutForm({
   paymentMethod,
   onPaymentMethodChange,
   codFee,
+  total,
 }: CheckoutFormProps) {
   const [form, setForm] = useState<CheckoutFormData>({
     name: '',
@@ -328,12 +331,12 @@ export default function CheckoutForm({
         ) : paymentMethod === 'cod' ? (
           <>
             <Package size={15} />
-            Place Order · Cash on Delivery
+            Place COD order · {formatPrice(total)}
           </>
         ) : (
           <>
             <Lock size={15} />
-            Pay with Razorpay
+            Pay {formatPrice(total)}
           </>
         )}
       </button>

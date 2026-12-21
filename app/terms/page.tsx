@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "Terms and Conditions | NutriPanda",
   description:
-    "Terms & Conditions of use for nutripanda.in, operated by Nutripanda Life Care.",
+    "Terms & Conditions of use for nutripanda.in, operated by Nutripanda Lifecare LLP.",
   path: "/terms",
 });
 
@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <LegalLayout
       title="Terms & Conditions of Use"
-      lastUpdated="June 2025"
+      lastUpdated="December 2026"
       intro="These Terms govern all use of nutripanda.in and the purchase of Nutripanda products. By accessing or purchasing from this Website, you agree to be legally bound by the terms set out below. Read each section carefully before placing an order."
     >
       <section>
@@ -42,7 +42,7 @@ export default function TermsPage() {
           All content on this Website — including the Nutripanda brand name, panda logo,
           hexagonal packaging design, product names, photography, copy, ingredient
           descriptions, CoA QR references, and blog content — is the exclusive intellectual
-          property of Nutripanda Life Care. Unauthorised reproduction, re-upload, or
+          property of Nutripanda Lifecare LLP. Unauthorised reproduction, re-upload, or
           commercial use is prohibited and will be pursued under Indian IP law.
         </p>
       </section>
@@ -87,9 +87,9 @@ export default function TermsPage() {
       <section>
         <h2>1.7 Third-Party CoA Transparency</h2>
         <p>
-          Every Nutripanda pack carries a QR code linking to its batch-specific Certificate
-          of Analysis (CoA) from an NABL-accredited third-party lab. This CoA is provided for
-          informational transparency. Results represent the tested batch only and are not a
+          Nutripanda packs carry a QR code linking to a page where we publish lab reports (CoA)
+          from an NABL-accredited third-party lab. These reports are provided for
+          informational transparency. Results represent the tested sample only and are not a
           guarantee of identical results for every unit in a large production run.
         </p>
       </section>
@@ -97,7 +97,7 @@ export default function TermsPage() {
       <section>
         <h2>1.8 Limitation of Liability</h2>
         <p>
-          To the maximum extent permitted under Indian law, Nutripanda Life Care&rsquo;s
+          To the maximum extent permitted under Indian law, Nutripanda Lifecare LLP&rsquo;s
           liability is limited to the purchase price of the specific product in question. We
           are not liable for indirect, incidental, or consequential damages arising from
           product use.
@@ -107,7 +107,7 @@ export default function TermsPage() {
       <section>
         <h2>1.9 Indemnification</h2>
         <p>
-          You agree to indemnify and hold harmless Nutripanda Life Care, its founders,
+          You agree to indemnify and hold harmless Nutripanda Lifecare LLP, its founders,
           employees, and agents against any claims, losses, or liabilities arising from:
           misuse of products contrary to label instructions; breach of these Terms; or
           provision of false information during purchase.

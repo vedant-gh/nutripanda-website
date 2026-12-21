@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "Privacy Policy | NutriPanda",
   description:
-    "How Nutripanda Life Care collects, uses, and protects your personal information on nutripanda.in.",
+    "How Nutripanda Lifecare LLP collects, uses, and protects your personal information on nutripanda.in.",
   path: "/privacy",
 });
 
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalLayout
       title="Privacy Policy"
       lastUpdated="August 2026"
-      intro="This Privacy Policy explains what information Nutripanda Life Care collects when you use nutripanda.in, how we use and share it, and the rights you have over your data."
+      intro="This Privacy Policy explains what information Nutripanda Lifecare LLP collects when you use nutripanda.in, how we use and share it, and the rights you have over your data."
     >
       <section>
         <h2>2.1 Information We Collect</h2>

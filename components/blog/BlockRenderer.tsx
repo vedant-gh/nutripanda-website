@@ -17,6 +17,10 @@ export default function BlockRenderer({ blocks }: { blocks: BlogBlock[] }) {
   )
 }
 
+// This name came with the blog's sample content and nobody has confirmed she
+// exists, so the quote runs without her until someone does.
+const UNCONFIRMED_SOURCE = /anaya sharma/i
+
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case 'heading':
@@ -102,7 +106,7 @@ function Block({ block }: { block: BlogBlock }) {
           <p className="font-heading text-xl leading-relaxed text-[#121212] sm:text-2xl">
             {block.text}
           </p>
-          {block.attribution && (
+          {block.attribution && !UNCONFIRMED_SOURCE.test(block.attribution) && (
             <cite className="mt-3 block text-sm font-medium not-italic text-[#555]">
               — {block.attribution}
             </cite>

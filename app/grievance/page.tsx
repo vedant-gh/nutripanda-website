@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "Contact & Grievance Redressal | NutriPanda",
   description:
-    "Customer support channels and the grievance officer details for Nutripanda Life Care.",
+    "Customer support channels and the grievance officer details for Nutripanda Lifecare LLP.",
   path: "/grievance",
 });
 
@@ -12,7 +12,7 @@ export default function GrievancePage() {
   return (
     <LegalLayout
       title="Contact & Grievance Redressal"
-      lastUpdated="June 2025"
+      lastUpdated="December 2026"
     >
       <section>
         <h2>8.1 Customer Support</h2>
@@ -24,7 +24,7 @@ export default function GrievancePage() {
               @nutripanda_og
             </a>
           </li>
-          <li>WhatsApp: To be updated</li>
+          <li>Phone: <a href="tel:+919587440311">+91 95874 40311</a></li>
           <li>Response time: Within 24–48 business hours.</li>
         </ul>
       </section>
@@ -37,7 +37,7 @@ export default function GrievancePage() {
         <ul>
           <li><strong>Grievance Officer:</strong> Vedant Rinwa, Founder</li>
           <li>Email: <a href="mailto:vedant@nutripanda.in">vedant@nutripanda.in</a></li>
-          <li>Address: Nutripanda Life Care, Jaipur, Rajasthan — 302xxx, India</li>
+          <li>Address: Nutripanda Lifecare LLP, B-21, Bhan Nagar, Queens Road, Jaipur, Rajasthan 302021, India</li>
         </ul>
         <p>
           Grievances will be acknowledged within 48 hours and resolved within 15 working days,

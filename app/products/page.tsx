@@ -18,7 +18,7 @@ export const revalidate = 300
 
 const TRUST_POINTS = [
   'Free shipping on prepaid orders',
-  'Every batch lab tested',
+  'NABL lab tested',
   '100% vegan · no added sugar',
   'Made in India · FSSAI licensed',
 ]
@@ -74,7 +74,7 @@ export default async function ProductsPage() {
             Shop all <em className="text-[#15803d]">gummies</em>
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed sm:text-[19px]">
-            Real ingredients at real doses, printed on every pack. Vegan, no added sugar, and lab tested every batch.
+            Real ingredients at real doses. Vegan, no added sugar and NABL lab tested.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             {TRUST_POINTS.map((t) => (
@@ -134,12 +134,12 @@ export default async function ProductsPage() {
 
           <div className="mt-20 grid grid-cols-1 gap-4 rounded-lg border-[1.5px] border-[#121212] bg-[#c8f25a] p-6 sm:grid-cols-3 sm:p-8">
             <div>
-              <p className="np-display text-[28px]">Doses on <em>the pack</em></p>
-              <p className="mt-1 text-[14px]">Every active and its exact mg, printed on the box.</p>
+              <p className="np-display text-[28px]">Doses in <em>numbers</em></p>
+              <p className="mt-1 text-[14px]">We tell you the mg of our main actives.</p>
             </div>
             <div>
-              <p className="np-display text-[28px]">Scan the <em>QR</em></p>
-              <p className="mt-1 text-[14px]">Read the NABL-accredited lab report for your batch.</p>
+              <p className="np-display text-[28px]">Read the <em>report</em></p>
+              <p className="mt-1 text-[14px]">Our NABL lab report for Immunity is on the home page and behind the pack QR.</p>
             </div>
             <div>
               <p className="np-display text-[28px]">No <em>angel dusting</em></p>

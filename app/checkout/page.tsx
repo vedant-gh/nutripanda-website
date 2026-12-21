@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -16,6 +16,26 @@ import { trackCheckoutStarted, trackPaymentMethodSelected, trackPaymentInitiated
 const CONFIRMATION_SESSION_KEY = 'nutripanda-order-confirmation'
 const CHECKOUT_ATTEMPT_STORAGE_KEY = 'nutripanda-checkout-attempt'
 const CHECKOUT_ATTEMPT_MAX_AGE_MS = 24 * 60 * 60 * 1000
+
+// Keeps an applied coupon while the shopper looks at another page in this tab.
+const COUPON_SESSION_KEY = 'nutripanda-checkout-coupon'
+
+function readStoredCoupon(): string {
+  try {
+    return sessionStorage.getItem(COUPON_SESSION_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function storeCoupon(code: string) {
+  try {
+    if (code) sessionStorage.setItem(COUPON_SESSION_KEY, code)
+    else sessionStorage.removeItem(COUPON_SESSION_KEY)
+  } catch {
+    // Without storage the coupon simply isn't remembered between pages.
+  }
+}
 
 interface CheckoutAttempt {
   key: string
@@ -137,9 +157,10 @@ function TrustStrip() {
     <div className="rounded-lg border-[1.5px] border-[#121212] bg-[#fff1cf] p-5 sm:p-6">
       <ul className="space-y-2.5 text-xs text-[#3d3d3d] sm:text-sm">
         {[
+          'Arrives in 5–9 business days',
           'Free shipping on prepaid orders',
-          'Damaged or wrong pack? We replace it',
-          'Secure payment via Razorpay',
+          'Damaged or wrong pack? Film the unboxing, tell us within 48 hours and we replace it',
+          'Pay online via Razorpay, or cash on delivery',
         ].map((point) => (
           <li key={point} className="flex items-center gap-2.5">
             <svg
@@ -172,6 +193,8 @@ export default function CheckoutPage() {
   const [discount, setDiscount] = useState(0)
   const [couponApplied, setCouponApplied] = useState(false)
   const [couponLoading, setCouponLoading] = useState(false)
+  const [couponError, setCouponError] = useState('')
+  const couponRequest = useRef(0)
   const checkoutAttempt = useRef<CheckoutAttempt | null>(null)
   const checkoutTracked = useRef(false)
 
@@ -192,6 +215,77 @@ export default function CheckoutPage() {
       trackCheckoutStarted(items.reduce((sum, i) => sum + i.quantity, 0), getSubtotal())
     }
   }, [isHydrated, items, router, getSubtotal])
+
+  // Checks a code against the current cart. Runs when the shopper applies one and
+  // again whenever the cart changes, so a discount can never outlive its minimum.
+  const checkCoupon = useCallback(async (rawCode: string, cartSubtotal: number, isRecheck: boolean) => {
+    const code = rawCode.replace(/\s+/g, '').toUpperCase()
+    if (!code) return
+    const request = ++couponRequest.current
+    setCouponLoading(true)
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, subtotal: cartSubtotal }),
+      })
+      const data = await res.json()
+      if (request !== couponRequest.current) return
+
+      if (data.valid) {
+        setDiscount(data.discount)
+        setCouponCode(data.code)
+        setCouponApplied(true)
+        setCouponInput('')
+        setCouponError('')
+        storeCoupon(data.code)
+        if (!isRecheck) {
+          toast.success(`Coupon applied! You saved ₹${(data.discount / 100).toFixed(0)}`)
+          trackCouponApplied(data.discountPercent ?? 0)
+        }
+      } else {
+        const reason = data.error || 'Invalid coupon code'
+        setDiscount(0)
+        setCouponCode('')
+        setCouponApplied(false)
+        storeCoupon('')
+        setCouponError(isRecheck ? `${code} was removed. ${reason}.` : reason)
+      }
+    } catch {
+      if (request !== couponRequest.current) return
+      // Never keep showing a discount we could not confirm.
+      setDiscount(0)
+      setCouponCode('')
+      setCouponApplied(false)
+      setCouponError('We could not check that coupon. Please apply it again.')
+    } finally {
+      if (request === couponRequest.current) setCouponLoading(false)
+    }
+  }, [])
+
+  const cartSubtotal = isHydrated ? items.reduce((sum, i) => sum + i.price * i.quantity, 0) : 0
+  useEffect(() => {
+    if (cartSubtotal <= 0) return
+    const saved = readStoredCoupon()
+    if (!saved) return
+    const timer = setTimeout(() => void checkCoupon(saved, cartSubtotal, true), 0)
+    return () => clearTimeout(timer)
+  }, [cartSubtotal, checkCoupon])
+
+  function handleApplyCoupon() {
+    void checkCoupon(couponInput, getSubtotal(), false)
+  }
+
+  function handleRemoveCoupon() {
+    couponRequest.current++
+    setCouponLoading(false)
+    setDiscount(0)
+    setCouponCode('')
+    setCouponApplied(false)
+    setCouponInput('')
+    setCouponError('')
+    storeCoupon('')
+  }
 
   // Don't render until hydrated
   if (!isHydrated) {
@@ -216,45 +310,11 @@ export default function CheckoutPage() {
   const codFee = paymentMethod === 'cod' ? COD_FEE : 0
   const total = subtotal + SHIPPING_COST + codFee - discount
 
-  async function handleApplyCoupon(codeArg?: string) {
-    const code = (codeArg ?? couponInput).trim()
-    if (!code) return
-
-    setCouponLoading(true)
-    try {
-      const res = await fetch('/api/coupons/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, subtotal }),
-      })
-
-      const data = await res.json()
-
-      if (data.valid) {
-        setDiscount(data.discount)
-        setCouponCode(data.code)
-        setCouponApplied(true)
-        setCouponInput('')
-        toast.success(`Coupon applied! You saved ₹${(data.discount / 100).toFixed(0)}`)
-        trackCouponApplied(data.discountPercent ?? 0)
-      } else {
-        toast.error(data.error || 'Invalid coupon code')
-      }
-    } catch {
-      toast.error('Failed to validate coupon')
-    } finally {
-      setCouponLoading(false)
-    }
-  }
-
-  function handleRemoveCoupon() {
-    setDiscount(0)
-    setCouponCode('')
-    setCouponApplied(false)
-    setCouponInput('')
-  }
-
   async function handleCheckout(formData: CheckoutFormData) {
+    if (couponLoading) {
+      toast.error('Checking your coupon. Please try again in a moment.')
+      return
+    }
     if (paymentMethod === 'prepaid' && (!razorpayReady || !window.Razorpay)) {
       toast.error('Secure payment is still loading. Please try again in a moment.')
       return
@@ -483,7 +543,7 @@ export default function CheckoutPage() {
             Checkout
           </h1>
           <p className="mt-1 max-w-xl text-sm sm:mt-3 text-[#555] sm:text-base">
-            Enter your details below. Payment is secured by Razorpay.
+            Arrives in 5–9 business days. Pay online or cash on delivery.
           </p>
         </div>
       </section>
@@ -502,6 +562,7 @@ export default function CheckoutPage() {
                   trackPaymentMethodSelected(method)
                 }}
                 codFee={COD_FEE}
+                total={total}
               />
             </div>
             <div className="mt-4 lg:hidden">
@@ -543,7 +604,18 @@ export default function CheckoutPage() {
                         type="text"
                         placeholder="Enter coupon code"
                         value={couponInput}
-                        onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                        onChange={(e) => {
+                          setCouponInput(e.target.value.toUpperCase())
+                          setCouponError('')
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault()
+                            handleApplyCoupon()
+                          }
+                        }}
+                        aria-label="Coupon code"
+                        aria-describedby="coupon-message"
                         className="min-w-0 flex-1 rounded-full border border-[#121212]/40 bg-white px-4 py-2.5 text-sm text-[#121212] placeholder:text-[#666] focus:border-[#121212] focus:outline-none focus:ring-1 focus:ring-[#121212]"
                       />
                       <button
@@ -556,6 +628,9 @@ export default function CheckoutPage() {
                     </div>
                   </>
                 )}
+                <p id="coupon-message" role="status" className={couponError ? 'mt-2 text-[13px] font-semibold text-[#b91c1c]' : 'sr-only'}>
+                  {couponError}
+                </p>
               </div>
 
               <div className="hidden lg:block">

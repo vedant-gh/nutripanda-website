@@ -27,7 +27,8 @@ function TickerItems() {
   const items = [
     coupon ? `${coupon.label} · code ${coupon.code}` : null,
     "Free shipping on all prepaid orders",
-    "Every batch lab tested · scan the QR on your pack",
+    "Cash on delivery available",
+    "NABL lab tested · read the report",
     "100% vegan · no gelatin · no added sugar",
   ].filter(Boolean) as string[];
   return (

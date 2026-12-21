@@ -103,7 +103,7 @@ export default function ProductStory({
       <section className="bg-[#121212] px-4 py-16 text-[#fff8e7] sm:px-6 sm:py-20">
         <div className="mx-auto max-w-[1280px]">
           <h2 className="np-display mb-3 text-[40px] sm:text-[60px]">
-            Every dose. <em className="text-[#c8f25a]">Verified.</em>
+            Don&apos;t trust us? <em className="text-[#c8f25a]">Check us.</em>
           </h2>
           <p className="mb-8 max-w-2xl text-[16px] text-[#e6e0d0]">
             Don&apos;t take our word for what&apos;s inside. Here is how you can check it yourself.
@@ -202,7 +202,7 @@ export function ProductPainPoints({ content }: { content: ProductContent }) {
           ))}
         </div>
         <p className="mt-6 text-[13px] text-[#3d3d3d]">
-          For adults. A nutritional supplement, not a medicine. Use alongside a balanced diet, water and sleep.
+          For adults and children above 12 (1 gummy a day). Not for children under 12. A nutritional supplement, not a medicine. Use alongside a balanced diet, water and sleep.
         </p>
       </div>
     </section>

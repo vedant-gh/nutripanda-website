@@ -35,11 +35,11 @@ const SLIDES: Slide[] = [
     ),
     body: (
       <>
-        Real doses, <strong>printed on every pack.</strong> Every batch is tested by an NABL-accredited lab, so you can scan the QR and read the report yourself.
+        Real doses, <strong>in plain numbers.</strong> Tested by an NABL-accredited lab, with the full Immunity report here to read before you buy.
       </>
     ),
     primary: { href: "#shop", label: "Shop gummies" },
-    secondary: { href: "#lab-reports", label: "See the lab reports" },
+    secondary: { href: "#lab-reports", label: "See the lab report" },
     accent: "#15803d",
   },
   {
@@ -79,7 +79,7 @@ const SLIDES: Slide[] = [
     ),
     body: (
       <>
-        <strong>Spirulina 600mg, giloy 200mg and zinc 10mg</strong> in 2 vegan gummies. Zinc contributes to normal immune function.
+        <strong>Spirulina 600mg, giloy 400mg and zinc 10mg</strong> in 2 vegan gummies. Zinc contributes to normal immune function.
       </>
     ),
     primary: { href: "/products/immunity-support", label: "Shop Immunity" },

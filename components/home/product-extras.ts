@@ -19,7 +19,7 @@ export function productExtras(p: Product): ProductExtras {
       tint: "#fce3d3",
       doses: [
         { label: "Spirulina", amount: "600mg" },
-        { label: "Giloy", amount: "200mg" },
+        { label: "Giloy", amount: "400mg" },
         { label: "Zinc", amount: "10mg" },
       ],
     };

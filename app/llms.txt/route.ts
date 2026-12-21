@@ -37,13 +37,13 @@ export async function GET() {
   lines.push("");
   lines.push("## Key facts");
   lines.push(
-    "- Every active ingredient is printed on the pack with its dose per serving, to avoid \"angel dusting\" (adding a token pinch of a well-known ingredient)."
+    "- Main active doses are stated in milligrams, to avoid \"angel dusting\" (adding a token pinch of a well-known ingredient)."
   );
   lines.push(
-    "- Every batch is tested by an independent NABL-accredited lab. A QR code on each pack opens the Certificate of Analysis for that batch."
+    "- Immunity Support was tested by FARE Labs, an independent NABL-accredited lab (report dated 5 November 2025). The report is public and linked from the home page and the QR code on the pack."
   );
   lines.push(
-    "- Immunity Support (per serving): spirulina 600 mg, giloy extract 200 mg, elemental zinc 10 mg."
+    "- Immunity Support (per serving): spirulina 600 mg, giloy extract 400 mg, elemental zinc 10 mg."
   );
   lines.push(
     "- Skin Support (per serving): hyaluronic acid 99 mg, sea buckthorn extract 100 mg, plus vitamin C, zinc, rosehip, grapeseed and bamboo silica."

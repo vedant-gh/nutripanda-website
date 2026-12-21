@@ -183,11 +183,11 @@ export default function CartDrawer() {
                 Checkout
               </Link>
               <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[12px] font-semibold text-[#3d3d3d]">
+                <li>Arrives in 5–9 business days</li>
+                <li aria-hidden>·</li>
                 <li>Free shipping on prepaid</li>
                 <li aria-hidden>·</li>
-                <li>Secure payment via Razorpay</li>
-                <li aria-hidden>·</li>
-                <li>Lab tested every batch</li>
+                <li>Cash on delivery available (+₹20)</li>
               </ul>
             </div>
           </>

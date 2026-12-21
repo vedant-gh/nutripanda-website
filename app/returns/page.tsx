@@ -12,7 +12,7 @@ export default function ReturnsPage() {
   return (
     <LegalLayout
       title="Return, Refund & Replacement Policy"
-      lastUpdated="June 2025"
+      lastUpdated="December 2026"
       intro="We built Nutripanda on honesty — and our return policy reflects the same. Here is exactly what we can and cannot do."
     >
       <section>
@@ -55,7 +55,7 @@ export default function ReturnsPage() {
           <li>
             <strong>Step 2 — Contact us within 48 hours of delivery:</strong> Email the video
             and your order number to{" "}
-            <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> or WhatsApp us.
+            <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> or call <a href="tel:+919587440311">+91 95874 40311</a>.
           </li>
           <li>
             <strong>Step 3 — We respond within 2 business days</strong> with next steps
@@ -89,8 +89,7 @@ export default function ReturnsPage() {
         <h2>4.6 Note on &ldquo;Unboxing Video&rdquo; Requirement</h2>
         <p>
           We request an unboxing video not to create friction, but to protect both you and us
-          from courier mishandling claims. This is standard practice among premium D2C brands
-          (Power Gummies, Plix, WOW Skin Science). The video protects your claim if the
+          from courier mishandling claims. This is standard practice among D2C brands. The video protects your claim if the
           courier damaged your order after dispatch.
         </p>
       </section>

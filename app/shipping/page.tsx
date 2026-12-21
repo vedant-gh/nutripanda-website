@@ -12,7 +12,7 @@ export default function ShippingPage() {
   return (
     <LegalLayout
       title="Shipping Policy"
-      lastUpdated="June 2025"
+      lastUpdated="December 2026"
       intro="Everything you need to know about how and when your Nutripanda order reaches you."
     >
       <section>
@@ -28,7 +28,6 @@ export default function ShippingPage() {
         <h2>3.2 Domestic Shipping (India)</h2>
         <ul>
           <li><strong>Standard Delivery:</strong> 4–7 business days after dispatch (most pin codes).</li>
-          <li><strong>Express Delivery:</strong> 2–3 business days (available at checkout for select pin codes).</li>
           <li>Free standard shipping on all prepaid orders.</li>
           <li>Cash on Delivery (COD) orders incur a flat ₹20 extra fee.</li>
         </ul>
