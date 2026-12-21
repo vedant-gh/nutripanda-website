@@ -103,7 +103,7 @@ export default function ProductStory({
       <section className="bg-[#121212] px-4 py-16 text-[#fff8e7] sm:px-6 sm:py-20">
         <div className="mx-auto max-w-[1280px]">
           <h2 className="np-display mb-3 text-[40px] sm:text-[60px]">
-            Every batch. <em className="text-[#c8f25a]">Tested.</em>
+            Every dose. <em className="text-[#c8f25a]">Verified.</em>
           </h2>
           <p className="mb-8 max-w-2xl text-[16px] text-[#e6e0d0]">
             Don&apos;t take our word for what&apos;s inside. Here is how you can check it yourself.

@@ -255,7 +255,7 @@ export default async function AboutPage() {
               </p>
               <p>
                 So NutriPanda was built to do the opposite: put real, meaningful
-                amounts on the label, and have every batch lab tested. And put them in a
+                amounts on the label, then prove they are in the pack. And put them in a
                 gummy, because the best supplement is the one you actually keep taking.
               </p>
               <p>
@@ -308,7 +308,7 @@ export default async function AboutPage() {
             </blockquote>
 
             <h3 className="font-heading text-2xl font-bold tracking-tight text-[#121212] sm:text-3xl">
-              Every batch. Tested.
+              Every dose. Verified.
             </h3>
             <p className="mt-4 text-base leading-relaxed text-[#3d3d3d] sm:text-lg">
               Saying &ldquo;clean&rdquo; is easy. So we made it checkable:
@@ -497,7 +497,7 @@ export default async function AboutPage() {
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[#555] sm:text-lg">
                   We formulate, manufacture, and ship from India. Every batch is tested
-                  by an independent, NABL-accredited lab.
+                  for purity and potency before it reaches your door.
                 </p>
 
                 <ul className="mt-6 space-y-3">

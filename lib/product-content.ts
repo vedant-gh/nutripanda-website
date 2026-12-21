@@ -98,7 +98,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       paragraphs: [
         'A lot of supplements in India list impressive ingredients at amounts too small to matter. The industry calls it "angel dusting": a pinch of the hero ingredient so it can go on the label. We started NutriPanda to do the opposite and put real, label-declared doses in a format people will actually keep taking.',
         'So every serving states exactly what you get: 600 mg of spirulina, 400 mg of giloy (Tinospora cordifolia, a herb used in Ayurveda for generations) and 10 mg of elemental zinc. Elemental means the zinc itself, not the weight of the whole compound, which is the number that actually counts. Zinc contributes to the normal function of the immune system.',
-        'An independent NABL-accredited lab tests every batch, and the QR code on your pack opens the report for your batch.',
+        'Those amounts are not a promise on the front of the pack. They are in our manufacturer\'s report for the batch, and an independent NABL-accredited lab tests every batch, including phycocyanin, the marker for spirulina. The QR code on your pack opens the lab report for your batch.',
       ],
     },
     painPoints: {
