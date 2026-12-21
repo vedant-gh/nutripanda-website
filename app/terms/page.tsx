@@ -86,9 +86,9 @@ export default function TermsPage() {
       <section>
         <h2>1.7 Third-Party CoA Transparency</h2>
         <p>
-          Nutripanda packs carry a QR code linking to a page where we publish lab reports (CoA)
-          from an NABL-accredited third-party lab. These reports are provided for
-          informational transparency. Results represent the tested sample only and are not a
+          Every Nutripanda pack carries a QR code linking to its batch-specific Certificate
+          of Analysis (CoA) from an NABL-accredited third-party lab. This CoA is provided for
+          informational transparency. Results represent the tested batch only and are not a
           guarantee of identical results for every unit in a large production run.
         </p>
       </section>

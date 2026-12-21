@@ -11,7 +11,7 @@ import { QUALITY_FACTS } from '@/lib/product-content'
 export const metadata = buildPageMetadata({
   title: 'Our Story: Why NutriPanda Exists | NutriPanda',
   description:
-    'Microbiologist Vedant Rinwa started NutriPanda in 2025 to end "angel dusting": real doses in plain numbers and a published NABL lab report.',
+    'Microbiologist Vedant Rinwa started NutriPanda in 2025 to end "angel dusting": real label doses, NABL lab-tested batches and a QR lab report on every pack.',
   path: '/about',
 })
 
@@ -130,7 +130,7 @@ const STATS = [
   { value: '0g', label: 'Added sugar' },
   { value: '100%', label: 'Vegan formulas' },
   { value: 'FSSAI', label: 'Certified facility' },
-  { value: 'NABL', label: 'Accredited lab tested' },
+  { value: 'Every', label: 'Batch lab tested' },
 ]
 
 function CheckIcon() {
@@ -255,7 +255,7 @@ export default async function AboutPage() {
               </p>
               <p>
                 So NutriPanda was built to do the opposite: put real, meaningful
-                amounts in, and say what they are. And put them in a
+                amounts on the label, and have every batch lab tested. And put them in a
                 gummy, because the best supplement is the one you actually keep taking.
               </p>
               <p>
@@ -308,7 +308,7 @@ export default async function AboutPage() {
             </blockquote>
 
             <h3 className="font-heading text-2xl font-bold tracking-tight text-[#121212] sm:text-3xl">
-              Check us yourself.
+              Every batch. Tested.
             </h3>
             <p className="mt-4 text-base leading-relaxed text-[#3d3d3d] sm:text-lg">
               Saying &ldquo;clean&rdquo; is easy. So we made it checkable:
@@ -327,7 +327,7 @@ export default async function AboutPage() {
             </ul>
             <p className="mt-6 text-base leading-relaxed text-[#3d3d3d] sm:text-lg">
               Buy direct on nutripanda.in or from our official NutriPanda store on Amazon.
-              Either way, the QR on the pack opens our published lab report.
+              Either way, scan the QR on your pack to see that batch&apos;s lab report.
             </p>
 
             {/* Founder card */}
@@ -496,14 +496,14 @@ export default async function AboutPage() {
                   For Indian routines, Indian taste buds.
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[#555] sm:text-lg">
-                  We formulate, manufacture, and ship from India. Our gummies
-                  are tested by an independent, NABL-accredited lab.
+                  We formulate, manufacture, and ship from India. Every batch is tested
+                  by an independent, NABL-accredited lab.
                 </p>
 
                 <ul className="mt-6 space-y-3">
                   {[
                     'FSSAI-certified manufacturing',
-                    'Third-party lab tested',
+                    'Third-party lab tested batches',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2.5">
                       <CheckIcon />
@@ -559,7 +559,7 @@ export default async function AboutPage() {
               Ready to try NutriPanda?
             </h2>
             <p className="mt-4 text-base text-[#555] sm:text-lg">
-              Real doses, lab tested, and a gummy you&apos;ll look forward to.
+              Real doses, lab-tested batches and a gummy you&apos;ll look forward to.
             </p>
             {live.length > 0 && (
               <div className="mt-8">

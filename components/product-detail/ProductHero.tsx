@@ -204,7 +204,7 @@ export default function ProductHero({
             {extras.badge && (
               <span className="rounded-full bg-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#c8f25a]">{extras.badge}</span>
             )}
-            <span className="rounded-full border border-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">NABL lab tested</span>
+            <span className="rounded-full border border-[#121212] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">Lab tested every batch</span>
           </div>
 
           <h1 className="np-display mt-4 text-[44px] sm:text-[60px] lg:text-[68px]">{product.name}</h1>
@@ -326,7 +326,7 @@ export default function ProductHero({
             </li>
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2z" /></svg>
-              <span><strong>NABL lab tested.</strong> <Link href="/#lab-reports" className="underline">{extras.kind === 'immunity' ? 'Read the report' : 'See our Immunity report'}</Link></span>
+              <span><strong>Scan the QR</strong> to read your batch&apos;s lab report</span>
             </li>
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>

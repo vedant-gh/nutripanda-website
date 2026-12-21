@@ -425,10 +425,10 @@ export default function VeganGummiesGuidePage() {
             <H2 id="nutripanda">Where NutriPanda fits</H2>
             <p>
               We built NutriPanda against this checklist. Our gummies are set with pectin,
-              sweetened with monk fruit with no added sugar, and state the
-              amounts of our main actives. An independent NABL-accredited lab tested our
-              Immunity gummies, and that report is on our home page and behind the QR code
-              on the pack. Our FSSAI licence number is 12226026000232.
+              sweetened with monk fruit with no added sugar, and list every active
+              ingredient with its amount. Every batch is tested by an independent
+              NABL-accredited lab, and the QR code on each pack opens that batch&apos;s
+              Certificate of Analysis. Our FSSAI licence number is 12226026000232.
             </p>
             <p>
               See the full labels for{' '}

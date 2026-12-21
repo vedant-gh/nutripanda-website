@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types/supabase";
 import { SpotlightBuy } from "@/components/home/HomeProducts";
-import { IMMUNITY_LAB_REPORT_URL } from "@/lib/seo";
 import { FAQS } from "@/lib/faq-data";
 import HeroCarousel from "@/components/home/HeroCarousel";
 
@@ -11,7 +10,7 @@ export function HomeHero() {
 }
 
 export function HomeBand() {
-  const words = ["no gelatin", "no added sugar", "no angel dusting", "real doses", "100% vegan"];
+  const words = ["no gelatin", "no added sugar", "no angel dusting", "no hidden doses", "100% vegan"];
   const row = (
     <>
       {words.map((w) => (
@@ -38,8 +37,8 @@ export function HomeBand() {
 }
 
 const PLAYBOOK = [
-  { t: "Doses in numbers", d: "We tell you the mg of our main actives, instead of hiding them in a “proprietary blend”.", icon: <><rect x="10" y="6" width="28" height="36" rx="3" /><path d="M16 16h16M16 23h16M16 30h10" /></> },
-  { t: "NABL lab tested", d: "Tested by an independent NABL-accredited lab. Read the Immunity report below or scan the QR on the pack.", icon: <><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 2.6 4.5h22.8A3 3 0 0 0 38 38L27 18V6" /><path d="M14 30h20" /></> },
+  { t: "Doses on the pack", d: "Every active ingredient and its exact mg is printed on the box. No “proprietary blends”.", icon: <><rect x="10" y="6" width="28" height="36" rx="3" /><path d="M16 16h16M16 23h16M16 30h10" /></> },
+  { t: "Lab tested, every batch", d: "An independent NABL-accredited lab checks each batch. The QR on your pack opens its report.", icon: <><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 2.6 4.5h22.8A3 3 0 0 0 38 38L27 18V6" /><path d="M14 30h20" /></> },
   { t: "100% vegan", d: "A fruit-pectin base, never gelatin. Plant-based from the first ingredient to the last.", icon: <><path d="M10 38C10 20 22 10 40 8c-2 18-12 30-30 30z" /><path d="M10 38l16-16" /></> },
   { t: "No added sugar", d: "Sweetened with monk fruit, so a daily gummy doesn't turn into a daily candy.", icon: <><circle cx="24" cy="26" r="14" /><path d="M24 12c0-4 3-6 6-6M14 16l20 20" /></> },
   { t: "GMP made, FSSAI licensed", d: "Made in a GMP-certified facility in India. FSSAI licence no. 12226026000232.", icon: <><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z" /><path d="M17 24l5 5 9-10" /></> },
@@ -167,7 +166,7 @@ export function HomeFounder() {
             We started NutriPanda because a gummy label <em className="text-[#c8f25a]">didn&apos;t add up.</em>
           </h2>
           <p className="max-w-[600px] text-[17px] leading-relaxed text-[#e6e0d0]">
-            The ingredient list on a multivitamin gummy didn&apos;t match its nutrition chart. That&apos;s angel dusting: a sprinkle of an ingredient, just enough to print its name. So we put our main doses in plain numbers, and publish our lab report.
+            The ingredient list on a multivitamin gummy didn&apos;t match its nutrition chart. That&apos;s angel dusting: a sprinkle of an ingredient, just enough to print its name. So we print every dose on the pack, and let a lab check every batch.
           </p>
           <Link href="/about" className="inline-flex min-h-[50px] items-center self-start rounded-full bg-[#c8f25a] px-6 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#121212]">
             Read our story
@@ -184,29 +183,16 @@ export function HomeFounder() {
 
 export function HomeProof() {
   const steps = [
-    { n: "01", t: "Read it here", d: "Open the full Immunity report before you buy. No sign-up." },
-    { n: "02", t: "Or scan the pack", d: "The QR code on the Immunity pack leads to the same report." },
-    { n: "03", t: "Ask us anything", d: "Email contact@nutripanda.in with any question about our testing." },
+    { n: "01", t: "Find the QR", d: "It's on the back of every NutriPanda pack." },
+    { n: "02", t: "Scan it", d: "Use your phone camera. No app, no sign-up." },
+    { n: "03", t: "Read the report", d: "See what the NABL-accredited lab found in your exact batch." },
   ];
   return (
     <section id="lab-reports" className="scroll-mt-20 border-y-[1.5px] border-[#121212] bg-[#c8f25a] px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10">
         <h2 className="np-display text-center text-[44px] sm:text-[64px] lg:text-[76px]">
-          Don&apos;t trust us? <em>Check us.</em>
+          Don&apos;t trust us? <em>Scan us.</em>
         </h2>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <a
-            href={IMMUNITY_LAB_REPORT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[54px] items-center rounded-full bg-[#121212] px-7 text-[14px] font-extrabold uppercase tracking-[0.06em] text-[#c8f25a] hover:opacity-90"
-          >
-            Read the Immunity lab report
-          </a>
-          <p className="max-w-[560px] text-[14px] leading-relaxed">
-            FARE Labs, Gurugram (NABL TC-5503), 5 November 2025. Covers nutrition, added sugar, phycocyanin and beta carotene for the sample tested.
-          </p>
-        </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {steps.map((s) => (
             <div key={s.n} className="flex flex-col gap-2.5 rounded-xl bg-[#fff8e7] p-6 sm:p-7">

@@ -35,11 +35,11 @@ const SLIDES: Slide[] = [
     ),
     body: (
       <>
-        Real doses, <strong>in plain numbers.</strong> Tested by an NABL-accredited lab, with the full Immunity report here to read before you buy.
+        Real doses, <strong>printed on every pack.</strong> Every batch is tested by an NABL-accredited lab, so you can scan the QR and read the report yourself.
       </>
     ),
     primary: { href: "#shop", label: "Shop gummies" },
-    secondary: { href: "#lab-reports", label: "See the lab report" },
+    secondary: { href: "#lab-reports", label: "See the lab reports" },
     accent: "#15803d",
   },
   {

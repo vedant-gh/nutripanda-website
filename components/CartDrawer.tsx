@@ -188,6 +188,8 @@ export default function CartDrawer() {
                 <li>Free shipping on prepaid</li>
                 <li aria-hidden>·</li>
                 <li>Cash on delivery available (+₹20)</li>
+                <li aria-hidden>·</li>
+                <li>Lab tested every batch</li>
               </ul>
             </div>
           </>

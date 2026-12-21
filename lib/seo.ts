@@ -13,18 +13,10 @@ export const CONTACT_EMAIL = 'contact@nutripanda.in'
 // As printed on the pack, under Nutripanda LifeCare LLP.
 export const CONTACT_PHONE = '+91 95874 40311'
 export const REGISTERED_ADDRESS = 'B-21, Bhan Nagar, Queens Road, Jaipur, Rajasthan 302021'
-/**
- * Full Immunity report from FARE Labs (NABL TC-5503), 5 Nov 2025. The QR code on
- * the pack leads to the same file. It covers one tested sample: nutrition, added
- * sugar, phycocyanin and beta carotene. It does not measure spirulina, giloy or
- * zinc, so don't write copy that says a lab verified those doses.
- */
-export const IMMUNITY_LAB_REPORT_URL =
-  'https://drive.google.com/file/d/1FANclYR2isjORJwSdPLFeoTWft5JcgNt/view'
 export const TAGLINE = 'Nutrition that fits your lifestyle.'
 
 export const SITE_DESCRIPTION =
-  'NutriPanda makes premium daily-wellness gummies in India — 100% vegan, FSSAI-compliant, and made with label-declared doses and no added sugar. Tested by an NABL-accredited lab. Free shipping on prepaid orders.'
+  'NutriPanda makes premium daily-wellness gummies in India — 100% vegan, FSSAI-compliant, and made with label-declared doses and no added sugar. Every batch is lab tested. Free shipping on prepaid orders.'
 
 export const KEYWORDS = [
   'nutrition gummies India',

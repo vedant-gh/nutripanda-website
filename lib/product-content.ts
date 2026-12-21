@@ -38,16 +38,16 @@ export const QUALITY_FACTS = {
       body: 'Every pack is manufactured in a Good Manufacturing Practice certified facility in India.',
     },
     {
-      title: 'Tested by an NABL-accredited lab',
-      body: 'We send our gummies to an independent, NABL-accredited laboratory. We do not self-certify.',
+      title: 'Every batch tested by a NABL-accredited lab',
+      body: 'An independent, NABL-accredited laboratory tests each batch. We do not self-certify.',
     },
     {
       title: 'Scan the QR code, read the report',
-      body: 'The QR code on the pack opens our page, where you can read the full lab report we have published.',
+      body: 'The QR code on every pack opens the Certificate of Analysis (CoA) for that exact batch.',
     },
     {
       title: 'FSSAI licensed',
-      body: 'FSSAI licence no. 12226026000232. It is printed on the pack.',
+      body: 'FSSAI licence no. 12226026000232. The licence number is printed on every pack.',
     },
   ],
 } as const
@@ -72,9 +72,9 @@ const RETURNS_FAQ: ProductFaq = {
 }
 
 const COA_FAQ: ProductFaq = {
-  question: 'Where can I read the lab report?',
+  question: 'How do I check the lab report for my pack?',
   answer:
-    'Our Immunity Support report from FARE Labs, an NABL-accredited lab, is linked in the Lab reports section of our home page and from the QR code on the pack. It covers nutrition, added sugar, phycocyanin and beta carotene for the sample tested. For anything it does not cover, email contact@nutripanda.in.',
+    'Scan the QR code printed on the pack. It opens the Certificate of Analysis for that batch, issued by an independent NABL-accredited lab.',
 }
 
 const BOTH_FAQ: ProductFaq = {
@@ -98,7 +98,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       paragraphs: [
         'A lot of supplements in India list impressive ingredients at amounts too small to matter. The industry calls it "angel dusting": a pinch of the hero ingredient so it can go on the label. We started NutriPanda to do the opposite and put real, label-declared doses in a format people will actually keep taking.',
         'So every serving states exactly what you get: 600 mg of spirulina, 400 mg of giloy (Tinospora cordifolia, a herb used in Ayurveda for generations) and 10 mg of elemental zinc. Elemental means the zinc itself, not the weight of the whole compound, which is the number that actually counts. Zinc contributes to the normal function of the immune system.',
-        'We also publish our lab report, so you can read it before you buy. It comes from FARE Labs, an independent NABL-accredited lab, and it is on our home page and behind the QR code on the pack.',
+        'An independent NABL-accredited lab tests every batch, and the QR code on your pack opens the report for your batch.',
       ],
     },
     painPoints: {
@@ -175,7 +175,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         'Hyaluronic acid is in a lot of beauty gummies, often at around 5 mg, which is little more than a label mention. Skin Support has 99 mg per serving.',
         'Each serving also has 100 mg of sea buckthorn extract. Sea buckthorn is an orange berry from the Himalaya and a natural source of omega-7 fatty acids.',
         'Vitamin C contributes to normal collagen formation for the normal function of the skin, and zinc contributes to the maintenance of normal skin. Both are in every serving, alongside rosehip extract, grapeseed extract and silica from bamboo extract.',
-        'We started NutriPanda because too many supplements in India rely on "angel dusting": a token amount of the hero ingredient so it can appear on the front of the pack. Skin Support puts its main doses in plain numbers instead.',
+        'We started NutriPanda because too many supplements in India rely on "angel dusting": a token amount of the hero ingredient so it can appear on the front of the pack. Every Skin Support batch is tested by an independent NABL-accredited lab, and the report is one QR scan away.',
       ],
     },
     painPoints: {
