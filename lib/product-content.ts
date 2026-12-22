@@ -22,6 +22,8 @@ export interface ProductContent {
   why: { heading: string; paragraphs: string[] }
   /** Summary of a third-party lab's results, per serving of 2 gummies. */
   labResults?: { test: string; label: string; result: string; method: string }[]
+  /** Actives in the formula that the lab report does not cover yet. */
+  formulaDoses?: { name: string; dose: string }[]
   /** "Sound familiar?" block shown right under the hero. */
   painPoints: { heading: string; intro: string; items: { pain: string; help: string }[] }
   /** Who should take it, as short personas. */
@@ -173,6 +175,12 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { test: 'Hyaluronic acid', label: '99 mg', result: '99 mg', method: 'Assay' },
       { test: 'Zinc', label: '13.4 mg', result: '13.4 mg', method: 'Assay' },
       { test: 'Grapeseed extract', label: '140 mg', result: 'Identity confirmed', method: 'TLC' },
+    ],
+    formulaDoses: [
+      { name: 'Vitamin C', dose: '89.6 mg' },
+      { name: 'Sea buckthorn extract', dose: '200 mg' },
+      { name: 'Rosehip extract', dose: '200 mg' },
+      { name: 'Bamboo silica', dose: '10 mg' },
     ],
     summary:
       'Skin Support is a daily vegan gummy with 99 mg of hyaluronic acid, 200 mg of sea buckthorn extract, vitamin C and zinc, plus 200 mg of rosehip extract, 140 mg of grapeseed extract and 10 mg of silica from bamboo extract, set with pectin instead of gelatin.',

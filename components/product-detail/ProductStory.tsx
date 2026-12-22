@@ -122,13 +122,18 @@ export default function ProductStory({
                   <caption className="sr-only">Lab results per serving of 2 gummies</caption>
                   <thead>
                     <tr className="text-[12px] uppercase tracking-[0.08em] text-[#666]">
-                      <th scope="col" className="px-5 py-3 font-bold sm:px-7">Tested for</th>
+                      <th scope="col" className="px-5 py-3 font-bold sm:px-7">Ingredient</th>
                       <th scope="col" className="px-3 py-3 font-bold">On the label</th>
                       <th scope="col" className="px-3 py-3 font-bold">Lab result</th>
                       <th scope="col" className="px-3 py-3 font-bold">Method</th>
                     </tr>
                   </thead>
                   <tbody>
+                    <tr className="bg-[#f6faf2]">
+                      <td colSpan={4} className="px-5 py-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#15803d] sm:px-7">
+                        Lab verified
+                      </td>
+                    </tr>
                     {content.labResults.map((r) => (
                       <tr key={r.test} className="border-t border-[#121212]/10">
                         <th scope="row" className="px-5 py-4 font-extrabold sm:px-7">{r.test}</th>
@@ -142,6 +147,23 @@ export default function ProductStory({
                         <td className="px-3 py-4 text-[#555]">{r.method}</td>
                       </tr>
                     ))}
+                    {content.formulaDoses && (
+                      <>
+                        <tr className="bg-[#f6faf2]">
+                          <td colSpan={4} className="px-5 py-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#6b756b] sm:px-7">
+                            Also in every serving: declared formula dose
+                          </td>
+                        </tr>
+                        {content.formulaDoses.map((f) => (
+                          <tr key={f.name} className="border-t border-[#121212]/10">
+                            <th scope="row" className="px-5 py-4 font-bold sm:px-7">{f.name}</th>
+                            <td className="px-3 py-4">{f.dose}</td>
+                            <td className="px-3 py-4 font-semibold text-[#6b756b]">Declared</td>
+                            <td className="px-3 py-4 text-[#555]">Formula</td>
+                          </tr>
+                        ))}
+                      </>
+                    )}
                   </tbody>
                 </table>
               </div>
