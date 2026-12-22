@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/contact";
 import type { Product } from "@/types/supabase";
 import { SpotlightBuy } from "@/components/home/HomeProducts";
 import { FAQS } from "@/lib/faq-data";
@@ -289,6 +290,7 @@ export function HomeFooter() {
           <div className="flex flex-col gap-2.5 text-[14px]">
             <span className="font-bold uppercase tracking-[0.08em] text-[#fff8e7]">Company</span>
             <Link href="/about" className="hover:text-white">Our story</Link>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {WHATSAPP_DISPLAY}</a>
             <a href="mailto:contact@nutripanda.in" className="hover:text-white">contact@nutripanda.in</a>
             <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="hover:text-white">@nutripanda_og</a>
           </div>
