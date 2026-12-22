@@ -175,9 +175,9 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { test: 'Hyaluronic acid', label: '99 mg', result: '99 mg', method: 'Assay' },
       { test: 'Zinc', label: '13.4 mg', result: '13.4 mg', method: 'Assay' },
       { test: 'Grapeseed extract', label: '140 mg', result: 'Identity confirmed', method: 'TLC' },
+      { test: 'Vitamin C', label: '89.6 mg', result: 'Presence confirmed', method: 'Lab test' },
     ],
     formulaDoses: [
-      { name: 'Vitamin C', dose: '89.6 mg' },
       { name: 'Sea buckthorn extract', dose: '200 mg' },
       { name: 'Rosehip extract', dose: '200 mg' },
       { name: 'Bamboo silica', dose: '10 mg' },
