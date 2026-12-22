@@ -83,7 +83,7 @@ export function HomeGoals() {
               <span className="np-display text-[36px] text-[#fff8e7] sm:text-[44px]">Sick every<br />season change?</span>
               <span className="text-[14px] font-extrabold uppercase tracking-[0.08em]">Shop immunity →</span>
             </span>
-            <span className="relative w-[40%] shrink-0 border-l-[1.5px] border-[#121212]"><Image src="/assets/home/portrait-catch.webp" alt="" aria-hidden fill sizes="(max-width: 768px) 40vw, 260px" className="object-cover" /></span>
+            <span className="relative w-[40%] shrink-0 border-l-[1.5px] border-[#121212]"><Image src="/assets/home/portrait-catch.webp" alt="" aria-hidden fill sizes="(max-width: 768px) 40vw, 260px" className="object-cover object-[68%_40%]" /></span>
           </Link>
           <Link href="#skin" className="flex min-h-[220px] items-stretch justify-between overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#15803d]">
             <span className="flex flex-col justify-center gap-2.5 p-6 sm:p-8">
@@ -91,7 +91,7 @@ export function HomeGoals() {
               <span className="np-display text-[36px] text-[#fff8e7] sm:text-[44px]">Skin feeling<br />dull and dry?</span>
               <span className="text-[14px] font-extrabold uppercase tracking-[0.08em]">Shop skin →</span>
             </span>
-            <span className="relative w-[40%] shrink-0 border-l-[1.5px] border-[#121212]"><Image src="/assets/home/portrait-smile.webp" alt="" aria-hidden fill sizes="(max-width: 768px) 40vw, 260px" className="object-cover object-[center_30%]" /></span>
+            <span className="relative w-[40%] shrink-0 border-l-[1.5px] border-[#121212]"><Image src="/assets/home/portrait-smile.webp" alt="" aria-hidden fill sizes="(max-width: 768px) 40vw, 260px" className="object-cover object-[38%_40%]" /></span>
           </Link>
         </div>
       </div>
