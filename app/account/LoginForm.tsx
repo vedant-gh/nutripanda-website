@@ -68,11 +68,11 @@ export default function LoginForm() {
   return (
     <div className="mx-auto max-w-md">
       <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">
-        Your orders
+        Track your order
       </h1>
       <p className="mt-3 text-sm text-[#555] sm:text-base">
-        Enter the email you used at checkout and we&apos;ll send you a secure link to view your past
-        orders. No password needed.
+        Enter the email you used at checkout. We&apos;ll send you a secure link to see where your order
+        is right now, plus all your past orders. No password needed.
       </p>
       <form onSubmit={handleSubmit} className="mt-6 space-y-3">
         <input
