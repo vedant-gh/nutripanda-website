@@ -80,7 +80,10 @@ export default function ProductHero({
     function onScroll() {
       const el = buyRef.current
       if (!el) return
-      setShowSticky(el.getBoundingClientRect().bottom < 0)
+      // Hide again once the footer comes up, so the bar never covers it.
+      const footer = document.querySelector('footer')
+      const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight - 80 : false
+      setShowSticky(el.getBoundingClientRect().bottom < 0 && !footerInView)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })

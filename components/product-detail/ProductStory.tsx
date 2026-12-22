@@ -118,14 +118,14 @@ export default function ProductStory({
                 </p>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left text-[15px]">
+                <table className="w-full text-left text-[14px] sm:text-[15px]">
                   <caption className="sr-only">Lab results per serving of 2 gummies</caption>
                   <thead>
                     <tr className="text-[12px] uppercase tracking-[0.08em] text-[#666]">
-                      <th scope="col" className="px-5 py-3 font-bold sm:px-7">Ingredient</th>
-                      <th scope="col" className="px-3 py-3 font-bold">On the label</th>
+                      <th scope="col" className="py-3 pl-4 pr-2 font-bold sm:px-7">Ingredient</th>
+                      <th scope="col" className="px-2 py-3 font-bold sm:px-3">Label</th>
                       <th scope="col" className="px-3 py-3 font-bold">Lab result</th>
-                      <th scope="col" className="px-3 py-3 font-bold">Method</th>
+                      <th scope="col" className="hidden px-3 py-3 font-bold sm:table-cell">Method</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -136,15 +136,15 @@ export default function ProductStory({
                     </tr>
                     {content.labResults.map((r) => (
                       <tr key={r.test} className="border-t border-[#121212]/10">
-                        <th scope="row" className="px-5 py-4 font-extrabold sm:px-7">{r.test}</th>
-                        <td className="px-3 py-4">{r.label}</td>
-                        <td className="px-3 py-4 font-extrabold text-[#15803d]">
-                          <span className="inline-flex items-center gap-2">
-                            <Tick className="text-[#15803d]" />
+                        <th scope="row" className="py-4 pl-4 pr-2 font-extrabold sm:px-7">{r.test}</th>
+                        <td className="whitespace-nowrap px-2 py-4 sm:px-3">{r.label}</td>
+                        <td className="py-4 pl-2 pr-4 font-extrabold text-[#15803d] sm:px-3">
+                          <span className="inline-flex items-start gap-1.5">
+                            <Tick className="mt-0.5 shrink-0 text-[#15803d]" />
                             {r.result}
                           </span>
                         </td>
-                        <td className="px-3 py-4 text-[#555]">{r.method}</td>
+                        <td className="hidden px-3 py-4 text-[#555] sm:table-cell">{r.method}</td>
                       </tr>
                     ))}
                     {content.formulaDoses && (
@@ -156,10 +156,10 @@ export default function ProductStory({
                         </tr>
                         {content.formulaDoses.map((f) => (
                           <tr key={f.name} className="border-t border-[#121212]/10">
-                            <th scope="row" className="px-5 py-4 font-bold sm:px-7">{f.name}</th>
-                            <td className="px-3 py-4">{f.dose}</td>
-                            <td className="px-3 py-4 font-semibold text-[#6b756b]">Declared</td>
-                            <td className="px-3 py-4 text-[#555]">Formula</td>
+                            <th scope="row" className="py-4 pl-4 pr-2 font-bold sm:px-7">{f.name}</th>
+                            <td className="whitespace-nowrap px-2 py-4 sm:px-3">{f.dose}</td>
+                            <td className="py-4 pl-2 pr-4 font-semibold text-[#6b756b] sm:px-3">Declared</td>
+                            <td className="hidden px-3 py-4 text-[#555] sm:table-cell">Formula</td>
                           </tr>
                         ))}
                       </>
