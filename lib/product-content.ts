@@ -168,12 +168,12 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
 
   'skin-support': {
     summary:
-      'Skin Support is a daily vegan gummy with 99 mg of hyaluronic acid, 100 mg of sea buckthorn extract, vitamin C and zinc, plus rosehip extract, grapeseed extract and silica from bamboo extract, set with pectin instead of gelatin.',
+      'Skin Support is a daily vegan gummy with 99 mg of hyaluronic acid, 200 mg of sea buckthorn extract, vitamin C and zinc, plus 200 mg of rosehip extract, 140 mg of grapeseed extract and 10 mg of silica from bamboo extract, set with pectin instead of gelatin.',
     why: {
       heading: 'Why we made Skin Support',
       paragraphs: [
         'Hyaluronic acid is in a lot of beauty gummies, often at around 5 mg, which is little more than a label mention. Skin Support has 99 mg per serving.',
-        'Each serving also has 100 mg of sea buckthorn extract. Sea buckthorn is an orange berry from the Himalaya and a natural source of omega-7 fatty acids.',
+        'Each serving also has 200 mg of sea buckthorn extract. Sea buckthorn is an orange berry from the Himalaya and a natural source of omega-7 fatty acids.',
         'Vitamin C contributes to normal collagen formation for the normal function of the skin, and zinc contributes to the maintenance of normal skin. Both are in every serving, alongside rosehip extract, grapeseed extract and silica from bamboo extract.',
         'We started NutriPanda because too many supplements in India rely on "angel dusting": a token amount of the hero ingredient so it can appear on the front of the pack. Every Skin Support batch is tested by an independent NABL-accredited lab, and the report is one QR scan away.',
       ],
@@ -222,7 +222,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       {
         question: 'How much sea buckthorn is in Skin Support?',
         answer:
-          'Each serving has 100 mg of sea buckthorn extract. Sea buckthorn is an orange berry from the Himalaya and a natural source of omega-7 fatty acids.',
+          'Each serving has 200 mg of sea buckthorn extract. Sea buckthorn is an orange berry from the Himalaya and a natural source of omega-7 fatty acids.',
       },
       {
         question: 'How many Skin Support gummies should I take a day?',

@@ -35,7 +35,7 @@ const SLIDES: Slide[] = [
     ),
     body: (
       <>
-        Real doses, <strong>printed on every pack.</strong> Every batch is tested by an NABL-accredited lab, so you can scan the QR and read the report yourself.
+        Real doses, <strong>every one disclosed.</strong> Every batch is tested by an NABL-accredited lab, so you can scan the QR and read the report yourself.
       </>
     ),
     primary: { href: "#shop", label: "Shop gummies" },

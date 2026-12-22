@@ -37,7 +37,7 @@ export async function GET() {
   lines.push("");
   lines.push("## Key facts");
   lines.push(
-    "- Every active ingredient is printed on the pack with its dose, to avoid \"angel dusting\" (adding a token pinch of a well-known ingredient)."
+    "- Every active ingredient and its dose is disclosed, to avoid \"angel dusting\" (adding a token pinch of a well-known ingredient)."
   );
   lines.push(
     "- Every batch is tested by an independent NABL-accredited lab. A QR code on each pack opens the Certificate of Analysis for that batch."
@@ -46,7 +46,7 @@ export async function GET() {
     "- Immunity Support (per serving): spirulina 600 mg, giloy extract 400 mg, elemental zinc 10 mg."
   );
   lines.push(
-    "- Skin Support (per serving): hyaluronic acid 99 mg, sea buckthorn extract 100 mg, plus vitamin C, zinc, rosehip, grapeseed and bamboo silica."
+    "- Skin Support (per serving): hyaluronic acid 99 mg, sea buckthorn extract 200 mg, rosehip extract 200 mg, grapeseed extract 140 mg, bamboo silica 10 mg, plus vitamin C and zinc."
   );
   lines.push(
     "- Fruit-pectin base (no gelatin), sweetened with monk fruit, no added sugar. Made in a GMP-certified facility in India."

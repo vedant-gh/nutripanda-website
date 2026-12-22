@@ -261,7 +261,7 @@ export default async function AboutPage() {
               <p>
                 You can see it in the formulas. Skin Support carries 99&nbsp;mg of
                 hyaluronic acid, where many beauty gummies use around 5&nbsp;mg, plus
-                100&nbsp;mg of sea buckthorn extract. Immunity Support has
+                200&nbsp;mg of sea buckthorn extract, 200&nbsp;mg of rosehip and 140&nbsp;mg of grapeseed per serving. Immunity Support has
                 600&nbsp;mg of spirulina, 400&nbsp;mg of giloy and 10&nbsp;mg of elemental zinc per serving. Both are sweetened with
                 monk fruit instead of added sugar and set with fruit pectin instead of
                 gelatin. Gelatin is made from animals; pectin comes from fruit, which keeps

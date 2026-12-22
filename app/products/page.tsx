@@ -74,7 +74,7 @@ export default async function ProductsPage() {
             Shop all <em className="text-[#15803d]">gummies</em>
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed sm:text-[19px]">
-            Real ingredients at real doses, printed on every pack. Vegan, no added sugar, and lab tested every batch.
+            Real ingredients at real doses, every one disclosed. Vegan, no added sugar, and lab tested every batch.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             {TRUST_POINTS.map((t) => (
@@ -134,8 +134,8 @@ export default async function ProductsPage() {
 
           <div className="mt-20 grid grid-cols-1 gap-4 rounded-lg border-[1.5px] border-[#121212] bg-[#c8f25a] p-6 sm:grid-cols-3 sm:p-8">
             <div>
-              <p className="np-display text-[28px]">Doses on <em>the pack</em></p>
-              <p className="mt-1 text-[14px]">Every active and its exact mg, printed on the box.</p>
+              <p className="np-display text-[28px]">Every dose, <em>disclosed</em></p>
+              <p className="mt-1 text-[14px]">Every active and its exact mg, listed on each product page.</p>
             </div>
             <div>
               <p className="np-display text-[28px]">Scan the <em>QR</em></p>

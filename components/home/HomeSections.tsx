@@ -38,7 +38,7 @@ export function HomeBand() {
 }
 
 const PLAYBOOK = [
-  { t: "Doses on the pack", d: "Every active ingredient and its exact mg is printed on the box. No “proprietary blends”.", icon: <><rect x="10" y="6" width="28" height="36" rx="3" /><path d="M16 16h16M16 23h16M16 30h10" /></> },
+  { t: "Every dose disclosed", d: "Every active ingredient and its exact mg, listed in full. No “proprietary blends”.", icon: <><rect x="10" y="6" width="28" height="36" rx="3" /><path d="M16 16h16M16 23h16M16 30h10" /></> },
   { t: "Lab tested, every batch", d: "An independent NABL-accredited lab checks each batch. The QR on your pack opens its report.", icon: <><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 2.6 4.5h22.8A3 3 0 0 0 38 38L27 18V6" /><path d="M14 30h20" /></> },
   { t: "100% vegan", d: "A fruit-pectin base, never gelatin. Plant-based from the first ingredient to the last.", icon: <><path d="M10 38C10 20 22 10 40 8c-2 18-12 30-30 30z" /><path d="M10 38l16-16" /></> },
   { t: "No added sugar", d: "Sweetened with monk fruit, so a daily gummy doesn't turn into a daily candy.", icon: <><circle cx="24" cy="26" r="14" /><path d="M24 12c0-4 3-6 6-6M14 16l20 20" /></> },
@@ -144,8 +144,8 @@ export function HomeSpotlights({ immunity, skin }: { immunity?: Product; skin?: 
               <p className="max-w-[540px] text-[17px] leading-relaxed">99mg of hyaluronic acid with sea buckthorn, vitamin C, rosehip and grapeseed. Monk-fruit sweet, with natural colours and flavours.</p>
               <div className="grid max-w-[560px] grid-cols-3 gap-2.5 sm:gap-3">
                 <DoseTile amount="99mg" label="Hyaluronic acid" />
-                <DoseTile amount="100mg" label="Sea buckthorn" />
-                <DoseTile amount="+ Vit C" label="Rosehip, grapeseed" />
+                <DoseTile amount="200mg" label="Sea buckthorn" />
+                <DoseTile amount="200mg" label="Rosehip" />
               </div>
               <p className="text-[13px] text-[#555]">Per serving of 2 gummies.</p>
               <SpotlightBuy product={skin} />

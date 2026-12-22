@@ -32,7 +32,7 @@ export function productExtras(p: Product): ProductExtras {
       tint: "#ddf5d2",
       doses: [
         { label: "HA", amount: "99mg" },
-        { label: "Sea buckthorn", amount: "100mg" },
+        { label: "Sea buckthorn", amount: "200mg" },
         { label: "Vitamin C", amount: "" },
       ],
     };

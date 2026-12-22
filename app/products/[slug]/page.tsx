@@ -64,7 +64,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 // The product rows in Supabase are shared with the live site, so corrections for
 // the new site are applied here. Amounts are per serving of 2 gummies; the pack
-// lists spirulina (300 mg) and giloy (200 mg) per gummy. Descriptions stay within
+// lists spirulina (300 mg) and giloy (200 mg) per gummy. Skin Support per gummy:
+// sea buckthorn 100 mg, rosehip 100 mg, grapeseed 70 mg, bamboo silica 5 mg. Descriptions stay within
 // what a supplement may claim: no "fights infection" or "fights inflammation".
 const INGREDIENT_FIXES: Record<string, Partial<Ingredient>> = {
   spirulina: {
@@ -83,9 +84,10 @@ const INGREDIENT_FIXES: Record<string, Partial<Ingredient>> = {
   'hyaluronic acid': { description: 'A molecule found naturally in skin that holds on to water. Included for hydration support.' },
   'vitamin c': { description: 'Contributes to normal collagen formation for the normal function of the skin.' },
   zinc: { description: 'Contributes to the maintenance of normal skin.' },
-  'rosehip extract': { description: 'From the fruit of the rose plant, a natural source of antioxidants.' },
-  'grapeseed extract': { description: 'A plant extract that naturally contains polyphenols.' },
-  'bamboo silica': { description: 'A plant source of silica, from bamboo extract.' },
+  'sea buckthorn extract': { amount: '200', unit: 'mg' },
+  'rosehip extract': { amount: '200', unit: 'mg', description: 'From the fruit of the rose plant, a natural source of antioxidants.' },
+  'grapeseed extract': { amount: '140', unit: 'mg', description: 'A plant extract that naturally contains polyphenols.' },
+  'bamboo silica': { amount: '10', unit: 'mg', description: 'A plant source of silica, from bamboo extract.' },
 }
 
 function correctedIngredients(slug: string, ingredients: Ingredient[]): Ingredient[] {
@@ -98,7 +100,7 @@ function correctedIngredients(slug: string, ingredients: Ingredient[]): Ingredie
     list.splice(1, 0, {
       ...list[0],
       name: 'Sea Buckthorn Extract',
-      amount: '100',
+      amount: '200',
       unit: 'mg',
       description: 'From an orange Himalayan berry, a natural source of omega-7 fatty acids.',
     })
