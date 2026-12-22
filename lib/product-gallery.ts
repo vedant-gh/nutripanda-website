@@ -12,6 +12,7 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/skin/02-in-hand.webp',
     '/assets/products/skin/03-benefits.webp',
     '/assets/products/skin/04-key-actives.webp',
+    '/assets/products/skin/09-lab-tested.webp',
     '/assets/products/skin/05-why.webp',
     '/assets/products/skin/06-six-actives.webp',
     '/assets/products/skin/07-vs-others.webp',

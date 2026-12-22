@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { QUALITY_FACTS, type ProductContent } from '@/lib/product-content'
 
@@ -108,6 +109,47 @@ export default function ProductStory({
           <p className="mb-8 max-w-2xl text-[16px] text-[#e6e0d0]">
             Don&apos;t take our word for what&apos;s inside. Here is how you can check it yourself.
           </p>
+          {content.labResults && (
+            <div className="mb-10 overflow-hidden rounded-xl bg-white text-[#121212]">
+              <div className="flex items-center justify-between gap-4 bg-[#c8f25a] px-5 py-4 sm:px-7">
+                <Image src="/assets/logo-main.png" alt="NutriPanda" width={140} height={44} className="h-9 w-auto" />
+                <p className="text-right text-[12px] font-extrabold uppercase tracking-[0.1em] sm:text-[13px]">
+                  Third-party lab results
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[520px] text-left text-[15px]">
+                  <caption className="sr-only">Lab results per serving of 2 gummies</caption>
+                  <thead>
+                    <tr className="text-[12px] uppercase tracking-[0.08em] text-[#666]">
+                      <th scope="col" className="px-5 py-3 font-bold sm:px-7">Tested for</th>
+                      <th scope="col" className="px-3 py-3 font-bold">On the label</th>
+                      <th scope="col" className="px-3 py-3 font-bold">Lab result</th>
+                      <th scope="col" className="px-3 py-3 font-bold">Method</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {content.labResults.map((r) => (
+                      <tr key={r.test} className="border-t border-[#121212]/10">
+                        <th scope="row" className="px-5 py-4 font-extrabold sm:px-7">{r.test}</th>
+                        <td className="px-3 py-4">{r.label}</td>
+                        <td className="px-3 py-4 font-extrabold text-[#15803d]">
+                          <span className="inline-flex items-center gap-2">
+                            <Tick className="text-[#15803d]" />
+                            {r.result}
+                          </span>
+                        </td>
+                        <td className="px-3 py-4 text-[#555]">{r.method}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="border-t border-[#121212]/10 bg-[#f6faf2] px-5 py-3 text-[13px] text-[#555] sm:px-7">
+                Per serving of 2 gummies, summarised from an independent lab&apos;s Certificate of Analysis. Want the full report? Message us on WhatsApp.
+              </p>
+            </div>
+          )}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {QUALITY_FACTS.points.map((point) => (
               <div key={point.title} className="rounded-md border-[1.5px] border-[#fff8e7] p-6">
