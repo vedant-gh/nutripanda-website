@@ -29,7 +29,7 @@ export default function ShippingPage() {
         <ul>
           <li><strong>Standard Delivery:</strong> 4–7 business days after dispatch (most pin codes).</li>
           <li>Free standard shipping on all prepaid orders.</li>
-          <li>Cash on Delivery (COD) orders incur a flat ₹20 extra fee.</li>
+          <li>Cash on Delivery (COD) orders incur a flat ₹20 extra fee and are limited to 3 packs per order.</li>
         </ul>
       </section>
 

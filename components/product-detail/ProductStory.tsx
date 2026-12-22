@@ -266,7 +266,7 @@ export function ProductPainPoints({ content }: { content: ProductContent }) {
           ))}
         </div>
         <p className="mt-6 text-[13px] text-[#3d3d3d]">
-          For adults and children above 12 (1 gummy a day). Not for children under 12. A nutritional supplement, not a medicine. Use alongside a balanced diet, water and sleep.
+          Adults: 2 gummies a day. Children above 12: 1 gummy a day. Not for children under 12. A nutritional supplement, not a medicine. Use alongside a balanced diet, water and sleep.
         </p>
       </div>
     </section>

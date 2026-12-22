@@ -25,6 +25,7 @@ export default function GrievancePage() {
             </a>
           </li>
           <li>Phone: <a href="tel:+919587440311">+91 95874 40311</a></li>
+          <li>WhatsApp: <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer">+91 91191 34341</a></li>
           <li>Response time: Within 24–48 business hours.</li>
         </ul>
       </section>

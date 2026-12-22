@@ -326,7 +326,7 @@ export default function ProductHero({
           <ul className="mt-6 grid grid-cols-1 gap-3 text-[14px] sm:grid-cols-3">
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg>
-              <span><strong>Arrives in 5–9 business days.</strong> Free shipping prepaid, or cash on delivery (+₹20)</span>
+              <span><strong>Arrives in 5–9 business days.</strong> Free shipping prepaid, or cash on delivery (+₹20, up to 3 packs)</span>
             </li>
             <li className="flex items-start gap-2.5 rounded-md border border-[#121212]/20 bg-white/60 p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2z" /></svg>

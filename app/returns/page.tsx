@@ -55,7 +55,7 @@ export default function ReturnsPage() {
           <li>
             <strong>Step 2 — Contact us within 48 hours of delivery:</strong> Email the video
             and your order number to{" "}
-            <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> or call <a href="tel:+919587440311">+91 95874 40311</a>.
+            <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> call <a href="tel:+919587440311">+91 95874 40311</a>, or WhatsApp <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer">+91 91191 34341</a>.
           </li>
           <li>
             <strong>Step 3 — We respond within 2 business days</strong> with next steps

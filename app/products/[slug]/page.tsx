@@ -164,9 +164,9 @@ function RelatedProductCard({ product }: { product: Product }) {
           <p className="line-clamp-2 text-[14px] leading-relaxed text-[#3d3d3d]">{product.short_description}</p>
         )}
         <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className="np-num text-[22px]">{formatPrice(product.price)}</span>
+          <span className="np-num text-[22px]">{formatPrice(product.price).replace(/\.00$/, '')}</span>
           {product.compare_at_price && product.compare_at_price > product.price && (
-            <span className="text-[14px] text-[#666] line-through">{formatPrice(product.compare_at_price)}</span>
+            <span className="text-[14px] text-[#666] line-through">{formatPrice(product.compare_at_price).replace(/\.00$/, '')}</span>
           )}
           <span className="ml-auto text-[13px] font-extrabold uppercase tracking-[0.08em] underline underline-offset-4">View</span>
         </div>

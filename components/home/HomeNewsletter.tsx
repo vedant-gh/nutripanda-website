@@ -69,6 +69,7 @@ export default function HomeNewsletter() {
           <h3 className="np-display text-[30px]">
             Questions? <em>We reply.</em>
           </h3>
+          <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer" className="text-[16px] font-bold underline underline-offset-4">WhatsApp · +91 91191 34341</a>
           <a href="mailto:contact@nutripanda.in" className="text-[16px] font-bold underline underline-offset-4">Email · contact@nutripanda.in</a>
           <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="text-[16px] font-bold underline underline-offset-4">
             Instagram · @nutripanda_og
