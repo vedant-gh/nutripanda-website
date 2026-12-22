@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import ComboCards from '@/components/shop/ComboCards'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ProductTile } from '@/components/home/HomeProducts'
@@ -96,7 +97,7 @@ export default async function ProductsPage() {
               In stock <em>now</em>
             </h2>
             <p className="text-[14px] font-semibold text-[#555]">
-              {products.length} {products.length === 1 ? 'gummy' : 'gummies'} ready to ship
+              {products.length} {products.length === 1 ? 'product' : 'products'} ready to ship
             </p>
           </div>
 
@@ -111,6 +112,8 @@ export default async function ProductsPage() {
               <p className="text-[15px]">We are restocking. Check back soon.</p>
             </div>
           )}
+
+          <ComboCards products={products} />
 
           {upcoming.length > 0 && (
             <section className="mt-20 sm:mt-24">

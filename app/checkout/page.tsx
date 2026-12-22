@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
 import toast from 'react-hot-toast'
+import { comboDiscount } from '@/lib/utils/combo'
 import { useCartStore } from '@/lib/cart/store'
 import { SHIPPING_COST, COD_FEE } from '@/lib/utils/constants'
 import OrderSummary from '@/components/checkout/OrderSummary'
@@ -263,7 +264,10 @@ export default function CheckoutPage() {
     }
   }, [])
 
-  const cartSubtotal = isHydrated ? items.reduce((sum, i) => sum + i.price * i.quantity, 0) : 0
+  const cartQuantity = isHydrated ? items.reduce((sum, i) => sum + i.quantity, 0) : 0
+  const cartCombo = comboDiscount(cartQuantity)
+  // Coupons are checked against the price after the combo saving.
+  const cartSubtotal = isHydrated ? items.reduce((sum, i) => sum + i.price * i.quantity, 0) - cartCombo : 0
   useEffect(() => {
     if (cartSubtotal <= 0) return
     const saved = readStoredCoupon()
@@ -273,7 +277,7 @@ export default function CheckoutPage() {
   }, [cartSubtotal, checkCoupon])
 
   function handleApplyCoupon() {
-    void checkCoupon(couponInput, getSubtotal(), false)
+    void checkCoupon(couponInput, cartSubtotal, false)
   }
 
   function handleRemoveCoupon() {
@@ -308,7 +312,8 @@ export default function CheckoutPage() {
 
   const subtotal = getSubtotal()
   const codFee = paymentMethod === 'cod' ? COD_FEE : 0
-  const total = subtotal + SHIPPING_COST + codFee - discount
+  const combo = Math.min(cartCombo, subtotal)
+  const total = subtotal + SHIPPING_COST + codFee - combo - discount
 
   async function handleCheckout(formData: CheckoutFormData) {
     if (couponLoading) {
@@ -576,6 +581,7 @@ export default function CheckoutPage() {
               <OrderSummary
                 items={items}
                 subtotal={subtotal}
+                comboDiscount={combo}
                 discount={discount}
                 couponCode={couponCode}
                 codFee={codFee}

@@ -10,12 +10,13 @@ interface OrderSummaryProps {
   items: CartItem[]
   subtotal: number
   discount?: number
+  comboDiscount?: number
   couponCode?: string
   codFee?: number
 }
 
-export default function OrderSummary({ items, subtotal, discount = 0, couponCode, codFee = 0 }: OrderSummaryProps) {
-  const total = subtotal + SHIPPING_COST + codFee - discount
+export default function OrderSummary({ items, subtotal, discount = 0, comboDiscount = 0, couponCode, codFee = 0 }: OrderSummaryProps) {
+  const total = subtotal + SHIPPING_COST + codFee - comboDiscount - discount
   const [open, setOpen] = useState(false)
   const count = items.reduce((sum, item) => sum + item.quantity, 0)
 
@@ -79,6 +80,12 @@ export default function OrderSummary({ items, subtotal, discount = 0, couponCode
             {SHIPPING_COST === 0 ? 'Free' : formatPrice(SHIPPING_COST)}
           </span>
         </div>
+        {comboDiscount > 0 && (
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-[#555]">Combo saving</span>
+            <span className="font-medium text-brand-green">-{formatPrice(comboDiscount)}</span>
+          </div>
+        )}
         {discount > 0 && (
           <div className="flex items-center justify-between text-sm">
             <span className="text-[#555]">

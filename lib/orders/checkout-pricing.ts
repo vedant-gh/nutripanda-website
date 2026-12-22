@@ -4,6 +4,7 @@ import {
   computePublicCouponDiscount,
   findPublicCoupon,
 } from '@/lib/utils/coupons'
+import { comboDiscount } from '@/lib/utils/combo'
 import {
   buildCanonicalOrderItems,
   CheckoutValidationError,
@@ -23,6 +24,26 @@ export async function loadCanonicalCart(
 
   if (error) throw error
   return buildCanonicalOrderItems(requestedItems, (data ?? []) as CheckoutProduct[])
+}
+
+/**
+ * Total discount for an order: the combo saving (₹50 per 2 packs) plus any coupon,
+ * with the coupon checked against the price after the combo saving. Single-use lead
+ * coupons are a percentage of the full subtotal (the database checks this), so they
+ * do not combine with the combo saving.
+ */
+export async function resolveOrderDiscount(
+  supabase: SupabaseClient,
+  couponCode: string | undefined,
+  items: { quantity: number }[],
+  subtotal: number
+): Promise<{ discount: number; couponCode?: string; leadCouponCode?: string }> {
+  const combo = Math.min(comboDiscount(items.reduce((n, i) => n + i.quantity, 0)), subtotal)
+  const coupon = await resolveCheckoutDiscount(supabase, couponCode, subtotal - combo)
+  if (coupon.leadCouponCode) {
+    return resolveCheckoutDiscount(supabase, couponCode, subtotal)
+  }
+  return { ...coupon, discount: Math.min(combo + coupon.discount, subtotal) }
 }
 
 export async function resolveCheckoutDiscount(

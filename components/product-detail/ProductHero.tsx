@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { whatsappLink } from '@/lib/contact'
 import { productExtras, formatRupees } from '@/components/home/product-extras'
 import { trackAddToCart } from '@/lib/posthog/events'
-import { getActivePublicCoupon } from '@/lib/utils/coupons'
+import { getActivePublicCoupons } from '@/lib/utils/coupons'
+import { COMBO_SAVING } from '@/lib/utils/combo'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
@@ -71,7 +72,7 @@ export default function ProductHero({
     servingsPerContainer && perServing ? servingsPerContainer * perServing : null
 
   const extras = productExtras(product)
-  const coupon = getActivePublicCoupon()
+  const coupons = getActivePublicCoupons()
   const buyRef = useRef<HTMLDivElement>(null)
   const [showSticky, setShowSticky] = useState(false)
 
@@ -246,6 +247,12 @@ export default function ProductHero({
             </div>
           )}
 
+          {extras.taste && (
+            <p className="mt-2 text-[14px] text-[#3d3d3d]">
+              <span className="font-bold">Tastes like:</span> {extras.taste}
+            </p>
+          )}
+
           {gummiesPerPack && (
             <p className="mt-2 text-[14px] font-semibold text-[#3d3d3d]">
               {gummiesPerPack} gummies per pack{servingsPerContainer ? ` · ${servingsPerContainer} servings` : ''} · 2 a day
@@ -315,11 +322,31 @@ export default function ProductHero({
               {!outOfStock && product.inventory_count <= 10 && (
                 <p className="mt-3 text-[14px] font-semibold text-[#C2410C]">Only {product.inventory_count} left in stock</p>
               )}
-              {coupon && (
-                <p className="mt-4 rounded-md border border-dashed border-[#121212] bg-[#fff1cf] px-4 py-3 text-[14px]">
-                  <strong>{coupon.label}</strong> · use code <strong>{coupon.code}</strong> at checkout
-                </p>
+              {!outOfStock && product.inventory_count >= 2 && (
+                <button
+                  type="button"
+                  onClick={() => handleAddToCart(2)}
+                  className="mt-3 flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border-[1.5px] border-[#121212] bg-white px-5 text-left text-[14px] font-bold"
+                >
+                  <span>Make it a 30-day combo (2 packs)</span>
+                  <span className="whitespace-nowrap">
+                    <span className="mr-1.5 font-normal text-[#666] line-through">{formatRupees(product.price * 2)}</span>
+                    {formatRupees(product.price * 2 - COMBO_SAVING)}
+                  </span>
+                </button>
               )}
+              <div className="mt-4 rounded-md border border-dashed border-[#121212] bg-[#fff1cf] px-4 py-3 text-[14px]">
+                <p className="font-extrabold uppercase tracking-[0.06em]">Offers</p>
+                <ul className="mt-1.5 space-y-1">
+                  <li><strong>Combo:</strong> any 2 packs, ₹50 off. Adds up with a coupon.</li>
+                  {coupons.map((c) => (
+                    <li key={c.code}>
+                      <strong>{c.code}:</strong> ₹{c.amountOff / 100} off orders above ₹{c.minSubtotal / 100}
+                    </li>
+                  ))}
+                  <li className="text-[13px] text-[#555]">One coupon per order. Apply it at checkout.</li>
+                </ul>
+              </div>
             </div>
           )}
 

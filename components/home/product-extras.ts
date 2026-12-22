@@ -6,6 +6,8 @@ export interface ProductExtras {
   line: string | null;
   tint: string;
   doses: { label: string; amount: string }[];
+  /** What the gummy tastes like. */
+  taste: string | null;
 }
 
 /** Homepage-only copy for each live gummy. Doses match the printed pack. */
@@ -17,6 +19,7 @@ export function productExtras(p: Product): ProductExtras {
       badge: "Daily immunity",
       line: "Spirulina, giloy and zinc to support your immune system, every day.",
       tint: "#fce3d3",
+      taste: "Kacha mango: tangy raw-mango bite, with natural flavours",
       doses: [
         { label: "Spirulina", amount: "600mg" },
         { label: "Giloy", amount: "400mg" },
@@ -30,6 +33,7 @@ export function productExtras(p: Product): ProductExtras {
       badge: "99mg hyaluronic acid",
       line: "Hyaluronic acid, sea buckthorn and vitamin C for skin hydration support.",
       tint: "#ddf5d2",
+      taste: "Mixed berry, with natural flavours",
       doses: [
         { label: "HA", amount: "99mg" },
         { label: "Sea buckthorn", amount: "200mg" },
@@ -37,7 +41,7 @@ export function productExtras(p: Product): ProductExtras {
       ],
     };
   }
-  return { kind: "other", badge: null, line: null, tint: "#f3efe2", doses: [] };
+  return { kind: "other", badge: null, line: null, tint: "#f3efe2", doses: [], taste: null };
 }
 
 export function formatRupees(paise: number) {

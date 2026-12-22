@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { comboCount, comboDiscount } from "@/lib/utils/combo";
 import { useCartStore } from "@/lib/cart/store";
 import { formatPrice } from "@/lib/utils/format";
 import { X, Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
@@ -29,7 +30,10 @@ export default function CartDrawer() {
 
   const hydratedItems = isHydrated ? items : [];
   const itemCount = isHydrated ? getItemCount() : 0;
-  const subtotal = isHydrated ? getSubtotal() : 0;
+  const grossSubtotal = isHydrated ? getSubtotal() : 0;
+  const combo = Math.min(comboDiscount(itemCount), grossSubtotal);
+  // Coupon tiers are checked against the price after the combo saving.
+  const subtotal = grossSubtotal - combo;
 
   // Offer progress: the next public coupon tier the cart hasn't reached yet.
   const tiers = getActivePublicCoupons().slice().sort((a, b) => a.minSubtotal - b.minSubtotal);
@@ -171,9 +175,21 @@ export default function CartDrawer() {
 
             {/* Footer */}
             <div className="border-t-[1.5px] border-[#121212] px-5 pb-5 pt-4">
+              {combo > 0 ? (
+                <p className="mb-2 rounded-md bg-[#c8f25a] px-3 py-2 text-[13px] font-bold">
+                  Combo applied: ₹{combo / 100} off{comboCount(itemCount) > 1 ? ` (${comboCount(itemCount)} combos)` : ""}
+                </p>
+              ) : itemCount === 1 ? (
+                <p className="mb-2 rounded-md bg-[#fff1cf] px-3 py-2 text-[13px] font-semibold">
+                  Add 1 more pack and save ₹50 as a combo.
+                </p>
+              ) : null}
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-[15px] font-semibold">Subtotal</span>
-                <span className="np-num text-[24px]">{formatPrice(subtotal)}</span>
+                <span className="flex items-baseline gap-2">
+                  {combo > 0 && <span className="text-[14px] text-[#666] line-through">{formatPrice(grossSubtotal)}</span>}
+                  <span className="np-num text-[24px]">{formatPrice(subtotal)}</span>
+                </span>
               </div>
               <Link
                 href="/checkout"

@@ -95,6 +95,15 @@ const DELIVERY_FAQ: ProductFaq = {
 
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   'immunity-support': {
+    labResults: [
+      { test: 'Spirulina', label: '600 mg', result: 'Confirmed: phycocyanin 863.5 mg/kg', method: 'Marker assay' },
+      { test: 'Beta carotene (from spirulina)', label: 'Natural', result: '34.6 mg per 100 g', method: 'Assay' },
+      { test: 'Added sugar', label: 'None added', result: 'Not detected', method: 'Assay' },
+    ],
+    formulaDoses: [
+      { name: 'Giloy extract', dose: '400 mg' },
+      { name: 'Elemental zinc', dose: '10 mg' },
+    ],
     summary:
       'Immunity Support is a daily vegan gummy with spirulina, giloy and 10 mg of elemental zinc per serving, sweetened with monk fruit and set with pectin instead of gelatin.',
     why: {
@@ -164,6 +173,10 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
           'No. It is a nutritional supplement, not a medicine. Zinc contributes to the normal function of the immune system as part of a balanced diet, sleep and activity. If you are unwell, see a doctor.',
       },
       BOTH_FAQ,
+      {
+        question: 'What do they taste like?',
+        answer: 'Kacha mango: a tangy, raw-mango bite, made with natural flavours. Most people say it tastes like a sweet, not a supplement.',
+      },
       DELIVERY_FAQ,
       COA_FAQ,
       RETURNS_FAQ,
@@ -255,6 +268,10 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
           'Supplements are not instant. Skin renews over a period of weeks, so take Skin Support every day alongside water, sleep and sunscreen, and judge it after several weeks of consistent use.',
       },
       BOTH_FAQ,
+      {
+        question: 'What do they taste like?',
+        answer: 'Mixed berry, made with natural flavours. Sweet and fruity, with no medicine taste.',
+      },
       DELIVERY_FAQ,
       COA_FAQ,
       RETURNS_FAQ,

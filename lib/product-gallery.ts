@@ -23,6 +23,7 @@ const GALLERIES: Record<string, string[]> = {
   immunity: [
     '/assets/products/immunity/00-hero.webp',
     '/assets/products/immunity/02-key-actives.webp',
+    '/assets/products/immunity/07-lab-tested.webp',
     '/assets/products/immunity/03-benefits.webp',
     '/assets/products/immunity/04-why.webp',
     '/assets/products/immunity/05-vs-others.webp',

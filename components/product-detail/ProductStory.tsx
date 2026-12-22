@@ -168,7 +168,7 @@ export default function ProductStory({
                 </table>
               </div>
               <p className="border-t border-[#121212]/10 bg-[#f6faf2] px-5 py-3 text-[13px] text-[#555] sm:px-7">
-                Per serving of 2 gummies, summarised from an independent lab&apos;s Certificate of Analysis.
+                Label amounts are per serving of 2 gummies. Lab results are as reported in an independent lab&apos;s Certificate of Analysis.
               </p>
             </div>
           )}

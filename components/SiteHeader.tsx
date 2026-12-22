@@ -5,7 +5,7 @@ import Link from "next/link";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/contact";
 import Image from "next/image";
 import { useCartStore } from "@/lib/cart/store";
-import { getActivePublicCoupon } from "@/lib/utils/coupons";
+import { getActivePublicCoupons } from "@/lib/utils/coupons";
 
 const MAIN_LINKS = [
   { href: "/products", label: "Shop all" },
@@ -24,9 +24,9 @@ const HELP_LINKS = [
 ];
 
 function TickerItems() {
-  const coupon = getActivePublicCoupon();
   const items = [
-    coupon ? `${coupon.label} · code ${coupon.code}` : null,
+    ...getActivePublicCoupons().map((c) => `${c.label} · code ${c.code}`),
+    "Any 2 packs: ₹50 off as a combo",
     "Free shipping on all prepaid orders",
     "Cash on delivery available",
     "Every batch lab tested · scan the QR on your pack",
