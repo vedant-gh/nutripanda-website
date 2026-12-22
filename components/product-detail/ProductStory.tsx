@@ -151,14 +151,19 @@ export default function ProductStory({
                       <>
                         <tr className="bg-[#f6faf2]">
                           <td colSpan={4} className="px-5 py-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#6b756b] sm:px-7">
-                            Also in every serving: declared formula dose
+                            Also in every serving: formula dose
                           </td>
                         </tr>
                         {content.formulaDoses.map((f) => (
                           <tr key={f.name} className="border-t border-[#121212]/10">
                             <th scope="row" className="py-4 pl-4 pr-2 font-bold sm:px-7">{f.name}</th>
                             <td className="whitespace-nowrap px-2 py-4 sm:px-3">{f.dose}</td>
-                            <td className="py-4 pl-2 pr-4 font-semibold text-[#6b756b] sm:px-3">Declared</td>
+                            <td className="py-4 pl-2 pr-4 font-bold text-[#15803d] sm:px-3">
+                              <span className="inline-flex items-start gap-1.5">
+                                <Tick className="mt-0.5 shrink-0 text-[#15803d]" />
+                                In every serving
+                              </span>
+                            </td>
                             <td className="hidden px-3 py-4 text-[#555] sm:table-cell">Formula</td>
                           </tr>
                         ))}

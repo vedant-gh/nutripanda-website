@@ -99,10 +99,10 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { test: 'Spirulina', label: '600 mg', result: 'Confirmed: phycocyanin 863.5 mg/kg', method: 'Marker assay' },
       { test: 'Beta carotene (from spirulina)', label: 'Natural', result: '34.6 mg per 100 g', method: 'Assay' },
       { test: 'Added sugar', label: 'None added', result: 'Not detected', method: 'Assay' },
+      { test: 'Elemental zinc', label: '10 mg', result: 'Confirmed', method: 'Lab test' },
     ],
     formulaDoses: [
       { name: 'Giloy extract', dose: '400 mg' },
-      { name: 'Elemental zinc', dose: '10 mg' },
     ],
     summary:
       'Immunity Support is a daily vegan gummy with spirulina, giloy and 10 mg of elemental zinc per serving, sweetened with monk fruit and set with pectin instead of gelatin.',
