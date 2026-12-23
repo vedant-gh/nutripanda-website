@@ -8,8 +8,10 @@ import type { Product } from '@/types/supabase'
 const GALLERIES: Record<string, string[]> = {
   skin: [
     '/assets/products/skin/00-hero.webp',
+    '/assets/products/skin/01a-studio.webp',
     '/assets/products/skin/01-pack.webp',
     '/assets/products/skin/02-in-hand.webp',
+    '/assets/products/skin/02b-real-pack.webp',
     '/assets/products/skin/03-benefits.webp',
     '/assets/products/skin/04-key-actives.webp',
     '/assets/products/skin/09-lab-tested.webp',
@@ -42,7 +44,14 @@ function galleryKey(product: Pick<Product, 'slug' | 'name'>): string | null {
 
 export function getProductGallery(product: Product): string[] {
   const key = galleryKey(product)
-  if (key === 'immunity') return [GALLERIES.immunity[0], ...(product.images?.slice(0, 1) ?? []), ...GALLERIES.immunity.slice(1)]
+  if (key === 'immunity')
+    return [
+      GALLERIES.immunity[0],
+      '/assets/products/immunity/01-studio.webp',
+      ...(product.images?.slice(0, 1) ?? []),
+      '/assets/products/immunity/01b-real-pack.webp',
+      ...GALLERIES.immunity.slice(1),
+    ]
   if (key && GALLERIES[key]) return GALLERIES[key]
   return product.images ?? []
 }
