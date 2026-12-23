@@ -47,7 +47,6 @@ export function getProductGallery(product: Product): string[] {
     return [
       GALLERIES.immunity[0],
       '/assets/products/immunity/01-top.webp',
-      ...(product.images?.slice(0, 1) ?? []),
       '/assets/products/immunity/01b-both.webp',
       ...GALLERIES.immunity.slice(1),
     ]
