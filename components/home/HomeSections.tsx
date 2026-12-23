@@ -269,8 +269,8 @@ export function HomeFooter() {
   return (
     <footer className="bg-[#121212] px-4 pb-8 pt-14 text-[#e6e0d0] sm:px-6">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-          <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div className="col-span-2 flex flex-col gap-3 md:col-span-3 lg:col-span-1">
             <span className="np-display text-[40px] text-[#fff8e7]">Nutri<em className="text-[#c8f25a]">panda</em></span>
             <p className="max-w-[300px] text-[14px] leading-relaxed">Clean nutrition gummies with real doses, made in India.</p>
           </div>
