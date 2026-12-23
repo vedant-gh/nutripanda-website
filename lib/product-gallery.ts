@@ -10,6 +10,7 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/skin/00-hero.webp',
     '/assets/products/skin/01-pack.webp',
     '/assets/products/skin/02-in-hand.webp',
+    '/assets/products/skin/01b-both.webp',
     '/assets/products/skin/03-benefits.webp',
     '/assets/products/skin/04-key-actives.webp',
     '/assets/products/skin/09-lab-tested.webp',
@@ -47,6 +48,7 @@ export function getProductGallery(product: Product): string[] {
       GALLERIES.immunity[0],
       ...(product.images?.slice(0, 1) ?? []),
       '/assets/products/immunity/01-in-hand.webp',
+      '/assets/products/immunity/01b-both.webp',
       ...GALLERIES.immunity.slice(1),
     ]
   if (key && GALLERIES[key]) return GALLERIES[key]
