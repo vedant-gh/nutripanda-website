@@ -1,5 +1,6 @@
 import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { MailIcon } from "@/components/ContactIcons";
 
 export const metadata = buildPageMetadata({
   title: "Privacy Policy | NutriPanda",
@@ -86,7 +87,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           To exercise any of these rights, email us at{" "}
-          <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> with the subject
+          <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom"><MailIcon />contact@nutripanda.in</a> with the subject
           line &ldquo;Data Request&rdquo;.
         </p>
       </section>

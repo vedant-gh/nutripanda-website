@@ -1,5 +1,6 @@
 import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { InstagramIcon } from "@/components/ContactIcons";
 
 export const metadata = buildPageMetadata({
   title: "Brand Protection & Intellectual Property | NutriPanda",
@@ -28,7 +29,7 @@ export default function BrandProtectionPage() {
       <section>
         <h2>6.2 User-Generated Content</h2>
         <p>
-          By tagging @nutripanda_og or using #Nutripanda in social media posts, you grant
+          By tagging <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 align-bottom"><InstagramIcon />@nutripanda_og</a> or using #Nutripanda in social media posts, you grant
           Nutripanda Lifecare LLP a non-exclusive, royalty-free licence to repost and feature
           your content for marketing purposes, with attribution. You can withdraw this licence
           at any time by DM.

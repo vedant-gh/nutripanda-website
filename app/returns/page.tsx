@@ -1,5 +1,6 @@
 import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ContactIcons";
 
 export const metadata = buildPageMetadata({
   title: "Return, Refund and Replacement Policy | NutriPanda",
@@ -55,7 +56,7 @@ export default function ReturnsPage() {
           <li>
             <strong>Step 2 — Contact us within 48 hours of delivery:</strong> Email the video
             and your order number to{" "}
-            <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> call <a href="tel:+919587440311">+91 95874 40311</a>, or WhatsApp <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer">+91 91191 34341</a>.
+            <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom"><MailIcon />contact@nutripanda.in</a> call <a href="tel:+919587440311" className="inline-flex items-center gap-1.5 align-bottom"><PhoneIcon />+91 95874 40311</a>, or WhatsApp <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 align-bottom"><WhatsAppIcon />+91 91191 34341</a>.
           </li>
           <li>
             <strong>Step 3 — We respond within 2 business days</strong> with next steps
@@ -78,7 +79,7 @@ export default function ReturnsPage() {
         <ul>
           <li>
             Orders can be cancelled within 12 hours of placement by emailing{" "}
-            <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a>.
+            <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom"><MailIcon />contact@nutripanda.in</a>.
           </li>
           <li>Once dispatched, cancellations are not possible. You will need to raise a return after delivery.</li>
           <li>Nutripanda reserves the right to cancel orders due to stock unavailability or payment verification issues, with full refund.</li>

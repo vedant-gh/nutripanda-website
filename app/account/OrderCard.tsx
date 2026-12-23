@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Order } from '@/types/supabase'
 import { formatPrice } from '@/lib/utils/format'
 import { whatsappLink } from '@/lib/contact'
+import { MailIcon, WhatsAppIcon } from '@/components/ContactIcons'
 
 const STEPS = ['Order placed', 'Packing', 'Shipped', 'Delivered'] as const
 const STEP_INDEX: Record<string, number> = { confirmed: 0, processing: 1, shipped: 2, delivered: 3 }
@@ -208,9 +209,11 @@ export default function OrderCard({ order, defaultOpen }: { order: Order; defaul
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#121212] px-5 text-[14px] font-bold"
           >
+            <WhatsAppIcon size={18} className="mr-2" />
             Need help? WhatsApp us
           </a>
           <a href={helpHref} className="inline-flex min-h-[44px] items-center px-2 text-[14px] font-semibold underline underline-offset-4">
+            <MailIcon className="mr-1.5" />
             Email instead
           </a>
         </div>

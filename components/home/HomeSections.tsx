@@ -5,6 +5,7 @@ import type { Product } from "@/types/supabase";
 import { SpotlightBuy } from "@/components/home/HomeProducts";
 import { FAQS } from "@/lib/faq-data";
 import HeroCarousel from "@/components/home/HeroCarousel";
+import { InstagramIcon, MailIcon, WhatsAppIcon } from "@/components/ContactIcons";
 
 export function HomeHero() {
   return <HeroCarousel />;
@@ -225,7 +226,8 @@ export function HomeGram() {
           <span className="np-display text-[44px] sm:text-[60px]">On the <em>#gram</em></span>
           <span className="text-[16px] leading-relaxed">Panda memes, ingredient breakdowns and the odd lab report. Come say hi.</span>
         </span>
-        <span className="inline-flex min-h-[52px] shrink-0 items-center rounded-full bg-[#121212] px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a]">
+        <span className="inline-flex min-h-[52px] shrink-0 items-center gap-2 rounded-full bg-[#121212] px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a]">
+          <InstagramIcon size={18} />
           Follow @nutripanda_og
         </span>
         </span>
@@ -290,9 +292,9 @@ export function HomeFooter() {
           <div className="flex flex-col gap-2.5 text-[14px]">
             <span className="font-bold uppercase tracking-[0.08em] text-[#fff8e7]">Company</span>
             <Link href="/about" className="hover:text-white">Our story</Link>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {WHATSAPP_DISPLAY}</a>
-            <a href="mailto:contact@nutripanda.in" className="hover:text-white">contact@nutripanda.in</a>
-            <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="hover:text-white">@nutripanda_og</a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white"><WhatsAppIcon />{WHATSAPP_DISPLAY}</a>
+            <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-2 hover:text-white"><MailIcon />contact@nutripanda.in</a>
+            <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white"><InstagramIcon />@nutripanda_og</a>
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-[#3a3a3a] pt-5 text-[13px]">

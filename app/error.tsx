@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import { MailIcon } from '@/components/ContactIcons'
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </h1>
         <p className="text-[17px] leading-relaxed">
           This page didn&apos;t load properly. Please try again. If it keeps happening, email us at{' '}
-          <a href="mailto:contact@nutripanda.in" className="font-bold underline underline-offset-2">contact@nutripanda.in</a>.
+          <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom font-bold underline underline-offset-2"><MailIcon />contact@nutripanda.in</a>.
         </p>
         <div className="flex flex-wrap gap-3">
           <button

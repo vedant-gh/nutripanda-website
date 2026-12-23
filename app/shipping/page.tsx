@@ -1,5 +1,6 @@
 import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { MailIcon } from "@/components/ContactIcons";
 
 export const metadata = buildPageMetadata({
   title: "Shipping Policy | NutriPanda",
@@ -76,7 +77,7 @@ export default function ShippingPage() {
         <p>
           We currently ship domestically within India only. Export orders (e.g. South Africa)
           are handled under separate commercial agreements. Please contact{" "}
-          <a href="mailto:vedant@nutripanda.in">vedant@nutripanda.in</a> for export enquiries.
+          <a href="mailto:vedant@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom"><MailIcon />vedant@nutripanda.in</a> for export enquiries.
         </p>
       </section>
     </LegalLayout>

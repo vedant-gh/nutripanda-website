@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { InstagramIcon, MailIcon, WhatsAppIcon } from "@/components/ContactIcons";
 
 export default function HomeNewsletter() {
   const [email, setEmail] = useState("");
@@ -69,10 +70,10 @@ export default function HomeNewsletter() {
           <h3 className="np-display text-[30px]">
             Questions? <em>We reply.</em>
           </h3>
-          <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer" className="text-[16px] font-bold underline underline-offset-4">WhatsApp · +91 91191 34341</a>
-          <a href="mailto:contact@nutripanda.in" className="text-[16px] font-bold underline underline-offset-4">Email · contact@nutripanda.in</a>
-          <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="text-[16px] font-bold underline underline-offset-4">
-            Instagram · @nutripanda_og
+          <a href="https://wa.me/919119134341" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[16px] font-bold underline underline-offset-4"><WhatsAppIcon size={18} />+91 91191 34341</a>
+          <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-2 text-[16px] font-bold underline underline-offset-4"><MailIcon size={18} />contact@nutripanda.in</a>
+          <a href="https://instagram.com/nutripanda_og" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[16px] font-bold underline underline-offset-4">
+            <InstagramIcon size={18} />@nutripanda_og
           </a>
         </div>
       </div>
