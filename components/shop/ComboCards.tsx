@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useCartStore } from '@/lib/cart/store'
 import { COMBO_SAVING } from '@/lib/utils/combo'
 import { formatRupees, productExtras } from '@/components/home/product-extras'
@@ -12,10 +13,10 @@ export default function ComboCards({ products }: { products: Product[] }) {
   const imm = inStock.find((p) => productExtras(p).kind === 'immunity')
   const skin = inStock.find((p) => productExtras(p).kind === 'skin')
 
-  const combos: { title: string; line: string; packs: Product[] }[] = []
-  if (imm && skin) combos.push({ title: 'The Duo', line: '1 Immunity + 1 Skin. Inside and out.', packs: [imm, skin] })
-  if (imm && imm.inventory_count >= 2) combos.push({ title: 'Immunity, 30 days', line: '2 packs of Immunity Support.', packs: [imm, imm] })
-  if (skin && skin.inventory_count >= 2) combos.push({ title: 'Skin, 30 days', line: '2 packs of Skin Support.', packs: [skin, skin] })
+  const combos: { title: string; line: string; img: string; packs: Product[] }[] = []
+  if (imm && skin) combos.push({ title: 'The Duo', line: '1 Immunity + 1 Skin. Inside and out.', img: '/assets/combos/duo.webp', packs: [imm, skin] })
+  if (imm && imm.inventory_count >= 2) combos.push({ title: 'Immunity, 30 days', line: '2 packs of Immunity Support.', img: '/assets/combos/immunity.webp', packs: [imm, imm] })
+  if (skin && skin.inventory_count >= 2) combos.push({ title: 'Skin, 30 days', line: '2 packs of Skin Support.', img: '/assets/combos/skin.webp', packs: [skin, skin] })
   if (combos.length === 0) return null
 
   function add(packs: Product[]) {
@@ -38,6 +39,15 @@ export default function ComboCards({ products }: { products: Product[] }) {
           const full = c.packs.reduce((n, p) => n + p.price, 0)
           return (
             <div key={c.title} className="flex flex-col gap-3 rounded-xl border-[1.5px] border-[#121212] bg-white p-6">
+              <div className="relative -mx-6 -mt-6 mb-1 aspect-square overflow-hidden rounded-t-[10px] bg-[#faf7f0]">
+                <Image
+                  src={c.img}
+                  alt={`${c.title}: ${c.line}`}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
               <p className="np-display text-[30px] leading-none">{c.title}</p>
               <p className="text-[15px] text-[#3d3d3d]">{c.line} 30 days of gummies.</p>
               <p className="mt-auto flex items-baseline gap-2">
