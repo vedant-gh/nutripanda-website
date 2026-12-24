@@ -8,10 +8,6 @@ import type { Product } from '@/types/supabase'
 const GALLERIES: Record<string, string[]> = {
   skin: [
     '/assets/products/skin/00-hero.webp',
-    '/assets/products/skin/01-pack.webp',
-    '/assets/products/skin/02-in-hand.webp',
-    '/assets/products/skin/10-mrp-label.webp',
-    '/assets/products/skin/01b-both.webp',
     '/assets/products/skin/03-benefits.webp',
     '/assets/products/skin/04-key-actives.webp',
     '/assets/products/skin/09-lab-tested.webp',
@@ -19,6 +15,10 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/skin/06-six-actives.webp',
     '/assets/products/skin/07-vs-others.webp',
     '/assets/products/skin/08-nutrition.webp',
+    // Real pack photos last
+    '/assets/products/skin/01-pack.webp',
+    '/assets/products/skin/02-in-hand.webp',
+    '/assets/products/skin/10-mrp-label.webp',
   ],
   // Draft: built from the Immunity listing images. The live pack shot from
   // Supabase is shown first (see getProductGallery).
@@ -30,6 +30,8 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/immunity/04-why.webp',
     '/assets/products/immunity/05-vs-others.webp',
     '/assets/products/immunity/06-nutrition.webp',
+    // Real pack photos last
+    '/assets/products/immunity/01-top.webp',
     '/assets/products/immunity/07-back-of-pack.webp',
     '/assets/products/immunity/08-nutrition-label.webp',
   ],
@@ -47,8 +49,6 @@ export function getProductGallery(product: Product): string[] {
   if (key === 'immunity')
     return [
       GALLERIES.immunity[0],
-      '/assets/products/immunity/01-top.webp',
-      '/assets/products/immunity/01b-both.webp',
       ...GALLERIES.immunity.slice(1),
     ]
   if (key && GALLERIES[key]) return GALLERIES[key]
