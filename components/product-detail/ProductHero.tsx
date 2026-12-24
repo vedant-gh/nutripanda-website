@@ -115,7 +115,7 @@ export default function ProductHero({
     }
   }
   function handleZoomClick(e: MouseEvent<HTMLDivElement>) {
-    setZoomOrigin((z) => (z ? null : pointIn(e)))
+    setZoomOrigin(zoomOrigin ? null : pointIn(e))
   }
   function handleZoomMove(e: MouseEvent<HTMLDivElement>) {
     if (zoomOrigin) setZoomOrigin(pointIn(e))
