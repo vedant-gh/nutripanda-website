@@ -105,13 +105,20 @@ export default function ProductHero({
     })
   }
 
-  // Track cursor as % of the frame so we can zoom into that point on hover.
-  function handleZoomMove(e: MouseEvent<HTMLDivElement>) {
+  // Zoom only when the shopper clicks the photo (click again to zoom out).
+  // While zoomed, moving the cursor pans to that point.
+  function pointIn(e: MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect()
-    setZoomOrigin({
+    return {
       x: ((e.clientX - rect.left) / rect.width) * 100,
       y: ((e.clientY - rect.top) / rect.height) * 100,
-    })
+    }
+  }
+  function handleZoomClick(e: MouseEvent<HTMLDivElement>) {
+    setZoomOrigin((z) => (z ? null : pointIn(e)))
+  }
+  function handleZoomMove(e: MouseEvent<HTMLDivElement>) {
+    if (zoomOrigin) setZoomOrigin(pointIn(e))
   }
 
   // Step through the gallery with the prev/next arrows (wraps around).
@@ -127,7 +134,8 @@ export default function ProductHero({
         {/* Gallery */}
         <div className="min-w-0">
           <div
-            className={`relative aspect-square overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#f6f4ee] ${hasImage ? 'cursor-zoom-in' : ''}`}
+            className={`relative aspect-square overflow-hidden rounded-lg border-[1.5px] border-[#121212] bg-[#f6f4ee] ${hasImage ? (zoomOrigin ? 'cursor-zoom-out' : 'cursor-zoom-in') : ''}`}
+            onClick={hasImage ? handleZoomClick : undefined}
             onMouseMove={hasImage ? handleZoomMove : undefined}
             onMouseLeave={() => setZoomOrigin(null)}
           >
