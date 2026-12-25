@@ -325,6 +325,32 @@ export default async function ProductDetailPage({ params }: PageProps) {
       {/* Hero: image + info + add to cart */}
       <ProductHero product={{ ...product, images: getProductGallery(product) }} reviewSummary={reviewSummary} />
 
+      {/* Jump links: get to reviews, ingredients and proof without scrolling */}
+      <nav aria-label="On this page" className="sticky top-[64px] z-30 sm:top-[68px] border-t-[1.5px] border-[#121212] bg-[#fff8e7]/95 backdrop-blur-sm">
+        <ul className="mx-auto flex max-w-[1280px] gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
+          {[
+            ['#reviews', reviewSummary && reviewSummary.count > 0 ? `Reviews (${reviewSummary.count})` : 'Reviews'],
+            ['#how-to-use', 'How to use'],
+            ['#ingredients', 'Ingredients'],
+            ['#lab-numbers', 'Lab results'],
+            ['#faqs', 'FAQs'],
+          ].map(([href, label]) => (
+            <li key={href} className="flex-none">
+              <a href={href} className="flex min-h-[40px] items-center rounded-full border-[1.5px] border-[#121212] bg-white px-4 text-[13px] font-bold hover:bg-[#c8f25a]">{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Customer reviews */}
+      <ProductReviews
+        productId={product.id}
+        productName={product.name}
+        reviews={reviews}
+        summary={reviewSummary}
+      />
+
+
       <ProductHowToUse kind={productExtras(product).kind} />
 
       {/* Pain points + who it's for */}
@@ -352,15 +378,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
       {content && <ProductLabNumbers content={content} />}
 
       {content && <ProductStory productName={product.name} content={content} />}
-
-      {/* Customer reviews */}
-      <ProductReviews
-        productId={product.id}
-        productName={product.name}
-        reviews={reviews}
-        summary={reviewSummary}
-      />
-
 
       {/* Save with a combo */}
       {!product.is_coming_soon && (

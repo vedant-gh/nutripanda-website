@@ -159,3 +159,8 @@ details[open] .np-plus { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
 }
+
+/* Anchor jumps land below the sticky header and the product page's jump links. */
+html {
+  scroll-padding-top: 132px;
+}
