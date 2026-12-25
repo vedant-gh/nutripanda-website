@@ -36,6 +36,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Old shop URLs that Google and visitors still hit.
+  async redirects() {
+    return [
+      { source: "/shop", destination: "/products", permanent: true },
+      { source: "/product-category/:path*", destination: "/products", permanent: true },
+      { source: "/product/:path*", destination: "/products", permanent: true },
+      { source: "/author/:path*", destination: "/about", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

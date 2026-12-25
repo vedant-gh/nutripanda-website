@@ -3,10 +3,13 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { comboCount, comboDiscount } from "@/lib/utils/combo";
 import { useCartStore } from "@/lib/cart/store";
 import { formatPrice } from "@/lib/utils/format";
 import { X, Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { trackCartOpened, trackRemoveFromCart } from "@/lib/posthog/events";
+import { getActivePublicCoupons } from "@/lib/utils/coupons";
+import { formatRupees } from "@/components/home/product-extras";
 
 export default function CartDrawer() {
   const { items, isOpen, isHydrated, closeCart, removeItem, updateQuantity, getItemCount, getSubtotal } =
@@ -27,86 +30,105 @@ export default function CartDrawer() {
 
   const hydratedItems = isHydrated ? items : [];
   const itemCount = isHydrated ? getItemCount() : 0;
-  const subtotal = isHydrated ? getSubtotal() : 0;
+  const grossSubtotal = isHydrated ? getSubtotal() : 0;
+  const combo = Math.min(comboDiscount(itemCount), grossSubtotal);
+  // Coupon tiers are checked against the price after the combo saving.
+  const subtotal = grossSubtotal - combo;
+
+  // Offer progress: the next public coupon tier the cart hasn't reached yet.
+  const tiers = getActivePublicCoupons().slice().sort((a, b) => a.minSubtotal - b.minSubtotal);
+  const unlocked = tiers.filter((c) => subtotal >= c.minSubtotal).pop();
+  const next = tiers.find((c) => subtotal < c.minSubtotal);
+  const progress = next ? Math.min(100, Math.round((subtotal / next.minSubtotal) * 100)) : 100;
 
   return (
     <>
       {/* Backdrop */}
       {isOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40 transition-opacity"
-          onClick={closeCart}
-        />
+        <div className="fixed inset-0 z-[60] bg-[#121212]/50" onClick={closeCart} aria-hidden />
       )}
 
       {/* Drawer */}
       <div
-        className={`fixed top-14 right-0 z-50 flex h-[calc(100%-3.5rem)] w-full max-w-md flex-col bg-white shadow-xl transition-transform duration-300 ${
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cart"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`fixed right-0 top-0 z-[70] flex h-full w-full max-w-md flex-col border-l-[1.5px] border-[#121212] bg-[#fff8e7] text-[#121212] transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-          <h2 className="text-lg font-bold text-gray-900">
-            Cart {itemCount > 0 && `(${itemCount})`}
+        <div className="flex items-center justify-between border-b-[1.5px] border-[#121212] px-5 py-4">
+          <h2 className="np-display text-[30px]">
+            Your <em>cart</em> {itemCount > 0 && <span className="text-[20px]">({itemCount})</span>}
           </h2>
           <button
             type="button"
             onClick={closeCart}
-            className="rounded-md p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#121212]/5"
             aria-label="Close cart"
           >
-            <X size={20} />
+            <X size={22} />
           </button>
         </div>
 
+        {/* Offer progress */}
+        {hydratedItems.length > 0 && tiers.length > 0 && (
+          <div className="border-b-[1.5px] border-[#121212] bg-[#c8f25a] px-5 py-3">
+            <p className="text-[13px] font-semibold leading-snug">
+              {next ? (
+                <>
+                  Add <strong>{formatPrice(next.minSubtotal - subtotal)}</strong> more for{" "}
+                  <strong>{formatRupees(next.amountOff)} off</strong> with code <strong>{next.code}</strong>
+                </>
+              ) : (
+                <>Unlocked: <strong>{formatRupees(unlocked!.amountOff)} off</strong> with code <strong>{unlocked!.code}</strong></>
+              )}
+            </p>
+            {next && unlocked && (
+              <p className="mt-0.5 text-[12px]">
+                {formatRupees(unlocked.amountOff)} off unlocked now with <strong>{unlocked.code}</strong>
+              </p>
+            )}
+            <div className="mt-2 h-2 overflow-hidden rounded-full border border-[#121212] bg-[#fff8e7]">
+              <div className="h-full bg-[#121212] transition-[width] duration-500" style={{ width: `${progress}%` }} />
+            </div>
+          </div>
+        )}
+
         {/* Items */}
         {hydratedItems.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5">
-            <ShoppingBag size={44} strokeWidth={1.5} className="text-gray-200" />
-            <p className="font-heading text-lg font-bold text-gray-900">Your cart is empty</p>
-            <p className="text-sm text-gray-400">Add some gummies to get started</p>
-            <button
-              type="button"
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5 text-center">
+            <ShoppingBag size={44} strokeWidth={1.5} className="text-[#121212]/30" aria-hidden />
+            <p className="np-display text-[30px]">Your cart is <em>empty</em></p>
+            <p className="text-[15px] text-[#555]">Add some gummies to get started.</p>
+            <Link
+              href="/products"
               onClick={closeCart}
-              className="mt-2 rounded-full border-2 border-brand-green px-6 py-2.5 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green hover:text-white"
+              className="mt-2 inline-flex min-h-[50px] items-center rounded-full bg-[#121212] px-7 text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#c8f25a]"
             >
-              Continue Shopping
-            </button>
+              Shop gummies
+            </Link>
           </div>
         ) : (
           <>
             <div className="flex-1 overflow-y-auto px-5 py-4">
-              <div className="space-y-4">
+              <ul className="space-y-3">
                 {hydratedItems.map((item) => (
-                  <div
-                    key={item.productId}
-                    className="flex gap-4 rounded-lg border border-gray-100 p-3"
-                  >
-                    {/* Image */}
-                    <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-md bg-gray-50">
+                  <li key={item.productId} className="flex gap-4 rounded-lg border-[1.5px] border-[#121212] bg-white p-3">
+                    <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-md bg-[#f6f4ee]">
                       {item.image ? (
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          className="object-contain p-1"
-                          sizes="80px"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs text-gray-400">
-                          No img
-                        </div>
-                      )}
+                        <Image src={item.image} alt={item.name} fill className="object-contain p-1" sizes="80px" />
+                      ) : null}
                     </div>
-
-                    {/* Details */}
-                    <div className="flex flex-1 flex-col justify-between">
-                      <div className="flex items-start justify-between">
+                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+                      <div className="flex items-start justify-between gap-2">
                         <Link
                           href={`/products/${item.slug}`}
                           onClick={closeCart}
-                          className="text-sm font-semibold text-gray-900 hover:underline line-clamp-1"
+                          className="line-clamp-2 text-[14px] font-extrabold uppercase leading-tight hover:underline"
                         >
                           {item.name}
                         </Link>
@@ -116,65 +138,75 @@ export default function CartDrawer() {
                             removeItem(item.productId);
                             trackRemoveFromCart({ product_id: item.productId, product_name: item.name });
                           }}
-                          className="ml-2 rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-red-500 transition-colors"
+                          className="-mr-1 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#555] hover:bg-[#121212]/5 hover:text-[#b91c1c]"
                           aria-label={`Remove ${item.name}`}
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={16} />
                         </button>
                       </div>
-
                       <div className="flex items-center justify-between">
-                        {/* Quantity controls */}
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center rounded-full border-[1.5px] border-[#121212]">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                            className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors"
-                            aria-label="Decrease quantity"
+                            className="flex h-9 w-9 items-center justify-center"
+                            aria-label={`Decrease quantity of ${item.name}`}
                           >
                             <Minus size={14} />
                           </button>
-                          <span className="w-8 text-center text-sm font-medium text-gray-900">
-                            {item.quantity}
-                          </span>
+                          <span className="w-6 text-center text-[14px] font-bold">{item.quantity}</span>
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.productId, item.quantity + 1)}
                             disabled={item.quantity >= item.maxStock}
-                            className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                            aria-label="Increase quantity"
+                            className="flex h-9 w-9 items-center justify-center disabled:cursor-not-allowed disabled:opacity-30"
+                            aria-label={`Increase quantity of ${item.name}`}
                           >
                             <Plus size={14} />
                           </button>
                         </div>
-
-                        {/* Line total */}
-                        <span className="text-sm font-semibold text-gray-900">
-                          {formatPrice(item.price * item.quantity)}
-                        </span>
+                        <span className="np-num text-[18px]">{formatPrice(item.price * item.quantity)}</span>
                       </div>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             {/* Footer */}
-            <div className="border-t border-gray-200 px-5 py-4">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-base font-medium text-gray-600">Subtotal</span>
-                <span className="text-lg font-bold text-gray-900">{formatPrice(subtotal)}</span>
+            <div className="border-t-[1.5px] border-[#121212] px-5 pb-5 pt-4">
+              {combo > 0 ? (
+                <p className="mb-2 rounded-md bg-[#c8f25a] px-3 py-2 text-[13px] font-bold">
+                  Combo applied: ₹{combo / 100} off{comboCount(itemCount) > 1 ? ` (${comboCount(itemCount)} combos)` : ""}
+                </p>
+              ) : itemCount === 1 ? (
+                <p className="mb-2 rounded-md bg-[#fff1cf] px-3 py-2 text-[13px] font-semibold">
+                  Add 1 more pack and save ₹50 as a combo.
+                </p>
+              ) : null}
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-[15px] font-semibold">Subtotal</span>
+                <span className="flex items-baseline gap-2">
+                  {combo > 0 && <span className="text-[14px] text-[#666] line-through">{formatPrice(grossSubtotal)}</span>}
+                  <span className="np-num text-[24px]">{formatPrice(subtotal)}</span>
+                </span>
               </div>
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="block w-full rounded-full bg-black py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-gray-900 active:bg-gray-800"
+                className="flex min-h-[54px] w-full items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] hover:bg-[#b5e43f]"
               >
                 Checkout
               </Link>
-              <p className="mt-2 text-center text-xs text-gray-400">
-                Shipping calculated at checkout
-              </p>
+              <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[12px] font-semibold text-[#3d3d3d]">
+                <li>Arrives in 5–9 business days</li>
+                <li aria-hidden>·</li>
+                <li>Free shipping on prepaid</li>
+                <li aria-hidden>·</li>
+                <li>Cash on delivery available (+₹20)</li>
+                <li aria-hidden>·</li>
+                <li>Lab tested every batch</li>
+              </ul>
             </div>
           </>
         )}

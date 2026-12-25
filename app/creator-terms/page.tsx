@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Creator & Influencer Partnership Terms",
+  title: "Creator & Influencer Partnership Terms | NutriPanda",
   description:
     "Disclosure requirements and partnership terms for creators and influencers working with Nutripanda.",
   path: "/creator-terms",

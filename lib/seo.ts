@@ -8,12 +8,15 @@ export const SITE_URL = (
 ).replace(/\/+$/, '')
 
 export const SITE_NAME = 'NutriPanda'
-export const LEGAL_NAME = 'Nutripanda Life Care'
+export const LEGAL_NAME = 'Nutripanda Lifecare LLP'
 export const CONTACT_EMAIL = 'contact@nutripanda.in'
+// As printed on the pack, under Nutripanda LifeCare LLP.
+export const CONTACT_PHONE = '+91 95874 40311'
+export const REGISTERED_ADDRESS = 'B-21, Bhan Nagar, Queens Road, Jaipur, Rajasthan 302021'
 export const TAGLINE = 'Nutrition that fits your lifestyle.'
 
 export const SITE_DESCRIPTION =
-  'NutriPanda makes premium daily-wellness gummies in India — 100% vegan, FSSAI-compliant, and formulated with clinically-researched vitamins and minerals, with no added sugar. Free shipping on prepaid orders and a 30-day satisfaction guarantee.'
+  'NutriPanda makes premium daily-wellness gummies in India — 100% vegan, FSSAI-compliant, and made with label-declared doses and no added sugar. Every batch is lab tested. Free shipping on prepaid orders.'
 
 export const KEYWORDS = [
   'nutrition gummies India',
@@ -29,9 +32,8 @@ export const KEYWORDS = [
 // Social / authority profiles (Organization sameAs).
 export const SAME_AS = ['https://instagram.com/nutripanda_og']
 
-// Default social-share image. A dedicated 1200×630 og-image is ideal; the hero
-// is used as a sensible fallback until one is designed.
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/hero.png`
+// Default 1200×630 social-share image (redesign).
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`
 export const LOGO_URL = `${SITE_URL}/assets/logo-main.png`
 
 /** Absolute URL for a site-relative path. */
@@ -56,9 +58,9 @@ export interface PageMetadataOptions {
 
 export const DEFAULT_SOCIAL_IMAGE: SocialImage = {
   url: DEFAULT_OG_IMAGE,
-  width: 1024,
-  height: 939,
-  alt: 'NutriPanda nutrition gummies',
+  width: 1200,
+  height: 630,
+  alt: 'NutriPanda: gummies with nothing to hide',
 }
 
 /** Build consistent canonical, Open Graph, and X/Twitter metadata for a page. */

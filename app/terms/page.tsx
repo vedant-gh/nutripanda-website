@@ -2,9 +2,9 @@ import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Terms & Conditions",
+  title: "Terms and Conditions | NutriPanda",
   description:
-    "Terms & Conditions of use for nutripanda.in, operated by Nutripanda Life Care.",
+    "Terms & Conditions of use for nutripanda.in, operated by Nutripanda Lifecare LLP.",
   path: "/terms",
 });
 
@@ -12,14 +12,13 @@ export default function TermsPage() {
   return (
     <LegalLayout
       title="Terms & Conditions of Use"
-      lastUpdated="June 2025"
+      lastUpdated="December 2026"
       intro="These Terms govern all use of nutripanda.in and the purchase of Nutripanda products. By accessing or purchasing from this Website, you agree to be legally bound by the terms set out below. Read each section carefully before placing an order."
     >
       <section>
         <h2>1.1 About Us</h2>
         <p>
-          nutripanda.in (&ldquo;Website&rdquo;) is owned and operated by Nutripanda Life
-          Care, a D2C functional gummy supplement brand headquartered in Jaipur, Rajasthan,
+          nutripanda.in (&ldquo;Website&rdquo;) is owned and operated by Nutripanda Lifecare LLP, a D2C functional gummy supplement brand headquartered in Jaipur, Rajasthan,
           India. By accessing or purchasing from this Website, you agree to be legally bound
           by the terms set out below.
         </p>
@@ -42,7 +41,7 @@ export default function TermsPage() {
           All content on this Website — including the Nutripanda brand name, panda logo,
           hexagonal packaging design, product names, photography, copy, ingredient
           descriptions, CoA QR references, and blog content — is the exclusive intellectual
-          property of Nutripanda Life Care. Unauthorised reproduction, re-upload, or
+          property of Nutripanda Lifecare LLP. Unauthorised reproduction, re-upload, or
           commercial use is prohibited and will be pursued under Indian IP law.
         </p>
       </section>
@@ -97,7 +96,7 @@ export default function TermsPage() {
       <section>
         <h2>1.8 Limitation of Liability</h2>
         <p>
-          To the maximum extent permitted under Indian law, Nutripanda Life Care&rsquo;s
+          To the maximum extent permitted under Indian law, Nutripanda Lifecare LLP&rsquo;s
           liability is limited to the purchase price of the specific product in question. We
           are not liable for indirect, incidental, or consequential damages arising from
           product use.
@@ -107,7 +106,7 @@ export default function TermsPage() {
       <section>
         <h2>1.9 Indemnification</h2>
         <p>
-          You agree to indemnify and hold harmless Nutripanda Life Care, its founders,
+          You agree to indemnify and hold harmless Nutripanda Lifecare LLP, its founders,
           employees, and agents against any claims, losses, or liabilities arising from:
           misuse of products contrary to label instructions; breach of these Terms; or
           provision of false information during purchase.

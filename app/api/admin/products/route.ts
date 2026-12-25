@@ -1,3 +1,4 @@
+import { revalidatePublicPages } from '@/lib/cache/revalidate-public'
 import { NextResponse } from 'next/server'
 import { verifyAdminSession } from '@/lib/utils/admin-auth'
 import { handleCors, withCors } from '@/lib/utils/api-helpers'
@@ -84,6 +85,7 @@ export async function POST(request: Request) {
       ...parsed.value,
     } as Parameters<typeof createProduct>[0])
 
+    revalidatePublicPages()
     return withCors(NextResponse.json({ product }, { status: 201 }), request)
   } catch (err) {
     console.error('Admin create product error:', err)

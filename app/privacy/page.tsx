@@ -1,10 +1,11 @@
 import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { MailIcon } from "@/components/ContactIcons";
 
 export const metadata = buildPageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy | NutriPanda",
   description:
-    "How Nutripanda Life Care collects, uses, and protects your personal information on nutripanda.in.",
+    "How Nutripanda Lifecare LLP collects, uses, and protects your personal information on nutripanda.in.",
   path: "/privacy",
 });
 
@@ -13,7 +14,7 @@ export default function PrivacyPage() {
     <LegalLayout
       title="Privacy Policy"
       lastUpdated="August 2026"
-      intro="This Privacy Policy explains what information Nutripanda Life Care collects when you use nutripanda.in, how we use and share it, and the rights you have over your data."
+      intro="This Privacy Policy explains what information Nutripanda Lifecare LLP collects when you use nutripanda.in, how we use and share it, and the rights you have over your data."
     >
       <section>
         <h2>2.1 Information We Collect</h2>
@@ -86,7 +87,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           To exercise any of these rights, email us at{" "}
-          <a href="mailto:contact@nutripanda.in">contact@nutripanda.in</a> with the subject
+          <a href="mailto:contact@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom"><MailIcon />contact@nutripanda.in</a> with the subject
           line &ldquo;Data Request&rdquo;.
         </p>
       </section>

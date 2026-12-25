@@ -1,12 +1,20 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import ProductCards from "@/components/ProductCards";
-import BrandSection from "@/components/BrandSection";
-import IngredientsSection from "@/components/IngredientsSection";
-import FounderStorySection from "@/components/FounderStorySection";
-import FAQSection from "@/components/FAQSection";
-import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import HomeProducts from "@/components/home/HomeProducts";
+import ShopBar from "@/components/home/ShopBar";
+import HomeNewsletter from "@/components/home/HomeNewsletter";
+import {
+  HomeHero,
+  HomeBand,
+  HomePlaybook,
+  HomeGoals,
+  HomeSpotlights,
+  HomeFounder,
+  HomeProof,
+  HomeGram,
+  HomeFAQ,
+} from "@/components/home/HomeSections";
+import { productExtras } from "@/components/home/product-extras";
 import {
   getFeaturedProducts,
   getComingSoonProducts,
@@ -15,13 +23,15 @@ import { FAQS } from "@/lib/faq-data";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "NutriPanda | Clean Nutrition Gummies Made in India",
+  title: "NutriPanda | Vegan Pectin Gummies Made in India",
   description:
-    "Discover clean, vegan nutrition gummies made in India with real ingredients, no added sugar, no gelatin, and effective everyday doses.",
+    "Vegan, gelatin-free daily wellness gummies made in India with no added sugar. Shop Immunity Support and Skin Support gummies.",
   path: "/",
 });
 
-export const dynamic = "force-dynamic";
+// Statically generated and cached at the edge; refreshed every 5 minutes and
+// immediately whenever content is changed through the admin API.
+export const revalidate = 300
 
 // FAQPage structured data — strongly favoured for AI-search citations and
 // Google rich results. Built from the same source as the on-page FAQ.
@@ -48,8 +58,12 @@ export default async function Home() {
     ...comingSoon.filter((p) => !featuredIds.has(p.id)),
   ];
 
+  const live = featured.filter((p) => !p.is_coming_soon);
+  const immunity = live.find((p) => productExtras(p).kind === "immunity");
+  const skin = live.find((p) => productExtras(p).kind === "skin");
+
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="np-home min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -57,14 +71,21 @@ export default async function Home() {
         }}
       />
       <Navbar />
-      <HeroSection />
-      <ProductCards products={products} />
-      <BrandSection />
-      <IngredientsSection />
-      <FounderStorySection />
-      <FAQSection />
-      <ContactSection />
+      <main>
+        <HomeHero />
+        <HomeProducts products={products} />
+        <HomeBand />
+        <HomePlaybook />
+        <HomeGoals />
+        <HomeSpotlights immunity={immunity} skin={skin} />
+        <HomeFounder />
+        <HomeProof />
+        <HomeGram />
+        <HomeFAQ />
+      </main>
+      <HomeNewsletter />
       <Footer />
+      <ShopBar products={live} />
     </div>
   );
 }

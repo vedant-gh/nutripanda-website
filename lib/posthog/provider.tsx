@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import posthog from 'posthog-js'
 import { PostHogProvider as PHProvider } from 'posthog-js/react'
+import { isLiveSite } from '@/lib/utils/live-site'
 
 const SENSITIVE_PATHS = ['/checkout', '/order-confirmation', '/account']
 let initialized = false
@@ -36,6 +37,7 @@ function SafePageView({ apiKey }: { apiKey: string }) {
   const pathname = usePathname()
 
   useEffect(() => {
+    if (!isLiveSite()) return
     if (isSensitivePath(pathname)) {
       if (initialized) posthog.stopSessionRecording()
       return

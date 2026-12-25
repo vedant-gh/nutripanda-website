@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 import {
@@ -36,9 +37,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        width: 1024,
-        height: 939,
-        alt: "NutriPanda daily wellness gummies",
+        width: 1200,
+        height: 630,
+        alt: "NutriPanda: gummies with nothing to hide",
       },
     ],
   },
@@ -78,6 +79,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preload("/fonts/np/archivo-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/np/inter-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html lang="en-IN">
       <body className="antialiased">

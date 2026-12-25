@@ -32,7 +32,27 @@ export async function GET() {
   lines.push(`> ${SITE_DESCRIPTION}`);
   lines.push("");
   lines.push(
-    `${SITE_NAME} (operated by ${LEGAL_NAME}) is an Indian direct-to-consumer wellness brand selling daily nutrition gummies. All products are 100% vegan (pectin-based, no gelatin), FSSAI-compliant, gluten-free, and made without added sugar. NutriPanda ships across India with free delivery on prepaid orders and a 30-day satisfaction guarantee.`
+    `${SITE_NAME} (operated by ${LEGAL_NAME}) is an Indian direct-to-consumer wellness brand selling daily nutrition gummies. All products are 100% vegan (pectin-based, no gelatin), FSSAI-compliant, gluten-free, and made without added sugar. NutriPanda ships across India with free delivery on prepaid orders and free replacement of damaged or wrong packs.`
+  );
+  lines.push("");
+  lines.push("## Key facts");
+  lines.push(
+    "- Every active ingredient and its dose is disclosed, to avoid \"angel dusting\" (adding a token pinch of a well-known ingredient)."
+  );
+  lines.push(
+    "- Every batch is tested by an independent NABL-accredited lab. A QR code on each pack opens the Certificate of Analysis for that batch."
+  );
+  lines.push(
+    "- Immunity Support (per serving): spirulina 600 mg, giloy extract 400 mg, elemental zinc 10 mg."
+  );
+  lines.push(
+    "- Skin Support (per serving): hyaluronic acid 99 mg, sea buckthorn extract 200 mg, rosehip extract 200 mg, grapeseed extract 140 mg, bamboo silica 10 mg, plus vitamin C and zinc."
+  );
+  lines.push(
+    "- Fruit-pectin base (no gelatin), sweetened with monk fruit, no added sugar. Made in a GMP-certified facility in India."
+  );
+  lines.push(
+    "- Founded in 2025 by microbiologist Vedant Rinwa. Sold on nutripanda.in and through the official NutriPanda store on Amazon India."
   );
   lines.push("");
 
@@ -79,6 +99,12 @@ export async function GET() {
     console.error("llms.txt: failed to load dynamic content", err);
   }
 
+  lines.push("## Guides");
+  lines.push(
+    `- [Vegan gummies in India: buyer's guide](${SITE_URL}/guides/vegan-gummies-india): pectin vs gelatin, hidden animal ingredients, green dot vs vegan logo, real doses and how to check lab reports.`
+  );
+  lines.push("");
+
   lines.push("## Company & policies");
   lines.push(`- [About NutriPanda](${SITE_URL}/about)`);
   lines.push(`- [Shipping policy](${SITE_URL}/shipping)`);
@@ -87,9 +113,9 @@ export async function GET() {
   lines.push(`- [Terms & conditions](${SITE_URL}/terms)`);
   lines.push("");
   lines.push("## Contact");
-  lines.push(`- Email: ${CONTACT_EMAIL}`);
-  lines.push(`- Website: ${SITE_URL}`);
-  lines.push(`- Instagram: https://instagram.com/nutripanda_og`);
+  lines.push(`- [Email](mailto:${CONTACT_EMAIL})`);
+  lines.push(`- [Website](${SITE_URL})`);
+  lines.push(`- [Instagram](https://instagram.com/nutripanda_og)`);
   lines.push("");
 
   return new Response(lines.join("\n"), {

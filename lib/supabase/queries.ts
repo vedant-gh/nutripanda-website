@@ -4,6 +4,8 @@ import type {
   Product,
   FAQ,
   Testimonial,
+  ProductReview,
+  ReviewSummary,
   Order,
   Customer,
   InventoryLog,
@@ -81,6 +83,31 @@ export async function getAllTestimonials(): Promise<Testimonial[]> {
     .order('created_at', { ascending: false })
   if (error) throw error
   return data as Testimonial[]
+}
+
+/**
+ * Published reviews for one product, newest first. Returns an empty list if
+ * the reviews table is not available yet, so product pages never break.
+ */
+export async function getProductReviews(productId: string): Promise<ProductReview[]> {
+  const { data, error } = await supabase
+    .from('product_reviews')
+    .select('id, product_id, reviewer_name, reviewer_city, rating, body, created_at')
+    .eq('product_id', productId)
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(200)
+  if (error) {
+    console.error('getProductReviews failed', error.code)
+    return []
+  }
+  return data as ProductReview[]
+}
+
+export function summarizeReviews(reviews: ProductReview[]): ReviewSummary {
+  if (!reviews.length) return { count: 0, average: 0 }
+  const total = reviews.reduce((sum, r) => sum + r.rating, 0)
+  return { count: reviews.length, average: Math.round((total / reviews.length) * 10) / 10 }
 }
 
 // ── Admin: Products ──

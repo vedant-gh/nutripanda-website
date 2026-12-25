@@ -1,8 +1,9 @@
 import LegalLayout from "@/components/LegalLayout";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { MailIcon } from "@/components/ContactIcons";
 
 export const metadata = buildPageMetadata({
-  title: "Shipping Policy",
+  title: "Shipping Policy | NutriPanda",
   description:
     "Processing times, domestic shipping rates, tracking, and delivery terms for Nutripanda orders.",
   path: "/shipping",
@@ -12,7 +13,7 @@ export default function ShippingPage() {
   return (
     <LegalLayout
       title="Shipping Policy"
-      lastUpdated="June 2025"
+      lastUpdated="December 2026"
       intro="Everything you need to know about how and when your Nutripanda order reaches you."
     >
       <section>
@@ -28,9 +29,8 @@ export default function ShippingPage() {
         <h2>3.2 Domestic Shipping (India)</h2>
         <ul>
           <li><strong>Standard Delivery:</strong> 4–7 business days after dispatch (most pin codes).</li>
-          <li><strong>Express Delivery:</strong> 2–3 business days (available at checkout for select pin codes).</li>
           <li>Free standard shipping on all prepaid orders.</li>
-          <li>Cash on Delivery (COD) orders incur a flat ₹20 extra fee.</li>
+          <li>Cash on Delivery (COD) orders incur a flat ₹20 extra fee and are limited to 3 packs per order.</li>
         </ul>
       </section>
 
@@ -77,7 +77,7 @@ export default function ShippingPage() {
         <p>
           We currently ship domestically within India only. Export orders (e.g. South Africa)
           are handled under separate commercial agreements. Please contact{" "}
-          <a href="mailto:vedant@nutripanda.in">vedant@nutripanda.in</a> for export enquiries.
+          <a href="mailto:vedant@nutripanda.in" className="inline-flex items-center gap-1.5 align-bottom"><MailIcon />vedant@nutripanda.in</a> for export enquiries.
         </p>
       </section>
     </LegalLayout>

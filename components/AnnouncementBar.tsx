@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useSyncExternalStore } from 'react'
+import { usePathname } from 'next/navigation'
 import { getActivePublicCoupon } from '@/lib/utils/coupons'
 
 const DISMISS_KEY = 'nutripanda-promo-dismissed'
@@ -16,6 +17,7 @@ function subscribeToPromoStore(onStoreChange: () => void) {
 }
 
 export default function AnnouncementBar() {
+  const pathname = usePathname()
   const coupon = getActivePublicCoupon()
   const [copied, setCopied] = useState(false)
   const dismissed = useSyncExternalStore(
@@ -24,7 +26,8 @@ export default function AnnouncementBar() {
     () => false
   )
 
-  if (!coupon || dismissed) return null
+  // The redesigned header carries the offer ticker on every page.
+  if (pathname || !coupon || dismissed) return null
 
   async function copyCode() {
     try {

@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useIsLiveSite } from "@/lib/utils/live-site";
 import { META_PIXEL_ID, isMetaSensitivePath } from "@/lib/meta/pixel";
 
 const VALID_PIXEL_ID = /^\d{5,20}$/.test(META_PIXEL_ID);
@@ -21,6 +22,7 @@ declare global {
 // path to window.__npMetaLastPageView so a page is never counted twice.
 export default function MetaPixel() {
   const pathname = usePathname();
+  const isLive = useIsLiveSite();
   const isSensitive = isMetaSensitivePath(pathname);
 
   useEffect(() => {
@@ -31,10 +33,10 @@ export default function MetaPixel() {
     window.fbq("track", "PageView");
   }, [pathname, isSensitive]);
 
-  if (!VALID_PIXEL_ID || isSensitive) return null;
+  if (!isLive || !VALID_PIXEL_ID || isSensitive) return null;
 
   return (
-    <Script id="meta-pixel" strategy="afterInteractive">
+    <Script id="meta-pixel" strategy="lazyOnload">
       {`
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;

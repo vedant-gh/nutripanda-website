@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL, absoluteUrl, buildPageMetadata } from '@/lib/seo'
 const PATH = '/guides/vegan-gummies-india'
 const TITLE = 'Vegan Gummies in India: How to Choose a Supplement That Is Actually Vegan'
 const DESCRIPTION =
-  'A plain-English guide to vegan gummy supplements in India: pectin vs gelatin, hidden animal ingredients, the green dot vs the vegan logo, sugar, real doses and how to check lab reports.'
+  'How to pick truly vegan gummies in India: pectin vs gelatin, hidden animal ingredients, green dot vs vegan logo, real doses and checking lab reports.'
 const PUBLISHED = '2026-12-12'
 const UPDATED = '2026-12-12'
 
@@ -161,7 +161,7 @@ function H2({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2
       id={id}
-      className="font-heading mt-14 mb-5 scroll-mt-24 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
+      className="font-heading mt-14 mb-5 scroll-mt-24 text-2xl font-bold tracking-tight text-[#121212] sm:text-3xl"
     >
       {children}
     </h2>
@@ -170,35 +170,35 @@ function H2({ id, children }: { id: string; children: ReactNode }) {
 
 export default function VeganGummiesGuidePage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fff8e7] text-[#121212]">
       <ArticleJsonLd />
       <Navbar />
 
       <main>
         <article className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-gray-400 sm:text-sm">
-            <Link href="/" className="transition-colors hover:text-gray-600">Home</Link>
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#666] sm:text-sm">
+            <Link href="/" className="transition-colors hover:text-[#3d3d3d]">Home</Link>
             <span className="mx-2">/</span>
-            <span className="text-gray-700">Vegan gummies in India</span>
+            <span className="text-[#2b2b2b]">Vegan gummies in India</span>
           </nav>
 
           <header>
-            <div className="mb-4 inline-flex items-center rounded-full bg-[#DCFDCC] px-3 py-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-800">
+            <div className="mb-4 inline-flex items-center rounded-full bg-[#c8f25a] px-3 py-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2b2b2b]">
                 Buyer&apos;s guide
               </span>
             </div>
-            <h1 className="font-heading text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl">
+            <h1 className="np-display text-[36px] sm:text-[52px] lg:text-[64px]">
               Vegan gummies in India: how to choose one that is actually vegan
             </h1>
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-4 text-sm text-[#555]">
               By the {SITE_NAME} team · Updated{' '}
               <time dateTime={UPDATED}>12 December 2026</time>
             </p>
           </header>
 
           {/* Answer first */}
-          <div className="mt-8 rounded-2xl bg-[#f7fdf6] p-6 text-base leading-relaxed text-gray-800 sm:text-lg">
+          <div className="mt-8 rounded-lg bg-[#fff8e7] border-b-[1.5px] border-[#121212] p-6 text-base leading-relaxed text-[#2b2b2b] sm:text-lg">
             <p>
               <strong>Short answer:</strong> a gummy supplement is vegan only if it is set
               with a plant gelling agent such as pectin or agar instead of gelatin, and
@@ -210,16 +210,16 @@ export default function VeganGummiesGuidePage() {
           </div>
 
           {/* Table of contents */}
-          <nav aria-label="On this page" className="mt-10 rounded-2xl border border-gray-100 p-6">
-            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <nav aria-label="On this page" className="mt-10 rounded-lg border border-[#121212]/10 p-6">
+            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-[#555]">
               On this page
             </p>
-            <ol className="grid gap-1 text-gray-700 sm:grid-cols-2">
+            <ol className="grid gap-1 text-[#2b2b2b] sm:grid-cols-2">
               {TOC.map((item, i) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="inline-flex min-h-11 items-center hover:text-[#12BC00]"
+                    className="inline-flex min-h-11 items-center hover:text-[#15803d]"
                   >
                     {i + 1}. {item.label}
                   </a>
@@ -228,7 +228,7 @@ export default function VeganGummiesGuidePage() {
             </ol>
           </nav>
 
-          <div className="text-base leading-relaxed text-gray-700 sm:text-lg [&_p]:mt-4">
+          <div className="text-base leading-relaxed text-[#2b2b2b] sm:text-lg [&_p]:mt-4">
             <H2 id="what-makes-vegan">What makes a gummy vegan</H2>
             <p>
               A gummy is a set gel. Something has to turn a warm, sweet liquid into a chew
@@ -251,33 +251,33 @@ export default function VeganGummiesGuidePage() {
               citrus peel and apples. It is the same thing that sets homemade jam. Gelatin
               is boiled out of animal skin, bones and connective tissue.
             </p>
-            <div className="mt-6 overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="Comparison table" className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[480px] border-collapse text-left text-sm sm:text-base">
                 <thead>
                   <tr className="border-b-2 border-gray-900">
-                    <th className="py-3 pr-4 font-bold text-gray-900"><span className="sr-only">Attribute</span></th>
-                    <th className="py-3 pr-4 font-bold text-gray-900">Pectin</th>
-                    <th className="py-3 font-bold text-gray-900">Gelatin</th>
+                    <th className="py-3 pr-4 font-bold text-[#121212]"><span className="sr-only">Attribute</span></th>
+                    <th className="py-3 pr-4 font-bold text-[#121212]">Pectin</th>
+                    <th className="py-3 font-bold text-[#121212]">Gelatin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-[#121212]/15">
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-gray-900">Source</td>
+                    <td className="py-3 pr-4 font-semibold text-[#121212]">Source</td>
                     <td className="py-3 pr-4">Fruit (citrus peel, apple)</td>
                     <td className="py-3">Animal skin, bones, tissue</td>
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-gray-900">Vegan / vegetarian</td>
+                    <td className="py-3 pr-4 font-semibold text-[#121212]">Vegan / vegetarian</td>
                     <td className="py-3 pr-4">Yes / yes</td>
                     <td className="py-3">No / no</td>
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-gray-900">Texture</td>
+                    <td className="py-3 pr-4 font-semibold text-[#121212]">Texture</td>
                     <td className="py-3 pr-4">Softer, shorter bite, like a fruit jelly</td>
                     <td className="py-3">Bouncy and elastic</td>
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-gray-900">Heat</td>
+                    <td className="py-3 pr-4 font-semibold text-[#121212]">Heat</td>
                     <td className="py-3 pr-4">Holds its shape at higher temperatures</td>
                     <td className="py-3">Softens and melts at lower temperatures</td>
                   </tr>
@@ -295,19 +295,19 @@ export default function VeganGummiesGuidePage() {
               A pack can say &ldquo;gelatin-free&rdquo; and still not be vegan. These are
               the ingredients that most often slip through:
             </p>
-            <div className="mt-6 overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="Comparison table" className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
                 <thead>
                   <tr className="border-b-2 border-gray-900">
-                    <th className="py-3 pr-4 font-bold text-gray-900">Ingredient</th>
-                    <th className="py-3 pr-4 font-bold text-gray-900">Where it hides</th>
-                    <th className="py-3 font-bold text-gray-900">Comes from</th>
+                    <th className="py-3 pr-4 font-bold text-[#121212]">Ingredient</th>
+                    <th className="py-3 pr-4 font-bold text-[#121212]">Where it hides</th>
+                    <th className="py-3 font-bold text-[#121212]">Comes from</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-[#121212]/15">
                   {HIDDEN_INGREDIENTS.map((row) => (
                     <tr key={row.name}>
-                      <td className="py-3 pr-4 font-semibold text-gray-900">{row.name}</td>
+                      <td className="py-3 pr-4 font-semibold text-[#121212]">{row.name}</td>
                       <td className="py-3 pr-4">{row.where}</td>
                       <td className="py-3">{row.source}</td>
                     </tr>
@@ -413,7 +413,7 @@ export default function VeganGummiesGuidePage() {
             </p>
 
             <H2 id="checklist">The 60-second checklist</H2>
-            <ul className="mt-4 space-y-3 rounded-2xl border border-gray-100 p-6">
+            <ul className="mt-4 space-y-3 rounded-lg border border-[#121212]/10 p-6">
               {CHECKLIST.map((item) => (
                 <li key={item} className="flex gap-3">
                   <Tick />
@@ -428,41 +428,41 @@ export default function VeganGummiesGuidePage() {
               sweetened with monk fruit with no added sugar, and list every active
               ingredient with its amount. Every batch is tested by an independent
               NABL-accredited lab, and the QR code on each pack opens that batch&apos;s
-              Certificate of Analysis. Our FSSAI licence number is 17722026000232.
+              Certificate of Analysis. Our FSSAI licence number is 12226026000232.
             </p>
             <p>
               See the full labels for{' '}
               <Link
                 href="/products/immunity-support"
-                className="font-semibold text-[#12BC00] underline underline-offset-2"
+                className="font-semibold text-[#15803d] underline underline-offset-2"
               >
                 Immunity Support
               </Link>{' '}
               and{' '}
               <Link
                 href="/products/skin-support"
-                className="font-semibold text-[#12BC00] underline underline-offset-2"
+                className="font-semibold text-[#15803d] underline underline-offset-2"
               >
                 Skin Support
               </Link>
               , or read{' '}
-              <Link href="/about" className="font-semibold text-[#12BC00] underline underline-offset-2">
+              <Link href="/about" className="font-semibold text-[#15803d] underline underline-offset-2">
                 why we started NutriPanda
               </Link>
               .
             </p>
 
             <H2 id="faq">Frequently asked questions</H2>
-            <div className="divide-y divide-gray-200 border-y border-gray-200">
+            <div className="divide-y divide-[#121212]/15 border-y border-[#121212]/15">
               {FAQS.map((faq) => (
                 <div key={faq.q} className="py-5">
-                  <h3 className="text-lg font-bold text-gray-900">{faq.q}</h3>
+                  <h3 className="text-lg font-bold text-[#121212]">{faq.q}</h3>
                   <p className="!mt-2">{faq.a}</p>
                 </div>
               ))}
             </div>
 
-            <p className="!mt-10 text-sm text-gray-500">
+            <p className="!mt-10 text-sm text-[#555]">
               This guide is general information, not medical advice. If you are pregnant,
               nursing, taking medication or managing a health condition, check with your
               doctor before starting any supplement.

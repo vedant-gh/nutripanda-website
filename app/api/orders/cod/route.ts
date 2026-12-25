@@ -17,7 +17,7 @@ import {
 } from '@/lib/orders/checkout-validation'
 import {
   loadCanonicalCart,
-  resolveCheckoutDiscount,
+  resolveOrderDiscount,
 } from '@/lib/orders/checkout-pricing'
 import {
   assertCheckoutServiceable,
@@ -162,7 +162,7 @@ export async function POST(request: Request) {
 
     const supabase = getSupabaseAdmin()
     const { items, subtotal } = await loadCanonicalCart(supabase, checkout.items)
-    const coupon = await resolveCheckoutDiscount(supabase, checkout.couponCode, subtotal)
+    const coupon = await resolveOrderDiscount(supabase, checkout.couponCode, items, subtotal)
     const totalAmount = subtotal + SHIPPING_COST + COD_FEE - coupon.discount
 
     if (!Number.isSafeInteger(totalAmount) || totalAmount <= 0 || totalAmount > MAX_ORDER_TOTAL) {
