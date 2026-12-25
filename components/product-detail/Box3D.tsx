@@ -9,8 +9,6 @@ export type Box3DArt = {
   front: number
   /** Square art for the top of the lid. */
   lid: string
-  /** Lid band colour. */
-  lidColor: string
   /** Quick-view buttons: label and panel index. */
   views: { label: string; panel: number }[]
 }
@@ -20,7 +18,6 @@ export const BOX_3D: Record<string, Box3DArt> = {
     panels: [1, 2, 3, 4, 5, 6].map((n) => `/assets/3d/skin/p${n}.jpg`),
     front: 2,
     lid: '/assets/3d/skin/lid.jpg',
-    lidColor: '#56d384',
     views: [
       { label: 'Front', panel: 2 },
       { label: 'Label & MRP', panel: 0 },
@@ -154,31 +151,8 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
         return s
       }
 
-      // Lid: a shallow cap a little wider than the body, with softened edges.
-      const lidH = height * 0.03
-      const lidR = R * 1.03
-      const bevel = lidH * 0.35
-      const lidGeo = new THREE.ExtrudeGeometry(hexShape(lidR - bevel), {
-        depth: lidH,
-        bevelEnabled: true,
-        bevelThickness: bevel,
-        bevelSize: bevel,
-        bevelSegments: 4,
-        curveSegments: 1,
-      })
-      lidGeo.rotateX(-Math.PI / 2)
-      lidGeo.computeBoundingBox()
-      const lidTopLocal = lidGeo.boundingBox!.max.y
-      const lidBotLocal = lidGeo.boundingBox!.min.y
-      const band = new THREE.MeshPhysicalMaterial({ color: art.lidColor, roughness: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.5, envMapIntensity: 0.3 })
-      const hidden = new THREE.MeshBasicMaterial({ visible: false })
-      const lid = new THREE.Mesh(lidGeo, [hidden, band])
-      // The cap overlaps the top of the body slightly, like a real lid.
-      lid.position.y = height / 2 - (lidTopLocal - lidBotLocal) * 0.55 - lidBotLocal
-      lid.castShadow = true
-      box.add(lid)
-
-      const topR = lidR - bevel
+      // Lid: the flat hexagonal top of the box, flush with the panels (no cap).
+      const topR = R
       const topGeo = new THREE.ShapeGeometry(hexShape(topR))
       const pos = topGeo.attributes.position
       const uv = new Float32Array(pos.count * 2)
@@ -190,7 +164,8 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
       topGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
       topGeo.rotateX(-Math.PI / 2)
       const top = new THREE.Mesh(topGeo, carton(textures[6]))
-      top.position.y = lid.position.y + lidTopLocal + 0.0008
+      top.position.y = height / 2
+      top.castShadow = true
       box.add(top)
 
       const bottomGeo = new THREE.ShapeGeometry(hexShape(R))
