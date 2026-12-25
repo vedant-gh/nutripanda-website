@@ -43,7 +43,7 @@ export async function GET() {
   lines.push(`> ${SITE_DESCRIPTION}`);
   lines.push("");
   lines.push(
-    `${SITE_NAME} (operated by ${LEGAL_NAME}) is an Indian direct-to-consumer wellness brand selling daily nutrition gummies. All products are 100% vegan (pectin-based, no gelatin), FSSAI-compliant and made without added sugar. NutriPanda ships across India with free delivery on prepaid orders and free replacement of damaged or wrong packs.`
+    `${SITE_NAME} (operated by ${LEGAL_NAME}) is an Indian direct-to-consumer wellness brand selling daily nutrition gummies. All products are 100% vegan (pectin-based, no gelatin), FSSAI-compliant, gluten-free, and made without added sugar. NutriPanda ships across India with free delivery on prepaid orders and free replacement of damaged or wrong packs.`
   );
   lines.push("");
   lines.push("## Key facts");
@@ -63,7 +63,7 @@ export async function GET() {
     "- Fruit-pectin base (no gelatin), sweetened with monk fruit, no added sugar. Made in a GMP-certified facility in India."
   );
   lines.push(
-    "- Founded by microbiologist Vedant Rinwa. Sold on nutripanda.in and through the official NutriPanda store on Amazon India."
+    "- Founded in 2025 by microbiologist Vedant Rinwa. Sold on nutripanda.in and through the official NutriPanda store on Amazon India."
   );
   lines.push("");
 
