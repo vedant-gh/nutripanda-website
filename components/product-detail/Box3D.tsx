@@ -9,8 +9,10 @@ export type Box3DArt = {
   front: number
   /** Square art for the top of the lid. */
   lid: string
-  /** Lid and bottom colour. */
+  /** Lid band colour. */
   lidColor: string
+  /** Quick-view buttons: label and panel index. */
+  views: { label: string; panel: number }[]
 }
 
 export const BOX_3D: Record<string, Box3DArt> = {
@@ -18,18 +20,33 @@ export const BOX_3D: Record<string, Box3DArt> = {
     panels: [1, 2, 3, 4, 5, 6].map((n) => `/assets/3d/skin/p${n}.jpg`),
     front: 2,
     lid: '/assets/3d/skin/lid.jpg',
-    lidColor: '#5bd888',
+    lidColor: '#56d384',
+    views: [
+      { label: 'Front', panel: 2 },
+      { label: 'Label & MRP', panel: 0 },
+      { label: 'Pack of 30', panel: 4 },
+      { label: 'Back', panel: 5 },
+    ],
   },
 }
 
+type Api = {
+  view: (panel: number | 'top') => void
+  turn: (deg: number) => void
+  zoom: (factor: number) => void
+  setSpin: (on: boolean) => void
+}
+
 /**
- * A real 3D model of the hexagonal box, built from the box's flat print file.
- * Drag to turn it, it spins slowly on its own until touched.
+ * A 3D model of the hexagonal box, built from its flat print file.
+ * Drag to turn, pinch or scroll to zoom, or use the buttons.
  */
 export default function Box3D({ art, className = '' }: { art: Box3DArt; className?: string }) {
   const mount = useRef<HTMLDivElement>(null)
+  const api = useRef<Api | null>(null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [spin, setSpin] = useState(true)
 
   useEffect(() => {
     let disposed = false
@@ -37,29 +54,47 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
     ;(async () => {
       const THREE = await import('three')
       const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js')
+      const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js')
       const el = mount.current
       if (!el || disposed) return
 
       let renderer: import('three').WebGLRenderer
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
       } catch {
         setFailed(true)
         return
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
       renderer.outputColorSpace = THREE.SRGBColorSpace
-      renderer.toneMapping = THREE.NoToneMapping
+      renderer.toneMapping = THREE.NeutralToneMapping
+      renderer.toneMappingExposure = 0.95
+      renderer.shadowMap.enabled = true
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap
+      renderer.domElement.style.touchAction = 'none'
+      Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', display: 'block' })
       el.appendChild(renderer.domElement)
 
       const scene = new THREE.Scene()
-      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
+      const pmrem = new THREE.PMREMGenerator(renderer)
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+      scene.environment = envTex
 
-      // Lighting: soft fill plus a key light from the front-left, like the photos.
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c0, 2.1))
-      const key = new THREE.DirectionalLight(0xffffff, 1.1)
-      key.position.set(-3, 4, 5)
+      const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100)
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xe9e2cf, 0.45))
+      const key = new THREE.DirectionalLight(0xffffff, 1.6)
+      key.position.set(-1.6, 6.5, 2.6)
+      key.castShadow = true
+      key.shadow.mapSize.set(2048, 2048)
+      key.shadow.radius = 6
+      key.shadow.bias = -0.0004
+      const sc = key.shadow.camera as import('three').OrthographicCamera
+      sc.left = -5; sc.right = 5; sc.top = 5; sc.bottom = -5; sc.near = 0.5; sc.far = 15
       scene.add(key)
+      const rim = new THREE.DirectionalLight(0xfff4e0, 0.6)
+      rim.position.set(3, 2, -3)
+      scene.add(rim)
 
       const loader = new THREE.TextureLoader()
       const load = (src: string) =>
@@ -80,23 +115,32 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
       }
       if (disposed) return
 
-      // Panel size from the print file: width : height.
       const img = textures[0].image as HTMLImageElement
       const side = 1
       const height = (img.height / img.width) * side
       const apothem = (side * Math.sqrt(3)) / 2
+      const R = side
       const box = new THREE.Group()
+
+      const carton = (map: import('three').Texture) =>
+        new THREE.MeshPhysicalMaterial({
+          map,
+          roughness: 0.42,
+          metalness: 0,
+          clearcoat: 0.2,
+          clearcoatRoughness: 0.45,
+          envMapIntensity: 0.32,
+        })
 
       art.panels.forEach((_, i) => {
         const theta = ((i - art.front) * Math.PI) / 3
-        const mat = new THREE.MeshStandardMaterial({ map: textures[i], roughness: 0.55, metalness: 0 })
-        const plane = new THREE.Mesh(new THREE.PlaneGeometry(side, height), mat)
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(side, height), carton(textures[i]))
         plane.position.set(apothem * Math.sin(theta), 0, apothem * Math.cos(theta))
         plane.rotation.y = theta
+        plane.castShadow = true
         box.add(plane)
       })
 
-      // Hexagon outline whose flat edges line up with the panels.
       function hexShape(r: number) {
         const s = new THREE.Shape()
         for (let k = 0; k < 6; k++) {
@@ -109,70 +153,133 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
         s.closePath()
         return s
       }
-      const R = side // circumradius of a regular hexagon equals its side
 
-      // Lid: a shallow cap slightly wider than the body, art on top.
-      const lidH = height * 0.035
-      const lidR = R * 1.025
-      const lidGeo = new THREE.ExtrudeGeometry(hexShape(lidR), { depth: lidH, bevelEnabled: false })
+      // Lid: a shallow cap a little wider than the body, with softened edges.
+      const lidH = height * 0.03
+      const lidR = R * 1.03
+      const bevel = lidH * 0.35
+      const lidGeo = new THREE.ExtrudeGeometry(hexShape(lidR - bevel), {
+        depth: lidH,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 4,
+        curveSegments: 1,
+      })
       lidGeo.rotateX(-Math.PI / 2)
-      const lidSide = new THREE.MeshStandardMaterial({ color: art.lidColor, roughness: 0.6 })
-      const lid = new THREE.Mesh(lidGeo, [lidSide, lidSide])
-      lid.position.y = height / 2 - lidH * 0.35
+      lidGeo.computeBoundingBox()
+      const lidTopLocal = lidGeo.boundingBox!.max.y
+      const lidBotLocal = lidGeo.boundingBox!.min.y
+      const band = new THREE.MeshPhysicalMaterial({ color: art.lidColor, roughness: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.5, envMapIntensity: 0.3 })
+      const hidden = new THREE.MeshBasicMaterial({ visible: false })
+      const lid = new THREE.Mesh(lidGeo, [hidden, band])
+      // The cap overlaps the top of the body slightly, like a real lid.
+      lid.position.y = height / 2 - (lidTopLocal - lidBotLocal) * 0.55 - lidBotLocal
+      lid.castShadow = true
       box.add(lid)
 
-      const topGeo = new THREE.ShapeGeometry(hexShape(lidR))
+      const topR = lidR - bevel
+      const topGeo = new THREE.ShapeGeometry(hexShape(topR))
       const pos = topGeo.attributes.position
       const uv = new Float32Array(pos.count * 2)
+      // Fit the square artwork across the hexagon, centred.
       for (let k = 0; k < pos.count; k++) {
-        uv[k * 2] = pos.getX(k) / (2 * lidR) + 0.5
-        uv[k * 2 + 1] = pos.getY(k) / (2 * lidR) + 0.5
+        uv[k * 2] = pos.getX(k) / (2 * topR) + 0.5
+        uv[k * 2 + 1] = pos.getY(k) / (2 * topR) + 0.5
       }
       topGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
       topGeo.rotateX(-Math.PI / 2)
-      const top = new THREE.Mesh(topGeo, new THREE.MeshStandardMaterial({ map: textures[6], roughness: 0.55 }))
-      top.position.y = height / 2 + lidH * 0.65 + 0.0005
+      const top = new THREE.Mesh(topGeo, carton(textures[6]))
+      top.position.y = lid.position.y + lidTopLocal + 0.0008
       box.add(top)
 
       const bottomGeo = new THREE.ShapeGeometry(hexShape(R))
       bottomGeo.rotateX(Math.PI / 2)
-      const bottom = new THREE.Mesh(bottomGeo, new THREE.MeshStandardMaterial({ color: '#f4f4f0', roughness: 0.8 }))
+      const bottom = new THREE.Mesh(bottomGeo, new THREE.MeshStandardMaterial({ color: '#f1efe8', roughness: 0.8 }))
       bottom.position.y = -height / 2
       box.add(bottom)
-
-      // Soft shadow on the floor.
-      const shadowCanvas = document.createElement('canvas')
-      shadowCanvas.width = shadowCanvas.height = 128
-      const g = shadowCanvas.getContext('2d')!
-      const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64)
-      grad.addColorStop(0, 'rgba(60,45,25,0.35)')
-      grad.addColorStop(1, 'rgba(60,45,25,0)')
-      g.fillStyle = grad
-      g.fillRect(0, 0, 128, 128)
-      const shadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(R * 3, R * 3),
-        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }),
-      )
-      shadow.rotation.x = -Math.PI / 2
-      shadow.position.y = -height / 2 - 0.002
-      scene.add(shadow)
-
       scene.add(box)
 
-      const dist = height * 2.9
-      camera.position.set(0, height * 0.32, dist)
+      // Floor: real cast shadow plus a soft contact shadow right under the box.
+      const floorY = -height / 2 - 0.001
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.12 }))
+      floor.rotation.x = -Math.PI / 2
+      floor.position.y = floorY
+      floor.receiveShadow = true
+      scene.add(floor)
+      const cv = document.createElement('canvas')
+      cv.width = cv.height = 256
+      const g = cv.getContext('2d')!
+      const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128)
+      grad.addColorStop(0, 'rgba(50,38,20,0.45)')
+      grad.addColorStop(0.45, 'rgba(50,38,20,0.18)')
+      grad.addColorStop(1, 'rgba(50,38,20,0)')
+      g.fillStyle = grad
+      g.fillRect(0, 0, 256, 256)
+      const contact = new THREE.Mesh(
+        new THREE.PlaneGeometry(R * 2.8, R * 2.8),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }),
+      )
+      contact.rotation.x = -Math.PI / 2
+      contact.position.y = floorY + 0.0005
+      scene.add(contact)
+
+      const target = new THREE.Vector3(0, height * 0.02, 0)
+      const baseDist = height * 3.0
       const controls = new OrbitControls(camera, renderer.domElement)
-      controls.target.set(0, 0, 0)
+      controls.target.copy(target)
       controls.enableDamping = true
+      controls.dampingFactor = 0.08
       controls.enablePan = false
-      controls.enableZoom = true
-      controls.minDistance = dist * 0.6
-      controls.maxDistance = dist * 1.4
-      controls.minPolarAngle = Math.PI * 0.12
-      controls.maxPolarAngle = Math.PI * 0.62
+      controls.rotateSpeed = 0.9
+      controls.minDistance = baseDist * 0.55
+      controls.maxDistance = baseDist * 1.5
+      controls.minPolarAngle = 0.05
+      controls.maxPolarAngle = Math.PI * 0.58
       controls.autoRotate = true
-      controls.autoRotateSpeed = 1.6
-      controls.addEventListener('start', () => (controls.autoRotate = false))
+      controls.autoRotateSpeed = 1.2
+      const stopSpin = () => {
+        controls.autoRotate = false
+        setSpin(false)
+      }
+      controls.addEventListener('start', stopSpin)
+
+      const sph = new THREE.Spherical(baseDist, Math.PI * 0.42, 0)
+      camera.position.setFromSpherical(sph).add(target)
+      camera.lookAt(target)
+
+      // Smooth camera moves for the buttons.
+      let anim: { from: import('three').Spherical; to: import('three').Spherical; t: number } | null = null
+      function animateTo(to: import('three').Spherical) {
+        const from = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target))
+        // shortest way round
+        let d = to.theta - from.theta
+        d = Math.atan2(Math.sin(d), Math.cos(d))
+        to.theta = from.theta + d
+        anim = { from, to, t: 0 }
+      }
+      api.current = {
+        view(panel) {
+          stopSpin()
+          const cur = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target))
+          if (panel === 'top') animateTo(new THREE.Spherical(cur.radius, 0.12, cur.theta))
+          else animateTo(new THREE.Spherical(cur.radius, Math.PI * 0.44, ((panel - art.front) * Math.PI) / 3))
+        },
+        turn(deg) {
+          stopSpin()
+          const cur = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target))
+          animateTo(new THREE.Spherical(cur.radius, cur.phi, cur.theta + (deg * Math.PI) / 180))
+        },
+        zoom(f) {
+          const cur = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target))
+          const r = Math.min(controls.maxDistance, Math.max(controls.minDistance, cur.radius * f))
+          animateTo(new THREE.Spherical(r, cur.phi, cur.theta))
+        },
+        setSpin(on) {
+          controls.autoRotate = on
+          setSpin(on)
+        },
+      }
 
       function resize() {
         const w = el!.clientWidth
@@ -189,7 +296,20 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
 
       let raf = 0
       const tick = () => {
-        controls.update()
+        if (anim) {
+          anim.t = Math.min(1, anim.t + 1 / 36)
+          const e = 1 - Math.pow(1 - anim.t, 3)
+          const s = new THREE.Spherical(
+            anim.from.radius + (anim.to.radius - anim.from.radius) * e,
+            anim.from.phi + (anim.to.phi - anim.from.phi) * e,
+            anim.from.theta + (anim.to.theta - anim.from.theta) * e,
+          )
+          camera.position.setFromSpherical(s).add(target)
+          camera.lookAt(target)
+          if (anim.t >= 1) anim = null
+        } else {
+          controls.update()
+        }
         renderer.render(scene, camera)
         raf = requestAnimationFrame(tick)
       }
@@ -207,8 +327,11 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
           mats.forEach((mm) => mm.dispose())
         })
         textures.forEach((t) => t.dispose())
+        envTex.dispose()
+        pmrem.dispose()
         renderer.dispose()
         renderer.domElement.remove()
+        api.current = null
       }
     })()
     return () => {
@@ -217,14 +340,55 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
     }
   }, [art])
 
+  const btn =
+    'flex min-h-[44px] items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-white px-4 text-[13px] font-bold hover:bg-[#c8f25a] disabled:opacity-40'
+  const icon = 'flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-white hover:bg-[#c8f25a]'
+
   return (
-    <div ref={mount} className={`relative touch-none ${className}`}>
-      {!ready && !failed && (
-        <div className="absolute inset-0 flex items-center justify-center text-[14px] text-[#555]">Loading 3D box…</div>
-      )}
-      {failed && (
-        <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-[14px] text-[#555]">
-          3D view isn&apos;t supported on this device. The photos show every side of the box.
+    <div className={`flex flex-col ${className}`}>
+      <div ref={mount} className="relative min-h-0 flex-1 cursor-grab active:cursor-grabbing">
+        {!ready && !failed && (
+          <div className="absolute inset-0 flex items-center justify-center text-[14px] text-[#555]">Loading 3D box…</div>
+        )}
+        {failed && (
+          <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-[14px] text-[#555]">
+            3D view isn&apos;t supported on this device. The photos show every side of the box.
+          </div>
+        )}
+      </div>
+
+      {ready && (
+        <div className="flex flex-col items-center gap-3 px-4 pb-4 pt-2">
+          <div className="flex flex-wrap justify-center gap-2">
+            {art.views.map((v) => (
+              <button key={v.label} type="button" className={btn} onClick={() => api.current?.view(v.panel)}>
+                {v.label}
+              </button>
+            ))}
+            <button type="button" className={btn} onClick={() => api.current?.view('top')}>Top</button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button type="button" className={icon} aria-label="Turn left" onClick={() => api.current?.turn(-60)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+            </button>
+            <button type="button" className={icon} aria-label="Zoom out" onClick={() => api.current?.zoom(1.2)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-5 w-5" aria-hidden><path d="M5 12h14" /></svg>
+            </button>
+            <button
+              type="button"
+              className={`${icon} w-auto px-4 text-[13px] font-bold`}
+              aria-pressed={spin}
+              onClick={() => api.current?.setSpin(!spin)}
+            >
+              {spin ? 'Pause spin' : 'Auto spin'}
+            </button>
+            <button type="button" className={icon} aria-label="Zoom in" onClick={() => api.current?.zoom(1 / 1.2)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-5 w-5" aria-hidden><path d="M5 12h14M12 5v14" /></svg>
+            </button>
+            <button type="button" className={icon} aria-label="Turn right" onClick={() => api.current?.turn(60)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+            </button>
+          </div>
         </div>
       )}
     </div>

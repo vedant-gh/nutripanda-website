@@ -200,9 +200,9 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
       )}
 
       {show3d && box3d && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-[#fff8e7]" role="dialog" aria-modal="true" aria-label={`${name} 3D view`}>
+        <div className="fixed inset-0 z-[60] flex flex-col bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#f4f8e6_45%,#e6f1cf_100%)]" role="dialog" aria-modal="true" aria-label={`${name} 3D view`}>
           <div className="flex items-center justify-between px-4 py-3">
-            <span className="text-[14px] font-semibold">Drag to turn the box</span>
+            <span className="text-[14px] font-semibold">Drag to turn · pinch to zoom</span>
             <button
               type="button"
               onClick={() => setShow3d(false)}
@@ -213,7 +213,6 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
             </button>
           </div>
           <Box3D art={box3d} className="mx-auto w-full max-w-[900px] flex-1" />
-          <p className="py-3 text-center text-[12px] text-[#555]">Built from the box&apos;s print file. Pinch or scroll to zoom.</p>
         </div>
       )}
 
