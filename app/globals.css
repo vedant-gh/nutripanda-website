@@ -164,3 +164,9 @@ details[open] .np-plus { transform: rotate(45deg); }
 html {
   scroll-padding-top: 132px;
 }
+
+/* Top navigation progress bar (components/NavProgress.tsx) */
+@keyframes np-progress {
+  from { width: 8%; }
+  to { width: 85%; }
+}

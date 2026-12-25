@@ -11,6 +11,7 @@ import {
   DEFAULT_OG_IMAGE,
 } from "@/lib/seo";
 import SiteAnalytics from "@/components/SiteAnalytics";
+import NavProgress from "@/components/NavProgress";
 import SiteStructuredData from "@/components/SiteStructuredData";
 
 export const metadata: Metadata = {
@@ -87,6 +88,7 @@ export default function RootLayout({
       <body className="antialiased">
         <SiteStructuredData />
         <ClientProviders>{children}</ClientProviders>
+        <NavProgress />
         <SiteAnalytics />
       </body>
     </html>

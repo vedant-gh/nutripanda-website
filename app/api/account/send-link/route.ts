@@ -5,13 +5,14 @@ import { escapeHtml } from '@/lib/notifications/html'
 import { getClientIp } from '@/lib/orders/checkout-validation'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { validateEmail } from '@/lib/utils/validators'
+import { emailForPhone, normalizeIndianMobile } from '@/lib/customer-otp'
 
 const MAX_REQUEST_BYTES = 2 * 1024
 const RATE_LIMIT_WINDOW_SECONDS = 15 * 60
 const EMAIL_RATE_LIMIT = 3
 const IP_RATE_LIMIT = 10
 const GENERIC_SUCCESS_MESSAGE =
-  'If that address can receive NutriPanda emails, a sign-in link will arrive shortly.'
+  'If we find orders for those details, a sign-in link is on its way to the email used at checkout.'
 
 function jsonResponse(
   body: Record<string, unknown>,
@@ -27,7 +28,7 @@ function acceptedResponse(): NextResponse {
   return jsonResponse({ ok: true, message: GENERIC_SUCCESS_MESSAGE })
 }
 
-function createCustomerRateLimitScope(kind: 'email' | 'ip', value: string): string {
+function createCustomerRateLimitScope(kind: 'email' | 'phone' | 'ip', value: string): string {
   const secret = process.env.RATE_LIMIT_SECRET
   if (!secret || secret.length < 32) {
     throw new Error('RATE_LIMIT_SECRET must be at least 32 characters')
@@ -50,7 +51,7 @@ async function consumeMagicLinkRateLimit(scopeKey: string, limit: number): Promi
   return data === true
 }
 
-async function readEmail(request: Request): Promise<string | null> {
+async function readIdentifier(request: Request): Promise<Identifier | null> {
   if (request.headers.get('content-type')?.split(';', 1)[0]?.trim() !== 'application/json') {
     return null
   }
@@ -64,15 +65,24 @@ async function readEmail(request: Request): Promise<string | null> {
   try {
     const body = JSON.parse(raw) as unknown
     if (!body || typeof body !== 'object' || Array.isArray(body)) return null
-    const email = (body as Record<string, unknown>).email
-    if (typeof email !== 'string') return null
+    const value = (body as Record<string, unknown>).email
+    if (typeof value !== 'string') return null
 
-    const normalized = email.trim().toLowerCase()
-    return normalized.length <= 254 && validateEmail(normalized) ? normalized : null
+    const trimmed = value.trim()
+    if (trimmed.includes('@')) {
+      const normalized = trimmed.toLowerCase()
+      return normalized.length <= 254 && validateEmail(normalized)
+        ? { kind: 'email', value: normalized }
+        : null
+    }
+    const phone = normalizeIndianMobile(trimmed)
+    return phone ? { kind: 'phone', value: phone } : null
   } catch {
     return null
   }
 }
+
+type Identifier = { kind: 'email' | 'phone'; value: string }
 
 function getSiteOrigin(request: Request): string {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL
@@ -94,8 +104,8 @@ function getSiteOrigin(request: Request): string {
 
 export async function POST(request: Request) {
   try {
-    const normalized = await readEmail(request)
-    if (!normalized) {
+    const identifier = await readIdentifier(request)
+    if (!identifier) {
       return jsonResponse(
         { error: 'Unable to process this sign-in request.' },
         { status: 400 }
@@ -104,7 +114,7 @@ export async function POST(request: Request) {
 
     const [emailAllowed, ipAllowed] = await Promise.all([
       consumeMagicLinkRateLimit(
-        createCustomerRateLimitScope('email', normalized),
+        createCustomerRateLimitScope(identifier.kind, identifier.value),
         EMAIL_RATE_LIMIT
       ),
       consumeMagicLinkRateLimit(
@@ -116,6 +126,12 @@ export async function POST(request: Request) {
     // Keep the response identical so this endpoint cannot be used as an
     // account-existence or throttling oracle.
     if (!emailAllowed || !ipAllowed) return acceptedResponse()
+
+    const normalized =
+      identifier.kind === 'email' ? identifier.value : await emailForPhone(identifier.value)
+    // No order with that number: same answer as a sent link, so the form
+    // cannot be used to test whether a number has ordered.
+    if (!normalized) return acceptedResponse()
 
     const resendApiKey = process.env.RESEND_API_KEY
     if (!resendApiKey) {
