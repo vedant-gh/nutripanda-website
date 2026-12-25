@@ -239,7 +239,30 @@ function ProductJsonLd({
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
       seller: { '@id': `${SITE_URL}/#organization` },
+      // Matches /shipping and /returns: free prepaid delivery across India in
+      // 5–9 business days; returns only for wrong or damaged items reported
+      // within 48 hours of delivery.
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'INR' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 4, maxValue: 7, unitCode: 'DAY' },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 2,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
+        merchantReturnLink: absoluteUrl('/returns'),
+      },
     },
+    countryOfOrigin: { '@type': 'Country', name: 'India' },
     // Only real, published customer reviews — never placeholder ratings.
     ...(summary && summary.count > 0
       ? {
