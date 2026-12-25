@@ -29,9 +29,9 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
-// Statically generated and cached at the edge; refreshed every 5 minutes and
+// Statically generated and cached at the edge; refreshed every hour and
 // immediately whenever content is changed through the admin API.
-export const revalidate = 300
+export const revalidate = 3600
 
 // FAQPage structured data — strongly favoured for AI-search citations and
 // Google rich results. Built from the same source as the on-page FAQ.

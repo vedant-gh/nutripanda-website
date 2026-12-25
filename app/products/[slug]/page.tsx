@@ -23,9 +23,9 @@ import { absoluteUrl, buildPageMetadata, SITE_URL } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils/format'
 import type { Product, Ingredient, ProductReview, ReviewSummary } from '@/types/supabase'
 
-// Statically generated and cached at the edge; refreshed every 5 minutes and
+// Statically generated and cached at the edge; refreshed every hour and
 // immediately whenever content is changed through the admin API.
-export const revalidate = 300
+export const revalidate = 3600
 
 // Render each page on its first visit, then serve it from the cache (ISR).
 // Without this, Next.js renders these dynamic routes on every request.

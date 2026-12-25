@@ -100,6 +100,14 @@ function Check() {
 
 export default function HeroCarousel() {
   const [i, setI] = useState(0);
+  // Slides 2 and 3 sit invisibly under slide 1, so their images would download
+  // at the same time as the first hero and slow it down. Load them only after
+  // the page has settled, or as soon as the carousel moves.
+  const [loadRest, setLoadRest] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setLoadRest(true), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -146,14 +154,17 @@ export default function HeroCarousel() {
               className={`relative [grid-area:1/1] transition-opacity duration-700 ease-out ${active ? "z-10 opacity-100" : "z-0 opacity-0"}`}
               style={{ backgroundColor: s.bg }}
             >
-              <Image
-                src={s.desktop}
-                alt={s.alt}
-                fill
-                priority={n === 0}
-                sizes="100vw"
-                className="hidden object-cover object-right lg:block"
-              />
+              {(n === 0 || loadRest || i !== 0) && (
+                <Image
+                  src={s.desktop}
+                  alt={s.alt}
+                  fill
+                  priority={n === 0}
+                  // Shown only on large screens; smaller screens fetch a tiny stub.
+                  sizes="(min-width: 1024px) 100vw, 1px"
+                  className="hidden object-cover object-right lg:block"
+                />
+              )}
               <div className="relative mx-auto flex h-full max-w-[1280px] flex-col px-4 pt-5 sm:px-6 sm:pt-8 lg:min-h-[640px] lg:justify-center lg:pb-20 lg:pt-14 xl:min-h-[700px]">
                 <div className="flex w-full min-w-0 flex-col gap-3.5 sm:gap-5 lg:max-w-[560px] lg:gap-6">
                   <p className="self-start rounded-full bg-[#121212] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.06em] sm:px-3.5 sm:py-2 sm:tracking-[0.1em] text-[#c8f25a] sm:text-[12px]">
@@ -184,7 +195,17 @@ export default function HeroCarousel() {
                 </div>
                 <div className="mt-1 flex-1 sm:mt-6 lg:hidden" aria-hidden />
                 <div className={`relative -mx-4 sm:-mx-6 lg:hidden ${s.mobileRatio}`}>
-                  <Image src={s.mobile} alt={s.alt} fill priority={n === 0} sizes="100vw" className="object-cover object-[50%_60%]" />
+                  {(n === 0 || loadRest || i !== 0) && (
+                    <Image
+                      src={s.mobile}
+                      alt={s.alt}
+                      fill
+                      priority={n === 0}
+                      // Shown below 1024px only; large screens fetch a tiny stub.
+                      sizes="(max-width: 1023px) 100vw, 1px"
+                      className="object-cover object-[50%_60%]"
+                    />
+                  )}
                   <div aria-hidden className="absolute inset-x-0 top-0 h-[22%]" style={{ background: `linear-gradient(to bottom, ${s.bg}, transparent)` }} />
                 </div>
               </div>

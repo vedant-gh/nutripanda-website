@@ -150,7 +150,7 @@ function CheckIcon() {
 }
 
 // Prices and stock on the buy cards refresh like the homepage.
-export const revalidate = 300
+export const revalidate = 3600
 
 export default async function AboutPage() {
   const live = (await getFeaturedProducts()).filter((p) => !p.is_coming_soon)
