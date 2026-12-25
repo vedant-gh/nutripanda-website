@@ -10,6 +10,7 @@ import { useCartStore } from '@/lib/cart/store'
 import { SHIPPING_COST, COD_FEE } from '@/lib/utils/constants'
 import OrderSummary from '@/components/checkout/OrderSummary'
 import CheckoutForm, { type CheckoutFormData } from '@/components/checkout/CheckoutForm'
+import MagicCheckoutButton, { MAGIC_CHECKOUT_ENABLED } from '@/components/checkout/MagicCheckoutButton'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { trackCheckoutStarted, trackPaymentMethodSelected, trackPaymentInitiated, trackPaymentFailed, trackCouponApplied } from '@/lib/posthog/events'
@@ -526,7 +527,9 @@ export default function CheckoutPage() {
   return (
     <>
       <Script
-        src="https://checkout.razorpay.com/v1/checkout.js"
+        src={MAGIC_CHECKOUT_ENABLED
+          ? 'https://checkout.razorpay.com/v1/magic-checkout.js'
+          : 'https://checkout.razorpay.com/v1/checkout.js'}
         strategy="afterInteractive"
         onLoad={() => setRazorpayReady(true)}
         onReady={() => setRazorpayReady(true)}
@@ -557,6 +560,18 @@ export default function CheckoutPage() {
         <div className="flex flex-col-reverse gap-4 sm:gap-8 lg:flex-row lg:items-start lg:gap-12">
           {/* Form — left on desktop, bottom on mobile */}
           <div className="flex-1 lg:max-w-[60%]">
+            {MAGIC_CHECKOUT_ENABLED && (
+              <>
+                <MagicCheckoutButton
+                  items={items.map((item) => ({ productId: item.productId, quantity: item.quantity }))}
+                  couponCode={couponCode || undefined}
+                  ready={razorpayReady}
+                />
+                <p className="my-4 text-center text-xs font-semibold uppercase tracking-[0.08em] text-[#666]">
+                  or fill in your details
+                </p>
+              </>
+            )}
             <div className="rounded-lg border-[1.5px] border-[#121212] bg-white p-6 sm:p-8">
               <CheckoutForm
                 onSubmit={handleCheckout}

@@ -9,6 +9,7 @@ import {
 } from '@/lib/supabase/queries'
 import { createShipmentForOrder, liveShipmentsEnabled } from '@/lib/proship/fulfillment'
 import { sendMetaPurchase } from '@/lib/meta/capi'
+import { completeMagicOrder, findMagicOrder, isMagicOrder } from '@/lib/razorpay/magic'
 
 export const runtime = 'nodejs'
 
@@ -26,6 +27,7 @@ function isRecord(value: unknown): value is WebhookRecord {
 function webhookPayment(payload: unknown): {
   orderId: string
   paymentId: string
+  method: string
 } | null {
   if (!isRecord(payload) || !isRecord(payload.payload)) return null
   const paymentWrapper = payload.payload.payment
@@ -40,7 +42,16 @@ function webhookPayment(payload: unknown): {
   ) {
     return null
   }
-  return { orderId, paymentId }
+  const method = typeof paymentWrapper.entity.method === 'string' ? paymentWrapper.entity.method : ''
+  return { orderId, paymentId, method }
+}
+
+/** Magic Checkout orders only exist in our database once completed; complete them here if the browser never did. */
+async function completeMagicFromWebhook(orderId: string, paymentId: string) {
+  const gatewayOrder = await findMagicOrder({ razorpayOrderId: orderId })
+  if (!isMagicOrder(gatewayOrder)) return null
+  const result = await completeMagicOrder({ razorpayOrderId: orderId, paymentId })
+  return NextResponse.json({ status: result.created ? 'ok' : 'already_processed' })
 }
 
 export async function POST(request: Request) {
@@ -71,7 +82,7 @@ export async function POST(request: Request) {
     }
 
     const eventType = payload.event
-    if (eventType !== 'payment.captured' && eventType !== 'payment.failed') {
+    if (eventType !== 'payment.captured' && eventType !== 'payment.failed' && eventType !== 'payment.pending') {
       return NextResponse.json({ status: 'ignored' })
     }
 
@@ -98,7 +109,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ status: result.duplicate ? 'already_processed' : 'ok' })
     }
 
+    // A Magic Checkout cash-on-delivery order arrives as a pending COD payment.
+    if (eventType === 'payment.pending') {
+      if (payment.method !== 'cod') return NextResponse.json({ status: 'ignored' })
+      const magic = await completeMagicFromWebhook(payment.orderId, payment.paymentId)
+      return magic ?? NextResponse.json({ status: 'ignored' })
+    }
+
     const storedOrder = await getOrderByRazorpayOrderId(payment.orderId)
+    if (!storedOrder) {
+      const magic = await completeMagicFromWebhook(payment.orderId, payment.paymentId)
+      if (magic) return magic
+    }
     if (!storedOrder || storedOrder.payment_method !== 'prepaid') {
       // The Razorpay order can exist a few milliseconds before our DB order is
       // committed. A retryable response lets Razorpay deliver the event again.
