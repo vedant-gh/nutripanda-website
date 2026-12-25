@@ -6,6 +6,7 @@ import { AlertCircle, Check, Mail, MessageCircle, ShoppingBag } from 'lucide-rea
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
 import { trackPaymentCompleted } from '@/lib/posthog/events'
+import { trackGooglePurchase } from '@/lib/google/purchase'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
@@ -163,6 +164,17 @@ export default function OrderConfirmationPage() {
             total_amount: data.order.total_amount,
             item_count: data.order.items.reduce((sum, item) => sum + item.quantity, 0),
             payment_method: data.order.payment_method,
+          })
+          trackGooglePurchase({
+            orderNumber: data.order.order_number,
+            totalPaise: data.order.total_amount,
+            items: data.order.items.map((item) => ({
+              id: item.name,
+              name: item.name,
+              price: item.unit_price,
+              quantity: item.quantity,
+            })),
+            paymentMethod: data.order.payment_method,
           })
           sessionStorage.setItem(
             CONFIRMATION_SESSION_KEY,

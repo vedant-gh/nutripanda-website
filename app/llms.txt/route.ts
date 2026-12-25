@@ -4,6 +4,7 @@ import {
   LEGAL_NAME,
   SITE_DESCRIPTION,
   CONTACT_EMAIL,
+  CONTACT_PHONE,
 } from "@/lib/seo";
 import {
   getAllProducts,
@@ -15,6 +16,16 @@ import { formatPrice } from "@/lib/utils/format";
 // /llms.txt — a concise, machine-readable overview for AI crawlers
 // (ChatGPT, Perplexity, Gemini, Claude). Spec: https://llmstxt.org
 export const revalidate = 3600;
+
+// FSSAI-safe one-liners for the live products. The Supabase descriptions are
+// shared with other surfaces and use stronger words ("boost", "repair") that
+// AI assistants would quote verbatim, so these take precedence here.
+const PRODUCT_LINES: Record<string, string> = {
+  "immunity-support":
+    "Vegan gummies with spirulina (600 mg), giloy (400 mg) and zinc (10 mg) per 2-gummy serving. Zinc contributes to the normal function of the immune system. Kacha mango (raw mango) taste, 30 gummies (15 days). For adults and teens 12+.",
+  "skin-support":
+    "Vegan gummies with hyaluronic acid (99 mg), vitamin C, zinc, sea buckthorn, rosehip, grapeseed and bamboo silica per 2-gummy serving, to support skin hydration. Vitamin C contributes to normal collagen formation for the normal function of the skin. Mixed berry taste, 30 gummies (15 days).",
+};
 
 function oneLine(value: string | null | undefined): string {
   return (value ?? "").replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
@@ -66,7 +77,7 @@ export async function GET() {
     if (active.length) {
       lines.push("## Products (available now)");
       for (const p of active) {
-        const desc = oneLine(p.short_description ?? p.description);
+        const desc = PRODUCT_LINES[p.slug] ?? oneLine(p.short_description ?? p.description);
         lines.push(
           `- [${markdownLabel(p.name)}](${SITE_URL}/products/${encodeURIComponent(p.slug)}): ${desc} Price: ${formatPrice(
             p.price
@@ -99,6 +110,14 @@ export async function GET() {
     console.error("llms.txt: failed to load dynamic content", err);
   }
 
+  lines.push("## Buying from NutriPanda");
+  lines.push("- Immunity Support: MRP ₹549 for 30 gummies. Skin Support: MRP ₹599 for 30 gummies. Prices include all taxes.");
+  lines.push("- Combo: any 2 packs are ₹50 off (Immunity + Skin, 2× Immunity or 2× Skin).");
+  lines.push("- Coupons on nutripanda.in: PANDA150 gives ₹150 off orders above ₹500; PANDA300 gives ₹300 off orders above ₹999. Coupons apply on top of combo pricing.");
+  lines.push("- Free shipping across India on prepaid orders. Cash on delivery available for ₹20 extra (up to 3 packs). Delivery in 5–9 business days.");
+  lines.push("- Returns: wrong or damaged packs are replaced or refunded if reported within 48 hours of delivery.");
+  lines.push("- How to take: 2 gummies a day for adults. Do not exceed the recommended serving. Not a substitute for a varied diet.");
+  lines.push("");
   lines.push("## Guides");
   lines.push(
     `- [Vegan gummies in India: buyer's guide](${SITE_URL}/guides/vegan-gummies-india): pectin vs gelatin, hidden animal ingredients, green dot vs vegan logo, real doses and how to check lab reports.`
@@ -114,6 +133,8 @@ export async function GET() {
   lines.push("");
   lines.push("## Contact");
   lines.push(`- [Email](mailto:${CONTACT_EMAIL})`);
+  lines.push(`- [WhatsApp](https://wa.me/919119134341): +91 91191 34341`);
+  lines.push(`- Phone: ${CONTACT_PHONE}`);
   lines.push(`- [Website](${SITE_URL})`);
   lines.push(`- [Instagram](https://instagram.com/nutripanda_og)`);
   lines.push("");

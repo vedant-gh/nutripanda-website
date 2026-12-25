@@ -183,8 +183,8 @@ function RelatedProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-5">
         <h3 className="text-[19px] font-extrabold uppercase leading-tight">{product.name}</h3>
-        {product.short_description && (
-          <p className="line-clamp-2 text-[14px] leading-relaxed text-[#3d3d3d]">{product.short_description}</p>
+        {(productExtras(product).line ?? product.short_description) && (
+          <p className="line-clamp-2 text-[14px] leading-relaxed text-[#3d3d3d]">{productExtras(product).line ?? product.short_description}</p>
         )}
         <div className="mt-auto flex items-baseline gap-2 pt-2">
           <span className="np-num text-[22px]">{formatPrice(product.price).replace(/\.00$/, '')}</span>
@@ -219,7 +219,7 @@ function ProductJsonLd({
     '@id': `${productUrl}#product`,
     url: productUrl,
     name: product.name,
-    description: product.short_description ?? product.description ?? '',
+    description: SEO_OVERRIDES[product.slug]?.description ?? product.short_description ?? product.description ?? '',
     image: productImages.length > 0 ? productImages : undefined,
     sku: product.slug,
     category: product.category ?? 'Wellness Supplements',
