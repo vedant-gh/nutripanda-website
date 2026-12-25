@@ -10,6 +10,9 @@ import TrackProductView from '@/components/product-detail/TrackProductView'
 import ProductStory, { ProductPainPoints } from '@/components/product-detail/ProductStory'
 import ProductReviews from '@/components/product-detail/ProductReviews'
 import { getProductContent } from '@/lib/product-content'
+import { ProductHowToUse, ProductLabNumbers } from '@/components/product-detail/ProductMore'
+import ComboCards from '@/components/shop/ComboCards'
+import { productExtras } from '@/components/home/product-extras'
 import {
   getProductBySlug,
   getAllProducts,
@@ -322,6 +325,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
       {/* Hero: image + info + add to cart */}
       <ProductHero product={{ ...product, images: getProductGallery(product) }} reviewSummary={reviewSummary} />
 
+      <ProductHowToUse kind={productExtras(product).kind} />
+
       {/* Pain points + who it's for */}
       {content && <ProductPainPoints content={content} />}
 
@@ -344,6 +349,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
       )}
 
       {/* Why, how to take, who it's for, quality proof, FAQs */}
+      {content && <ProductLabNumbers content={content} />}
+
       {content && <ProductStory productName={product.name} content={content} />}
 
       {/* Customer reviews */}
@@ -354,6 +361,15 @@ export default async function ProductDetailPage({ params }: PageProps) {
         summary={reviewSummary}
       />
 
+
+      {/* Save with a combo */}
+      {!product.is_coming_soon && (
+        <div className="border-t-[1.5px] border-[#121212] px-4 pb-16 sm:px-6 sm:pb-20">
+          <div className="mx-auto max-w-[1280px]">
+            <ComboCards products={[product, ...relatedProducts]} />
+          </div>
+        </div>
+      )}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
