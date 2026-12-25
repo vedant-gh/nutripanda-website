@@ -190,7 +190,7 @@ export default function ProductStory({
       </section>
 
       {/* FAQs */}
-      <section className="px-4 py-16 sm:px-6 sm:py-20">
+      <section id="faqs" className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-[860px]">
           <h2 className="np-display mb-8 text-[38px] sm:text-[56px]">
             Got <em>questions?</em>
