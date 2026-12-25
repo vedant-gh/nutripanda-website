@@ -16,9 +16,8 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/skin/09-lab-tested.webp', // 5. Proof
     '/assets/products/skin/07-vs-others.webp',
     '/assets/products/skin/08-nutrition.webp',
-    '/assets/products/skin/02-in-hand.webp', // 6. Real pack: back
-    '/assets/products/skin/10-mrp-label.webp', // MRP label
-    '/assets/products/skin/01-pack.webp', // top view
+    '/assets/products/skin/11-all-sides.webp', // 6. Real pack: every side in one image
+    '/assets/products/skin/10-mrp-label.webp', // MRP label, readable size
   ],
   // Same story order as Skin.
   immunity: [
@@ -29,9 +28,8 @@ const GALLERIES: Record<string, string[]> = {
     '/assets/products/immunity/07-lab-tested.webp', // 5. Proof
     '/assets/products/immunity/05-vs-others.webp',
     '/assets/products/immunity/06-nutrition.webp',
-    '/assets/products/immunity/07-back-of-pack.webp', // 6. Real pack: back
-    '/assets/products/immunity/08-nutrition-label.webp', // MRP label
-    '/assets/products/immunity/01-top.webp', // top view
+    '/assets/products/immunity/11-all-sides.webp', // 6. Real pack: every side in one image
+    '/assets/products/immunity/08-nutrition-label.webp', // MRP label, readable size
   ],
 }
 
