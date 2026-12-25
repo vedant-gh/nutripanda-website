@@ -20,6 +20,9 @@ const PRIMARY =
 const SECONDARY =
   'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-white px-6 py-3 text-sm font-extrabold uppercase tracking-[0.06em] text-[#121212] transition-colors hover:bg-[#121212] hover:text-[#c8f25a] disabled:opacity-50'
 
+// Shown once the WhatsApp login template is approved in GetGabs/Meta.
+const WHATSAPP_LOGIN = process.env.NEXT_PUBLIC_WHATSAPP_LOGIN === '1'
+
 function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="#121212">
@@ -181,7 +184,7 @@ export default function LoginForm() {
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          if (byPhone) sendOtp()
+          if (byPhone && WHATSAPP_LOGIN) sendOtp()
           else sendLink()
         }}
         className="mt-6 space-y-3"
@@ -197,7 +200,7 @@ export default function LoginForm() {
           autoComplete="username"
           className={INPUT}
         />
-        {byPhone ? (
+        {byPhone && WHATSAPP_LOGIN ? (
           <>
             <button type="submit" disabled={loading !== ''} className={PRIMARY}>
               <WhatsAppIcon />
