@@ -4,7 +4,8 @@ import { createMagicToken } from '@/lib/customer-auth'
 import { escapeHtml } from '@/lib/notifications/html'
 import { getClientIp } from '@/lib/orders/checkout-validation'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { validateEmail, validatePhone } from '@/lib/utils/validators'
+import { validateEmail } from '@/lib/utils/validators'
+import { emailForPhone, normalizeIndianMobile } from '@/lib/customer-otp'
 
 const MAX_REQUEST_BYTES = 2 * 1024
 const RATE_LIMIT_WINDOW_SECONDS = 15 * 60
@@ -82,35 +83,6 @@ async function readIdentifier(request: Request): Promise<Identifier | null> {
 }
 
 type Identifier = { kind: 'email' | 'phone'; value: string }
-
-/** 10-digit Indian mobile from inputs like "+91 98765 43210", "098765-43210". */
-function normalizeIndianMobile(input: string): string | null {
-  if (input.length > 20) return null
-  let digits = input.replace(/\D/g, '')
-  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2)
-  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1)
-  return validatePhone(digits) ? digits : null
-}
-
-/**
- * Phone sign-in never signs anyone in by phone alone: it looks up the email on
- * the most recent order placed with that mobile number and sends the usual
- * sign-in link to that email. Nothing about the match is revealed.
- */
-async function emailForPhone(phone: string): Promise<string | null> {
-  const { data, error } = await getSupabaseAdmin()
-    .from('orders')
-    .select('customer_email, customer_phone, created_at')
-    .ilike('customer_phone', `%${phone}`)
-    .order('created_at', { ascending: false })
-    .limit(5)
-  if (error || !data) return null
-  const match = data.find(
-    (row) => typeof row.customer_phone === 'string' && row.customer_phone.replace(/\D/g, '').endsWith(phone)
-  )
-  const email = typeof match?.customer_email === 'string' ? match.customer_email.trim().toLowerCase() : ''
-  return email && validateEmail(email) ? email : null
-}
 
 function getSiteOrigin(request: Request): string {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL
