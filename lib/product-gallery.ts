@@ -6,34 +6,32 @@ import type { Product } from '@/types/supabase'
  * Falls back to the images stored in Supabase for products without one.
  */
 const GALLERIES: Record<string, string[]> = {
+  // Order: product, problem, solution, how it works, proof, then real pack shots.
   skin: [
-    '/assets/products/skin/00-hero.webp',
-    '/assets/products/skin/03-benefits.webp',
-    '/assets/products/skin/04-key-actives.webp',
-    '/assets/products/skin/09-lab-tested.webp',
-    '/assets/products/skin/05-why.webp',
+    '/assets/products/skin/00-hero.webp', // 1. Product
+    '/assets/products/skin/05-why.webp', // 2. Problem
+    '/assets/products/skin/03-benefits.webp', // 3. Solution
+    '/assets/products/skin/04-key-actives.webp', // 4. How: key actives
     '/assets/products/skin/06-six-actives.webp',
+    '/assets/products/skin/09-lab-tested.webp', // 5. Proof
     '/assets/products/skin/07-vs-others.webp',
     '/assets/products/skin/08-nutrition.webp',
-    // Real pack photos last
-    '/assets/products/skin/01-pack.webp',
-    '/assets/products/skin/02-in-hand.webp',
-    '/assets/products/skin/10-mrp-label.webp',
+    '/assets/products/skin/02-in-hand.webp', // 6. Real pack: back
+    '/assets/products/skin/10-mrp-label.webp', // MRP label
+    '/assets/products/skin/01-pack.webp', // top view
   ],
-  // Draft: built from the Immunity listing images. The live pack shot from
-  // Supabase is shown first (see getProductGallery).
+  // Same story order as Skin.
   immunity: [
-    '/assets/products/immunity/00-hero.webp',
-    '/assets/products/immunity/02-key-actives.webp',
-    '/assets/products/immunity/07-lab-tested.webp',
-    '/assets/products/immunity/03-benefits.webp',
-    '/assets/products/immunity/04-why.webp',
+    '/assets/products/immunity/00-hero.webp', // 1. Product
+    '/assets/products/immunity/04-why.webp', // 2. Problem
+    '/assets/products/immunity/03-benefits.webp', // 3. Solution
+    '/assets/products/immunity/02-key-actives.webp', // 4. How: key actives
+    '/assets/products/immunity/07-lab-tested.webp', // 5. Proof
     '/assets/products/immunity/05-vs-others.webp',
     '/assets/products/immunity/06-nutrition.webp',
-    // Real pack photos last
-    '/assets/products/immunity/01-top.webp',
-    '/assets/products/immunity/07-back-of-pack.webp',
-    '/assets/products/immunity/08-nutrition-label.webp',
+    '/assets/products/immunity/07-back-of-pack.webp', // 6. Real pack: back
+    '/assets/products/immunity/08-nutrition-label.webp', // MRP label
+    '/assets/products/immunity/01-top.webp', // top view
   ],
 }
 
