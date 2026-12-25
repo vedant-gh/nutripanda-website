@@ -2,7 +2,15 @@
 
 import { useState } from 'react'
 import toast from 'react-hot-toast'
-import { validateEmail } from '@/lib/utils/validators'
+import { validateEmail, validatePhone } from '@/lib/utils/validators'
+
+// Same rule as the server: +91 / leading 0 allowed, 10-digit Indian mobile.
+function isMobile(input: string): boolean {
+  let d = input.replace(/\D/g, '')
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2)
+  if (d.length === 11 && d.startsWith('0')) d = d.slice(1)
+  return validatePhone(d)
+}
 
 export default function LoginForm() {
   const [email, setEmail] = useState('')
@@ -12,8 +20,9 @@ export default function LoginForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const value = email.trim()
-    if (!validateEmail(value)) {
-      toast.error('Please enter a valid email')
+    const byPhone = !value.includes('@')
+    if (byPhone ? !isMobile(value) : !validateEmail(value)) {
+      toast.error(byPhone ? 'Please enter a valid 10-digit mobile number' : 'Please enter a valid email')
       return
     }
     setLoading(true)
@@ -52,14 +61,21 @@ export default function LoginForm() {
         </div>
         <h1 className="np-display text-[44px] sm:text-[60px] lg:text-[72px]">Check your email</h1>
         <p className="mt-2 text-sm text-[#555]">
-          We sent a sign-in link to{' '}
-          <span className="font-medium text-[#2b2b2b]">{email.trim()}</span>. It expires in 15 minutes.
+          {email.includes('@') ? (
+            <>
+              We sent a sign-in link to{' '}
+              <span className="font-medium text-[#2b2b2b]">{email.trim()}</span>.
+            </>
+          ) : (
+            <>If we found orders for {email.trim()}, we sent a sign-in link to the email you used at checkout.</>
+          )}{' '}
+          It expires in 15 minutes.
         </p>
         <button
           onClick={() => setSent(false)}
           className="mt-5 text-sm font-medium text-[#555] transition-colors hover:text-[#121212]"
         >
-          Use a different email
+          Try a different email or number
         </button>
       </div>
     )
@@ -71,16 +87,19 @@ export default function LoginForm() {
         Track your order
       </h1>
       <p className="mt-3 text-sm text-[#555] sm:text-base">
-        Enter the email you used at checkout. We&apos;ll send you a secure link to see where your order
-        is right now, plus all your past orders. No password needed.
+        Enter the email or mobile number you used at checkout. We&apos;ll email you a secure link to see
+        where your order is right now, plus all your past orders. No password needed.
       </p>
       <form onSubmit={handleSubmit} className="mt-6 space-y-3">
+        <label htmlFor="account-login" className="sr-only">Email or mobile number</label>
         <input
-          type="email"
+          id="account-login"
+          type="text"
+          inputMode="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          autoComplete="email"
+          placeholder="Email or mobile number"
+          autoComplete="username"
           className="w-full rounded-xl border border-[#121212]/40 bg-white px-4 py-3 text-sm text-[#121212] placeholder:text-[#666] focus:border-[#12BC00] focus:outline-none focus:ring-1 focus:ring-[#12BC00]"
         />
         <button
