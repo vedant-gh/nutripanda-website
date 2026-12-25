@@ -212,7 +212,7 @@ export default function Box3D({
       scene.add(contact)
 
       const target = new THREE.Vector3(0, compact ? -height * 0.04 : height * 0.02, 0)
-      const baseDist = height * (compact ? 2.75 : 3.0)
+      const baseDist = height * (compact ? 3.2 : 3.0)
       const controls = new OrbitControls(camera, renderer.domElement)
       controls.target.copy(target)
       controls.enableDamping = true
