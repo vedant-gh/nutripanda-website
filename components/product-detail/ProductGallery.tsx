@@ -200,7 +200,7 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
       )}
 
       {show3d && box3d && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#f4f8e6_45%,#e6f1cf_100%)]" role="dialog" aria-modal="true" aria-label={`${name} 3D view`}>
+        <div className="fixed inset-0 z-[60] flex flex-col" style={{ background: box3d.bg }} role="dialog" aria-modal="true" aria-label={`${name} 3D view`}>
           <div className="flex items-center justify-between px-4 py-3">
             <span className="text-[14px] font-semibold">Drag to turn · pinch to zoom</span>
             <button

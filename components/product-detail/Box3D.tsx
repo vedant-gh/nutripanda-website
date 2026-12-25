@@ -11,6 +11,8 @@ export type Box3DArt = {
   lid: string
   /** Quick-view buttons: label and panel index. */
   views: { label: string; panel: number }[]
+  /** Background of the full-screen viewer. */
+  bg: string
 }
 
 export const BOX_3D: Record<string, Box3DArt> = {
@@ -24,6 +26,19 @@ export const BOX_3D: Record<string, Box3DArt> = {
       { label: 'Pack of 30', panel: 4 },
       { label: 'Back', panel: 5 },
     ],
+    bg: 'radial-gradient(ellipse at 50% 40%, #ffffff 0%, #f4f8e6 45%, #e6f1cf 100%)',
+  },
+  immunity: {
+    panels: [1, 2, 3, 4, 5, 6].map((n) => `/assets/3d/immunity/p${n}.jpg`),
+    front: 2,
+    lid: '/assets/3d/immunity/lid.jpg',
+    views: [
+      { label: 'Front', panel: 2 },
+      { label: 'Label & MRP', panel: 0 },
+      { label: 'Pack of 30', panel: 4 },
+      { label: 'Back', panel: 5 },
+    ],
+    bg: 'radial-gradient(ellipse at 50% 40%, #ffffff 0%, #fdf1e6 45%, #fbdcc4 100%)',
   },
 }
 
