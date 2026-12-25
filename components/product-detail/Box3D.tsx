@@ -38,7 +38,19 @@ type Api = {
  * A 3D model of the hexagonal box, built from its flat print file.
  * Drag to turn, pinch or scroll to zoom, or use the buttons.
  */
-export default function Box3D({ art, className = '' }: { art: Box3DArt; className?: string }) {
+export default function Box3D({
+  art,
+  className = '',
+  compact = false,
+  onExpand,
+}: {
+  art: Box3DArt
+  className?: string
+  /** Inline in the photo gallery: no zoom (keeps page scrolling normal), small controls. */
+  compact?: boolean
+  onExpand?: () => void
+}) {
+  const [touched, setTouched] = useState(false)
   const mount = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
   const [ready, setReady] = useState(false)
@@ -199,8 +211,8 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
       contact.position.y = floorY + 0.0005
       scene.add(contact)
 
-      const target = new THREE.Vector3(0, height * 0.02, 0)
-      const baseDist = height * 3.0
+      const target = new THREE.Vector3(0, compact ? -height * 0.04 : height * 0.02, 0)
+      const baseDist = height * (compact ? 2.75 : 3.0)
       const controls = new OrbitControls(camera, renderer.domElement)
       controls.target.copy(target)
       controls.enableDamping = true
@@ -213,9 +225,11 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
       controls.maxPolarAngle = Math.PI * 0.58
       controls.autoRotate = true
       controls.autoRotateSpeed = 1.2
+      controls.enableZoom = !compact
       const stopSpin = () => {
         controls.autoRotate = false
         setSpin(false)
+        setTouched(true)
       }
       controls.addEventListener('start', stopSpin)
 
@@ -313,14 +327,14 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
       disposed = true
       cleanup()
     }
-  }, [art])
+  }, [art, compact])
 
   const btn =
     'flex min-h-[44px] items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-white px-4 text-[13px] font-bold hover:bg-[#c8f25a] disabled:opacity-40'
   const icon = 'flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-white hover:bg-[#c8f25a]'
 
   return (
-    <div className={`flex flex-col ${className}`}>
+    <div className={`relative flex flex-col ${className}`}>
       <div ref={mount} className="relative min-h-0 flex-1 cursor-grab active:cursor-grabbing">
         {!ready && !failed && (
           <div className="absolute inset-0 flex items-center justify-center text-[14px] text-[#555]">Loading 3D box…</div>
@@ -332,7 +346,36 @@ export default function Box3D({ art, className = '' }: { art: Box3DArt; classNam
         )}
       </div>
 
-      {ready && (
+      {ready && compact && (
+        <>
+          {!touched && (
+            <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center">
+              <span className="flex items-center gap-2 rounded-full bg-[#121212]/80 px-4 py-2 text-[13px] font-bold text-white">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12" /><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12" /><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12" /><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15" /></svg>
+                Drag to turn the box
+              </span>
+            </div>
+          )}
+          <div className="absolute inset-x-0 top-3 flex justify-center gap-2">
+            <button type="button" className={icon} aria-label="Turn left" onClick={() => api.current?.turn(-60)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+            </button>
+            <button type="button" className={icon} aria-label="Look at the top" onClick={() => api.current?.view('top')}>
+              <span className="text-[11px] font-extrabold">TOP</span>
+            </button>
+            {onExpand && (
+              <button type="button" className={`${icon} w-auto px-4 text-[12px] font-extrabold uppercase`} onClick={onExpand}>
+                Full screen
+              </button>
+            )}
+            <button type="button" className={icon} aria-label="Turn right" onClick={() => api.current?.turn(60)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+            </button>
+          </div>
+        </>
+      )}
+
+      {ready && !compact && (
         <div className="flex flex-col items-center gap-3 px-4 pb-4 pt-2">
           <div className="flex flex-wrap justify-center gap-2">
             {art.views.map((v) => (

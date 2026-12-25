@@ -31,7 +31,14 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null)
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [show3d, setShow3d] = useState(false)
-  const count = images.length
+  // Load the 3D box once someone is on or next to its slide (first photo counts, so it is ready).
+  const [seen3d, setSeen3d] = useState(true)
+  const SLIDE_3D = '__3d__'
+  // The 3D box sits right after the first photo, so it can be turned in place.
+  const slides = box3d && images.length ? [images[0], SLIDE_3D, ...images.slice(1)] : images
+  const count = slides.length
+  const toImage = (slide: number) => (box3d && slide > 1 ? slide - 1 : slide)
+  const toSlide = (img: number) => (box3d && img >= 1 ? img + 1 : img)
 
   const goTo = useCallback(
     (i: number, smooth = true) => {
@@ -41,8 +48,9 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
       setZoom(null)
       track.scrollTo({ left: next * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' })
       setIndex(next)
+      if (box3d && Math.abs(next - 1) <= 1) setSeen3d(true)
     },
-    [count],
+    [count, box3d],
   )
 
   // Keep the dots in step with a swipe.
@@ -50,6 +58,7 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
     const track = trackRef.current
     if (!track) return
     const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1))
+    if (box3d && Math.abs(i - 1) <= 1 && !seen3d) setSeen3d(true)
     if (i !== index) {
       setIndex(i)
       setZoom(null)
@@ -74,7 +83,7 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
   function onPhotoClick(e: MouseEvent<HTMLElement>, i: number) {
     const coarse = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
     if (coarse) {
-      setLightbox(i)
+      setLightbox(toImage(i))
       return
     }
     setZoom(zoom ? null : point(e))
@@ -94,7 +103,17 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
           aria-roledescription="carousel"
           aria-label={`${name} photos`}
         >
-          {images.map((src, i) => (
+          {slides.map((src, i) => src === SLIDE_3D && box3d ? (
+            <div
+              key="3d"
+              className="relative h-full w-full flex-none snap-center snap-always overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#f4f8e6_50%,#e6f1cf_100%)]"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${count}: 3D view of the box`}
+            >
+              {seen3d && <Box3D art={box3d} compact onExpand={() => setShow3d(true)} className="h-full w-full" />}
+            </div>
+          ) : (
             <div
               key={src + i}
               className={`relative h-full w-full flex-none snap-center snap-always overflow-hidden ${i === index && zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
@@ -107,7 +126,7 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
             >
               <Image
                 src={src}
-                alt={productImageAlt(name, src, i)}
+                alt={productImageAlt(name, src, toImage(i))}
                 fill
                 className={`${fit(src)} transition-transform duration-200 ease-out`}
                 style={
@@ -125,14 +144,14 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
 
         {badges && <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">{badges}</div>}
 
-        {box3d && (
+        {box3d && index !== 1 && (
           <button
             type="button"
-            onClick={() => setShow3d(true)}
+            onClick={() => goTo(1)}
             className="absolute right-3 top-3 flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] px-4 text-[13px] font-extrabold uppercase tracking-[0.08em] hover:bg-[#c8f25a]"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>
-            View in 3D
+            Turn in 3D
           </button>
         )}
 
@@ -140,12 +159,12 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
         {count > 1 && (
           <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
             <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-[#fff8e7]/85 px-2.5 py-1.5 backdrop-blur-sm">
-              {images.map((_, i) => (
+              {slides.map((sl, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => goTo(i)}
-                  aria-label={`Show photo ${i + 1}`}
+                  aria-label={sl === SLIDE_3D ? 'Show 3D view' : `Show photo ${i + 1}`}
                   aria-current={i === index}
                   className="flex h-4 items-center"
                 >
@@ -179,17 +198,29 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
         )}
       </div>
 
-      <p className="mt-2 text-center text-[12px] text-[#555] sm:hidden">Swipe for more · tap to zoom</p>
+      <p className="mt-2 text-center text-[12px] text-[#555] sm:hidden">{index === 1 && box3d ? 'Drag the box to turn it · use the dots to change photo' : 'Swipe for more · tap to zoom'}</p>
 
       {/* Thumbnails on bigger screens */}
       {count > 1 && (
         <div className="mt-3 hidden gap-2 overflow-x-auto pb-1 sm:flex">
-          {images.map((src, i) => (
+          {slides.map((src, i) => src === SLIDE_3D ? (
+            <button
+              key="3d"
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label="Show 3D view of the box"
+              aria-current={i === index}
+              className={`flex h-[72px] w-[72px] flex-shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border-2 bg-[#eef6dc] text-[12px] font-extrabold ${i === index ? 'border-[#121212]' : 'border-transparent opacity-80 hover:opacity-100'}`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>
+              3D
+            </button>
+          ) : (
             <button
               key={src + i}
               type="button"
               onClick={() => goTo(i)}
-              aria-label={`Show ${productImageAlt(name, src, i)}`}
+              aria-label={`Show ${productImageAlt(name, src, toImage(i))}`}
               aria-current={i === index}
               className={`relative h-[72px] w-[72px] flex-shrink-0 overflow-hidden rounded-md border-2 ${i === index ? 'border-[#121212]' : 'border-transparent opacity-80 hover:opacity-100'}`}
             >
@@ -217,7 +248,7 @@ export default function ProductGallery({ name, images, badges, box3d }: Props) {
       )}
 
       {lightbox !== null && (
-        <Lightbox name={name} images={images} start={lightbox} onClose={(i) => { setLightbox(null); goTo(i, false) }} />
+        <Lightbox name={name} images={images} start={lightbox} onClose={(i) => { setLightbox(null); goTo(toSlide(i), false) }} />
       )}
     </div>
   )
