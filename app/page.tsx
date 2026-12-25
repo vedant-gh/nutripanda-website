@@ -23,9 +23,9 @@ import { FAQS } from "@/lib/faq-data";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "NutriPanda | Vegan Pectin Gummies Made in India",
+  title: "NutriPanda: Vegan Skin & Immunity Gummies, Made in India",
   description:
-    "Vegan, gelatin-free daily wellness gummies made in India with no added sugar. Shop Immunity Support and Skin Support gummies.",
+    "Vegan, gelatin-free skin and immunity gummies made in India with no added sugar. Lab tested, from ₹549. Free shipping on prepaid orders.",
   path: "/",
 });
 

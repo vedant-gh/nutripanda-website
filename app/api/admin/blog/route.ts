@@ -1,5 +1,6 @@
 import { revalidatePublicPages } from '@/lib/cache/revalidate-public'
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
+import { blogPaths, pingIndexNow } from '@/lib/indexnow'
 import { requireDashboardRole } from '@/lib/utils/admin-auth'
 import { handleCors, withCors } from '@/lib/utils/api-helpers'
 import {
@@ -70,6 +71,9 @@ export async function POST(request: Request) {
   try {
     const post = await createBlogPost(parsed.data)
     revalidatePublicPages()
+    if (post?.status === 'published') {
+      after(() => pingIndexNow(blogPaths(post.slug)))
+    }
     return blogResponse(request, { post }, { status: 201 })
   } catch (error) {
     console.error('Admin create blog post error:', error)

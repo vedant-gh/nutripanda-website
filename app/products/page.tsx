@@ -7,9 +7,9 @@ import { getAllProducts, getComingSoonProducts } from '@/lib/supabase/queries'
 import { absoluteUrl, buildPageMetadata, SITE_URL } from '@/lib/seo'
 
 export const metadata = buildPageMetadata({
-  title: 'Shop Daily Wellness Gummies | NutriPanda',
+  title: 'Shop Vegan Skin & Immunity Gummies | NutriPanda',
   description:
-    "Browse NutriPanda's vegan daily wellness gummies for immunity, skin, and everyday nutrition. Made in India with no added sugar or gelatin.",
+    "Shop NutriPanda's vegan skin and immunity gummies. Any 2 packs ₹50 off, free prepaid shipping. Made in India, lab tested, no added sugar or gelatin.",
   path: '/products',
 })
 

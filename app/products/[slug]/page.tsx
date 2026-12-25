@@ -39,6 +39,24 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+// Search snippets for the live SKUs. Search Console showed these pages appearing
+// hundreds of times for "skin gummies" / "immunity gummies" with almost no clicks,
+// so the titles lead with the searched phrase and the descriptions carry price,
+// taste and shipping. Kept here (not in Supabase) because the rows are shared.
+// Titles stay within ~60 characters and descriptions within ~155.
+const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  'skin-support': {
+    title: 'Vegan Skin Gummies: Hyaluronic Acid + Vitamin C | NutriPanda',
+    description:
+      'Vegan skin gummies with Hyaluronic Acid, Vitamin C & Zinc to support skin hydration. Mixed berry, 30 gummies for ₹599. Lab tested, free prepaid shipping.',
+  },
+  'immunity-support': {
+    title: 'Vegan Immunity Gummies: Spirulina, Giloy & Zinc | NutriPanda',
+    description:
+      'Vegan immunity gummies with Spirulina, Giloy & Zinc to support your immune system. Kacha mango taste, 30 gummies for ₹549. Lab tested, free prepaid shipping.',
+  },
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const product = await getProductBySlug(slug)
@@ -49,8 +67,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const title = product.seo_title ?? `${product.name} | NutriPanda`
+  const override = SEO_OVERRIDES[product.slug]
+  const title = override?.title ?? product.seo_title ?? `${product.name} | NutriPanda`
   const description =
+    override?.description ??
     product.seo_description ??
     product.short_description ??
     product.description ??
@@ -219,7 +239,30 @@ function ProductJsonLd({
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
       seller: { '@id': `${SITE_URL}/#organization` },
+      // Matches /shipping and /returns: free prepaid delivery across India in
+      // 5–9 business days; returns only for wrong or damaged items reported
+      // within 48 hours of delivery.
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'INR' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 4, maxValue: 7, unitCode: 'DAY' },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 2,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
+        merchantReturnLink: absoluteUrl('/returns'),
+      },
     },
+    countryOfOrigin: { '@type': 'Country', name: 'India' },
     // Only real, published customer reviews — never placeholder ratings.
     ...(summary && summary.count > 0
       ? {
