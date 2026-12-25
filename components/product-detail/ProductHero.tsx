@@ -10,6 +10,7 @@ import { COMBO_SAVING } from '@/lib/utils/combo'
 import { useCartStore } from '@/lib/cart/store'
 import { formatPrice } from '@/lib/utils/format'
 import ProductGallery from '@/components/product-detail/ProductGallery'
+import { BOX_3D } from '@/components/product-detail/Box3D'
 import type { Product, ReviewSummary } from '@/types/supabase'
 import { Stars } from '@/components/product-detail/ProductReviews'
 import toast from 'react-hot-toast'
@@ -98,6 +99,7 @@ export default function ProductHero({
         <ProductGallery
           name={product.name}
           images={hasImage ? images : []}
+          box3d={BOX_3D[extras.kind]}
           badges={
             <>
               {isComingSoon && (

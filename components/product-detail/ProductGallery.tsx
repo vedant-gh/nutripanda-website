@@ -2,13 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { productImageAlt } from '@/lib/utils/image-alt'
+import type { Box3DArt } from '@/components/product-detail/Box3D'
+
+const Box3D = dynamic(() => import('@/components/product-detail/Box3D'), { ssr: false })
 
 type Props = {
   name: string
   images: string[]
   /** Badges shown over the top-left corner of the photo. */
   badges?: React.ReactNode
+  /** Flat print art for the 3D box, when we have it. */
+  box3d?: Box3DArt
 }
 
 // Curated square gallery images fill the frame; other (portrait) shots are shown whole.
@@ -19,11 +25,12 @@ const fit = (src: string) => (src.startsWith('/assets/products/') ? 'object-cove
  * Phones: swipe left/right (native scroll snap), dots show where you are, tap opens full screen.
  * Desktop: arrows, thumbnails, click a photo to zoom in, click again to zoom out.
  */
-export default function ProductGallery({ name, images, badges }: Props) {
+export default function ProductGallery({ name, images, badges, box3d }: Props) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null)
   const [lightbox, setLightbox] = useState<number | null>(null)
+  const [show3d, setShow3d] = useState(false)
   const count = images.length
 
   const goTo = useCallback(
@@ -118,6 +125,17 @@ export default function ProductGallery({ name, images, badges }: Props) {
 
         {badges && <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">{badges}</div>}
 
+        {box3d && (
+          <button
+            type="button"
+            onClick={() => setShow3d(true)}
+            className="absolute right-3 top-3 flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-[#121212] bg-[#fff8e7] px-4 text-[13px] font-extrabold uppercase tracking-[0.08em] hover:bg-[#c8f25a]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12BC00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>
+            View in 3D
+          </button>
+        )}
+
         {/* Dots over the bottom edge of the photo, like most shopping apps */}
         {count > 1 && (
           <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
@@ -178,6 +196,24 @@ export default function ProductGallery({ name, images, badges }: Props) {
               <Image src={src} alt="" fill className={fit(src) === 'object-cover' ? 'object-cover' : 'object-contain p-1'} sizes="72px" />
             </button>
           ))}
+        </div>
+      )}
+
+      {show3d && box3d && (
+        <div className="fixed inset-0 z-[60] flex flex-col bg-[#fff8e7]" role="dialog" aria-modal="true" aria-label={`${name} 3D view`}>
+          <div className="flex items-center justify-between px-4 py-3">
+            <span className="text-[14px] font-semibold">Drag to turn the box</span>
+            <button
+              type="button"
+              onClick={() => setShow3d(false)}
+              aria-label="Close 3D view"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-white"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-5 w-5" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <Box3D art={box3d} className="mx-auto w-full max-w-[900px] flex-1" />
+          <p className="py-3 text-center text-[12px] text-[#555]">Built from the box&apos;s print file. Pinch or scroll to zoom.</p>
         </div>
       )}
 
