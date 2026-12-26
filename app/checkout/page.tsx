@@ -564,8 +564,8 @@ export default function CheckoutPage() {
               <>
                 <MagicCheckoutButton
                   items={items.map((item) => ({ productId: item.productId, quantity: item.quantity }))}
+                  subtotal={getSubtotal()}
                   couponCode={couponCode || undefined}
-                  ready={razorpayReady}
                 />
                 <p className="my-4 text-center text-xs font-semibold uppercase tracking-[0.08em] text-[#666]">
                   or fill in your details
