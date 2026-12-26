@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { comboCount, comboDiscount } from "@/lib/utils/combo";
@@ -10,10 +11,36 @@ import { X, Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { trackCartOpened, trackRemoveFromCart } from "@/lib/posthog/events";
 import { getActivePublicCoupons } from "@/lib/utils/coupons";
 import { formatRupees } from "@/components/home/product-extras";
+import { MAGIC_CHECKOUT_ENABLED, loadMagicScript, openMagicCheckout } from "@/lib/razorpay/magic-client";
 
 export default function CartDrawer() {
   const { items, isOpen, isHydrated, closeCart, removeItem, updateQuantity, getItemCount, getSubtotal } =
     useCartStore();
+  const router = useRouter();
+  const [opening, setOpening] = useState(false);
+
+  // Warm up Razorpay's checkout script as soon as the cart opens.
+  useEffect(() => {
+    if (isOpen && MAGIC_CHECKOUT_ENABLED) loadMagicScript().catch(() => {});
+  }, [isOpen]);
+
+  async function startCheckout() {
+    if (opening) return;
+    setOpening(true);
+    const opened = await openMagicCheckout({
+      items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
+      subtotal: getSubtotal(),
+      navigate: (path) => {
+        closeCart();
+        router.push(path);
+      },
+      onClose: () => setOpening(false),
+    });
+    if (!opened) {
+      closeCart();
+      router.push("/checkout");
+    }
+  }
 
   // Lock body scroll when drawer is open + track cart opened
   useEffect(() => {
@@ -191,13 +218,24 @@ export default function CartDrawer() {
                   <span className="np-num text-[24px]">{formatPrice(subtotal)}</span>
                 </span>
               </div>
-              <Link
-                href="/checkout"
-                onClick={closeCart}
-                className="flex min-h-[54px] w-full items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] hover:bg-[#b5e43f]"
-              >
-                Checkout
-              </Link>
+              {MAGIC_CHECKOUT_ENABLED ? (
+                <button
+                  type="button"
+                  onClick={() => void startCheckout()}
+                  disabled={opening}
+                  className="flex min-h-[54px] w-full items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] hover:bg-[#b5e43f] disabled:opacity-70"
+                >
+                  {opening ? "Opening checkout…" : `Checkout · ${formatPrice(subtotal)}`}
+                </button>
+              ) : (
+                <Link
+                  href="/checkout"
+                  onClick={closeCart}
+                  className="flex min-h-[54px] w-full items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] hover:bg-[#b5e43f]"
+                >
+                  Checkout
+                </Link>
+              )}
               <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[12px] font-semibold text-[#3d3d3d]">
                 <li>Arrives in 5–9 business days</li>
                 <li aria-hidden>·</li>
