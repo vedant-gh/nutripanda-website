@@ -1,3 +1,4 @@
+import { claimExitOffer } from '@/lib/orders/exit-offer'
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { getRazorpayInstance } from '@/lib/razorpay/utils'
@@ -209,7 +210,7 @@ export async function POST(request: Request) {
     }
 
     const { items, subtotal } = await loadCanonicalCart(supabase, checkout.items)
-    const coupon = await resolveOrderDiscount(supabase, checkout.couponCode, items, subtotal)
+    const coupon = await resolveOrderDiscount(supabase, checkout.couponCode, items, subtotal, idempotencyKey)
     const totalAmount = subtotal + SHIPPING_COST - coupon.discount
 
     if (!Number.isSafeInteger(totalAmount) || totalAmount <= 0 || totalAmount > MAX_ORDER_TOTAL) {
@@ -255,6 +256,7 @@ export async function POST(request: Request) {
       idempotency_key: idempotencyKey,
       request_fingerprint: requestFingerprint,
     })
+    await claimExitOffer(supabase, coupon.couponCode, idempotencyKey, order.id)
 
     // A concurrent retry/cancellation can win the idempotency-key conflict
     // after the provider order was created. Never hand an old, cancelled, or

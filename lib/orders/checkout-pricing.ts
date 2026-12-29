@@ -1,3 +1,4 @@
+import { EXIT_OFFER_AMOUNT, assertExitOfferUsable, bestPublicCouponDiscount, isExitOfferCode } from '@/lib/orders/exit-offer'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
   computeDbCouponDiscount,
@@ -36,9 +37,16 @@ export async function resolveOrderDiscount(
   supabase: SupabaseClient,
   couponCode: string | undefined,
   items: { quantity: number }[],
-  subtotal: number
+  subtotal: number,
+  exitOfferRef?: string
 ): Promise<{ discount: number; couponCode?: string; leadCouponCode?: string }> {
   const combo = Math.min(comboDiscount(items.reduce((n, i) => n + i.quantity, 0)), subtotal)
+  // Exit-intent code: combo + the best public coupon they qualify for + an extra ₹50.
+  if (isExitOfferCode(couponCode)) {
+    const code = await assertExitOfferUsable(supabase, couponCode, exitOfferRef)
+    const discount = combo + bestPublicCouponDiscount(subtotal - combo) + EXIT_OFFER_AMOUNT
+    return { discount: Math.min(discount, Math.max(0, subtotal - 100)), couponCode: code }
+  }
   const coupon = await resolveCheckoutDiscount(supabase, couponCode, subtotal - combo)
   if (coupon.leadCouponCode) {
     return resolveCheckoutDiscount(supabase, couponCode, subtotal)
