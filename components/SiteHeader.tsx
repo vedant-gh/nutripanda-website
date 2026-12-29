@@ -82,7 +82,13 @@ export default function HomeHeader() {
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="site-menu"
-              onClick={() => setOpen(true)}
+              onClick={(event) => {
+                // Origin-aware menu: remember where the MENU button is, so the drawer grows from it.
+                const r = event.currentTarget.getBoundingClientRect();
+                document.documentElement.style.setProperty("--np-menu-x", `${Math.round(r.left + r.width / 2)}px`);
+                document.documentElement.style.setProperty("--np-menu-y", `${Math.round(r.top + r.height / 2)}px`);
+                setOpen(true);
+              }}
               className="-ml-1 flex h-11 items-center gap-2 rounded-full px-2 text-[13px] font-semibold uppercase tracking-[0.05em] hover:opacity-70"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
@@ -133,7 +139,8 @@ export default function HomeHeader() {
         aria-modal="true"
         aria-label="Menu"
         inert={!open}
-        className={`fixed inset-y-0 left-0 z-[90] flex w-[88vw] max-w-[400px] flex-col border-r-[1.5px] border-[#121212] bg-[#fff8e7] transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
+        data-open={open ? "true" : "false"}
+        className="np-menu fixed inset-y-0 left-0 z-[90] flex w-[88vw] max-w-[400px] flex-col border-r-[1.5px] border-[#121212] bg-[#fff8e7]"
       >
         <div className="flex items-center justify-between border-b-[1.5px] border-[#121212] px-4 py-2.5">
           <Image src="/assets/logo-main.png" alt="NutriPanda" width={160} height={57} className="h-9 w-auto" />
@@ -146,12 +153,13 @@ export default function HomeHeader() {
 
         <div className="flex-1 overflow-y-auto px-4 pb-6 pt-5">
           <nav aria-label="Main" className="border-t-[1.5px] border-[#121212]">
-            {MAIN_LINKS.map((n) => (
+            {MAIN_LINKS.map((n, i) => (
               <Link
                 key={n.href}
                 href={n.href}
                 onClick={close}
-                className="flex min-h-[52px] items-center justify-between border-b border-[#121212]/15 text-[15px] font-bold uppercase tracking-[0.05em] hover:opacity-70"
+                style={{ animationDelay: `${60 + i * 35}ms` }}
+                className="np-menu-item flex min-h-[52px] items-center justify-between border-b border-[#121212]/15 text-[15px] font-bold uppercase tracking-[0.05em] hover:opacity-70"
               >
                 {n.label}
                 <span aria-hidden>→</span>

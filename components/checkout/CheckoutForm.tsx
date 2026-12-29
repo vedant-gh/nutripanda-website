@@ -158,14 +158,18 @@ export default function CheckoutForm({
       </div>
 
       {/* WhatsApp opt-in */}
-      <label className="flex items-center gap-2 cursor-pointer">
+      <label className="relative flex min-h-[44px] cursor-pointer items-center gap-3">
+        {/* Toggle squash: a real checkbox, drawn as a switch whose knob stretches while pressed. */}
         <input
           type="checkbox"
           name="whatsappOptIn"
           checked={form.whatsappOptIn}
           onChange={handleChange}
-          className="h-4 w-4 rounded border-[#121212]/40 text-brand-green accent-brand-green"
+          className="peer sr-only"
         />
+        <span aria-hidden className="np-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-[1.5px] border-[#121212] bg-white transition-colors peer-checked:bg-[#12BC00] peer-focus-visible:ring-2 peer-focus-visible:ring-[#121212] peer-focus-visible:ring-offset-2">
+          <span className="np-switch-knob absolute left-[2px] h-[18px] w-[18px] rounded-full bg-[#121212] " />
+        </span>
         <span className="text-sm text-[#3d3d3d]">Send order updates on WhatsApp</span>
       </label>
 

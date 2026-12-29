@@ -170,3 +170,57 @@ html {
   from { width: 8%; }
   to { width: 85%; }
 }
+
+/* ── Micro-interactions ─────────────────────────────────────────────── */
+
+/* Skeleton handoff: new page content rises in as the skeleton leaves. */
+@keyframes np-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+/* "backwards" so no transform lingers after the animation (fixed bars inside pages keep working). */
+.np-enter { animation: np-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+/* Button to progress: the fill sweeps across, then a tick pops in. */
+@keyframes np-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.np-fill { transform-origin: left; animation: np-fill 520ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes np-pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+.np-pop { animation: np-pop 260ms ease-out both; }
+
+/* Hold to confirm: a ring fills while the button is held. */
+@keyframes np-hold { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.np-hold-ring { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.np-holding .np-hold-ring { animation: np-hold var(--np-hold-ms, 650ms) linear forwards; }
+
+/* Liquid fill (review stars): liquid rises with a moving wave. */
+@keyframes np-rise { from { transform: translateY(24px); } to { transform: translateY(0); } }
+@keyframes np-wave { from { transform: translateX(0); } to { transform: translateX(-24px); } }
+.np-liquid-rise { animation: np-rise 520ms cubic-bezier(0.3, 0.9, 0.3, 1) both; }
+.np-liquid-wave { animation: np-wave 900ms linear infinite; }
+
+/* Toggle squash: the knob stretches while pressed, then slides. */
+.np-switch-knob { transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1), width 160ms ease; }
+.peer:active ~ .np-switch .np-switch-knob { width: 26px; }
+.peer:checked ~ .np-switch .np-switch-knob { transform: translateX(20px); background: #fff; }
+.peer:checked:active ~ .np-switch .np-switch-knob { transform: translateX(13px); }
+
+/* Origin-aware menu: the drawer grows out of the MENU button's corner. */
+.np-menu { transform-origin: var(--np-menu-x, 32px) var(--np-menu-y, 60px); transition: transform 360ms cubic-bezier(0.2, 0.9, 0.2, 1), opacity 240ms ease, clip-path 420ms cubic-bezier(0.2, 0.9, 0.2, 1); }
+.np-menu[data-open="false"] { clip-path: circle(0px at var(--np-menu-x, 32px) var(--np-menu-y, 60px)); opacity: 0.6; transform: scale(0.97); }
+.np-menu[data-open="true"] { clip-path: circle(150% at var(--np-menu-x, 32px) var(--np-menu-y, 60px)); opacity: 1; transform: none; }
+.np-menu[data-open="true"] .np-menu-item { animation: np-enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Velocity tilt: cards lean with scroll speed (set by useVelocityTilt). */
+.np-tilt { transform: skewY(var(--np-tilt, 0deg)); transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+
+/* Magnetic buttons ease back when the pointer leaves. */
+.np-magnetic { transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .np-enter, .np-fill, .np-pop, .np-liquid-rise, .np-liquid-wave,
+  .np-menu[data-open="true"] .np-menu-item { animation: none; }
+  .np-holding .np-hold-ring { animation-duration: 1ms; }
+  .np-menu, .np-switch-knob, .np-magnetic, .np-tilt { transition: none; }
+  .np-tilt { transform: none; }
+  .np-menu[data-open="false"] { clip-path: none; transform: none; visibility: hidden; }
+}
