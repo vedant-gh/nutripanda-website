@@ -12,12 +12,15 @@ import { trackCartOpened, trackRemoveFromCart } from "@/lib/posthog/events";
 import { getActivePublicCoupons } from "@/lib/utils/coupons";
 import { formatRupees } from "@/components/home/product-extras";
 import { MAGIC_CHECKOUT_ENABLED, loadMagicScript, openMagicCheckout } from "@/lib/razorpay/magic-client";
+import { useHoldToConfirm, useMagnetic } from "@/lib/motion/hooks";
+import toast from "react-hot-toast";
 
 export default function CartDrawer() {
   const { items, isOpen, isHydrated, closeCart, removeItem, updateQuantity, getItemCount, getSubtotal } =
     useCartStore();
   const router = useRouter();
   const [opening, setOpening] = useState(false);
+  const checkoutMagnet = useMagnetic<HTMLButtonElement>();
 
   // Warm up Razorpay's checkout script as soon as the cart opens.
   useEffect(() => {
@@ -159,17 +162,13 @@ export default function CartDrawer() {
                         >
                           {item.name}
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => {
+                        <HoldToRemove
+                          label={`Remove ${item.name}`}
+                          onRemove={() => {
                             removeItem(item.productId);
                             trackRemoveFromCart({ product_id: item.productId, product_name: item.name });
                           }}
-                          className="-mr-1 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#555] hover:bg-[#121212]/5 hover:text-[#b91c1c]"
-                          aria-label={`Remove ${item.name}`}
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                        />
                       </div>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center rounded-full border-[1.5px] border-[#121212]">
@@ -220,6 +219,7 @@ export default function CartDrawer() {
               </div>
               {MAGIC_CHECKOUT_ENABLED ? (
                 <button
+                  ref={checkoutMagnet}
                   type="button"
                   onClick={() => void startCheckout()}
                   disabled={opening}
@@ -250,5 +250,24 @@ export default function CartDrawer() {
         )}
       </div>
     </>
+  );
+}
+
+/** Hold to confirm: press and hold the bin to remove an item, so a stray tap never empties the cart. */
+function HoldToRemove({ label, onRemove }: { label: string; onRemove: () => void }) {
+  const hold = useHoldToConfirm(onRemove, () => toast("Press and hold to remove", { id: "hold-remove", duration: 1800 }));
+  return (
+    <button
+      type="button"
+      {...hold}
+      className="relative -mr-1 -mt-1 flex h-11 w-11 shrink-0 touch-none select-none items-center justify-center rounded-full text-[#555] hover:bg-[#121212]/5 hover:text-[#b91c1c]"
+      aria-label={`${label} (press and hold)`}
+      title="Press and hold to remove"
+    >
+      <svg viewBox="0 0 36 36" className="pointer-events-none absolute inset-0.5 -rotate-90" aria-hidden>
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#b91c1c" strokeWidth="2.2" pathLength={100} className="np-hold-ring" />
+      </svg>
+      <Trash2 size={16} />
+    </button>
   );
 }

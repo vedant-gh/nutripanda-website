@@ -155,15 +155,7 @@ export default function ProductReviews({
                     aria-pressed={rating === i}
                     className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-white"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className={`h-8 w-8 ${i <= rating ? 'fill-[#121212] text-[#121212]' : 'fill-transparent text-[#121212]/40'}`}
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      aria-hidden
-                    >
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
+                    <LiquidStar filled={i <= rating} delayMs={(i - 1) * 60} />
                   </button>
                 ))}
               </div>
@@ -293,5 +285,33 @@ export default function ProductReviews({
         )}
       </div>
     </section>
+  )
+}
+
+const STAR_PATH = 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'
+
+/** Liquid fill: a picked star fills up with a moving wave, like the reel's "liquid heart". */
+function LiquidStar({ filled, delayMs }: { filled: boolean; delayMs: number }) {
+  const id = `np-star-${delayMs}`
+  return (
+    <svg viewBox="0 0 24 24" className="h-8 w-8 overflow-visible" aria-hidden>
+      <defs>
+        <clipPath id={id}>
+          <path d={STAR_PATH} />
+        </clipPath>
+      </defs>
+      {filled && (
+        <g clipPath={`url(#${id})`}>
+          <g className="np-liquid-rise" style={{ animationDelay: `${delayMs}ms` }}>
+            <path
+              className="np-liquid-wave"
+              d="M0 3 Q 6 0 12 3 T 24 3 T 36 3 T 48 3 V 26 H 0 Z"
+              fill="#121212"
+            />
+          </g>
+        </g>
+      )}
+      <path d={STAR_PATH} fill="none" stroke="#121212" strokeOpacity={filled ? 1 : 0.4} strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
   )
 }

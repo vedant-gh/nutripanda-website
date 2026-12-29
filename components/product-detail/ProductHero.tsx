@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
+import { useMagnetic } from '@/lib/motion/hooks'
+import { useProgressAction } from '@/lib/motion/useProgressAction'
 import Link from 'next/link'
 import { whatsappLink } from '@/lib/contact'
 import { productExtras, formatRupees } from '@/components/home/product-extras'
@@ -77,6 +80,9 @@ export default function ProductHero({
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  const addMagnet = useMagnetic<HTMLButtonElement>()
+  const addProgress = useProgressAction()
 
   function handleAddToCart(qty: number = packs) {
     if (outOfStock) return
@@ -215,7 +221,13 @@ export default function ProductHero({
           ) : (
             <div ref={buyRef} className="mt-7 border-t-[1.5px] border-[#121212] pt-6">
               <p className="text-[13px] font-bold uppercase tracking-[0.06em]">Choose your pack</p>
-              <div className="mt-2 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Pack size">
+              <div className="relative mt-2 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Pack size">
+                {/* Tab pill glide: one highlight slides between the pack options. */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-0 z-[1] rounded-lg bg-[#c8f25a]/35 mix-blend-multiply ring-2 ring-[#121212] transition-transform duration-300 ease-[cubic-bezier(0.3,1.3,0.5,1)] motion-reduce:transition-none"
+                  style={{ width: 'calc((100% - 12px) / 2)', transform: packs === 2 ? 'translateX(calc(100% + 12px))' : 'none' }}
+                />
                 {([1, 2] as const).filter((n) => n <= Math.max(product.inventory_count, 1)).map((n) => {
                   const total = product.price * n - (n === 2 ? COMBO_SAVING : 0)
                   const perGummy = gummiesPerPack ? total / (gummiesPerPack * n) : null
@@ -228,7 +240,7 @@ export default function ProductHero({
                       aria-checked={active}
                       onClick={() => setPacks(n)}
                       disabled={outOfStock}
-                      className={`relative flex min-h-[96px] flex-col items-start rounded-lg border-[1.5px] p-3 text-left transition-colors ${active ? 'border-[#121212] bg-[#c8f25a]/40 ring-2 ring-[#121212]' : 'border-[#121212]/40 bg-white hover:border-[#121212]'}`}
+                      className={`relative flex min-h-[96px] flex-col items-start rounded-lg border-[1.5px] p-3 text-left transition-colors ${active ? 'border-[#121212] bg-white' : 'border-[#121212]/40 bg-white hover:border-[#121212]'}`}
                     >
                       {n === 2 && (
                         <span className="absolute -top-2.5 right-2 rounded-full bg-[#121212] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#c8f25a]">Save ₹{COMBO_SAVING / 100}</span>
@@ -245,12 +257,24 @@ export default function ProductHero({
                 })}
               </div>
               <button
+                ref={addMagnet}
                 type="button"
-                onClick={() => handleAddToCart()}
+                onClick={() => addProgress.run(() => handleAddToCart())}
                 disabled={outOfStock}
-                className="mt-4 min-h-[54px] w-full rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-6 text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] transition-colors hover:bg-[#b5e43f] disabled:cursor-not-allowed disabled:opacity-40"
+                aria-live="polite"
+                className="relative mt-4 min-h-[54px] w-full overflow-hidden rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-6 text-[15px] font-extrabold uppercase tracking-[0.1em] text-[#121212] transition-colors hover:bg-[#b5e43f] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {outOfStock ? 'Out of stock' : `Add to cart · ${formatRupees(product.price * packs - (packs === 2 ? COMBO_SAVING : 0))}`}
+                {/* Button to progress: fills, then shows a tick. */}
+                {addProgress.state !== 'idle' && <span aria-hidden className="np-fill absolute inset-0 bg-[#121212]" />}
+                <span className={`relative inline-flex items-center justify-center gap-2 ${addProgress.state !== 'idle' ? 'text-[#c8f25a]' : ''}`}>
+                  {outOfStock
+                    ? 'Out of stock'
+                    : addProgress.state === 'done'
+                      ? <><Check className="np-pop h-5 w-5" strokeWidth={3} aria-hidden /> Added</>
+                      : addProgress.state === 'working'
+                        ? 'Adding…'
+                        : `Add to cart · ${formatRupees(product.price * packs - (packs === 2 ? COMBO_SAVING : 0))}`}
+                </span>
               </button>
               {!outOfStock && product.inventory_count <= 10 && (
                 <p className="mt-3 text-[14px] font-semibold text-[#C2410C]">Only {product.inventory_count} left in stock</p>

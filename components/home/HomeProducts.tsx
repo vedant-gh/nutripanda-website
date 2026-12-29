@@ -5,6 +5,7 @@ import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
 import type { Product } from "@/types/supabase";
 import { productExtras, formatRupees } from "@/components/home/product-extras";
+import { useVelocityTilt } from "@/lib/motion/hooks";
 
 const BTN =
   "inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#c8f25a] px-5 text-[14px] font-extrabold uppercase tracking-[0.1em] text-[#121212] transition-colors hover:bg-[#b5e43f] disabled:cursor-not-allowed disabled:opacity-50 sm:max-w-[240px]";
@@ -89,6 +90,8 @@ export function BuyCards({ products }: { products: Product[] }) {
 }
 
 export default function HomeProducts({ products }: { products: Product[] }) {
+  // Velocity tilt: the cards lean a little with scroll speed and settle back.
+  const tiltRef = useVelocityTilt<HTMLDivElement>();
   if (products.length === 0) return null;
 
   return (
@@ -103,9 +106,11 @@ export default function HomeProducts({ products }: { products: Product[] }) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-7">
+        <div ref={tiltRef} className="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-7">
           {products.map((p) => (
-            <ProductTile key={p.id} p={p} compact />
+            <div key={p.id} className="np-tilt">
+              <ProductTile p={p} compact />
+            </div>
           ))}
         </div>
       </div>
