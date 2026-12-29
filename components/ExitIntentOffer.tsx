@@ -18,8 +18,12 @@ import {
 
 const QUIET_PATHS = ["/checkout", "/order-confirmation", "/account", "/admin"];
 
+/** Razorpay keeps its container in the page once loaded; only count it when it is showing. */
 function isMagicSheetOpen() {
-  return !!document.querySelector("iframe.razorpay-checkout-frame, .razorpay-container");
+  return [...document.querySelectorAll<HTMLElement>(".razorpay-container, iframe.razorpay-checkout-frame")].some((el) => {
+    const style = window.getComputedStyle(el);
+    return style.display !== "none" && style.visibility !== "hidden" && el.offsetHeight > 0;
+  });
 }
 
 /**
