@@ -4,6 +4,7 @@ import { Toaster } from "react-hot-toast";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import CartDrawer from "@/components/CartDrawer";
 import CouponPopup from "@/components/CouponPopup";
+import ExitIntentOffer from "@/components/ExitIntentOffer";
 import PostHogProvider from "@/lib/posthog/provider";
 import MetaPixel from "@/components/MetaPixel";
 
@@ -14,6 +15,7 @@ export default function ClientProviders({ children }: { children: React.ReactNod
       {children}
       <CartDrawer />
       <CouponPopup />
+      <ExitIntentOffer />
       <MetaPixel />
       <Toaster
         position="bottom-center"

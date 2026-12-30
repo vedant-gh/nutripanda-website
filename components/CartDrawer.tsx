@@ -13,6 +13,7 @@ import { getActivePublicCoupons } from "@/lib/utils/coupons";
 import { formatRupees } from "@/components/home/product-extras";
 import { MAGIC_CHECKOUT_ENABLED, loadMagicScript, openMagicCheckout } from "@/lib/razorpay/magic-client";
 import { useHoldToConfirm, useMagnetic } from "@/lib/motion/hooks";
+import { getActiveExitOffer, type ExitOffer } from "@/lib/exit-offer-client";
 import toast from "react-hot-toast";
 
 export default function CartDrawer() {
@@ -21,6 +22,15 @@ export default function CartDrawer() {
   const router = useRouter();
   const [opening, setOpening] = useState(false);
   const checkoutMagnet = useMagnetic<HTMLButtonElement>();
+  const [exitOffer, setExitOffer] = useState<ExitOffer | null>(null);
+
+  // Show (and auto-apply) an unexpired exit-popup code.
+  useEffect(() => {
+    const sync = () => setExitOffer(getActiveExitOffer());
+    sync();
+    window.addEventListener("np-exit-offer", sync);
+    return () => window.removeEventListener("np-exit-offer", sync);
+  }, [isOpen]);
 
   // Warm up Razorpay's checkout script as soon as the cart opens.
   useEffect(() => {
@@ -33,6 +43,7 @@ export default function CartDrawer() {
     const opened = await openMagicCheckout({
       items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
       subtotal: getSubtotal(),
+      couponCode: getActiveExitOffer()?.code,
       navigate: (path) => {
         closeCart();
         router.push(path);
@@ -201,6 +212,11 @@ export default function CartDrawer() {
 
             {/* Footer */}
             <div className="border-t-[1.5px] border-[#121212] px-5 pb-5 pt-4">
+              {exitOffer && (
+                <p className="mb-2 rounded-md border-[1.5px] border-dashed border-[#121212] bg-white px-3 py-2 text-[13px] font-bold">
+                  Extra ₹50 code <span className="np-num tracking-[0.04em]">{exitOffer.code}</span> applies at checkout
+                </p>
+              )}
               {combo > 0 ? (
                 <p className="mb-2 rounded-md bg-[#c8f25a] px-3 py-2 text-[13px] font-bold">
                   Combo applied: ₹{combo / 100} off{comboCount(itemCount) > 1 ? ` (${comboCount(itemCount)} combos)` : ""}

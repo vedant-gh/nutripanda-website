@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { openMagicCheckout } from '@/lib/razorpay/magic-client'
+import { getActiveExitOffer } from '@/lib/exit-offer-client'
 
 export { MAGIC_CHECKOUT_ENABLED } from '@/lib/razorpay/magic-client'
 
@@ -30,7 +31,7 @@ export default function MagicCheckoutButton({
     await openMagicCheckout({
       items,
       subtotal,
-      couponCode,
+      couponCode: couponCode ?? getActiveExitOffer()?.code,
       navigate: (path) => router.push(path),
       onClose: () => setBusy(false),
     })

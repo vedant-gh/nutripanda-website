@@ -1,3 +1,4 @@
+import { claimExitOffer } from '@/lib/orders/exit-offer'
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import {
@@ -162,7 +163,7 @@ export async function POST(request: Request) {
 
     const supabase = getSupabaseAdmin()
     const { items, subtotal } = await loadCanonicalCart(supabase, checkout.items)
-    const coupon = await resolveOrderDiscount(supabase, checkout.couponCode, items, subtotal)
+    const coupon = await resolveOrderDiscount(supabase, checkout.couponCode, items, subtotal, idempotencyKey)
     const totalAmount = subtotal + SHIPPING_COST + COD_FEE - coupon.discount
 
     if (!Number.isSafeInteger(totalAmount) || totalAmount <= 0 || totalAmount > MAX_ORDER_TOTAL) {
@@ -196,6 +197,7 @@ export async function POST(request: Request) {
     })
 
     if (created) {
+      await claimExitOffer(supabase, coupon.couponCode, idempotencyKey, order.id)
       await sendMetaPurchase(order, metaContextFromRequest(request))
     }
 

@@ -18,6 +18,7 @@ import {
   type CheckoutProduct,
 } from '@/lib/orders/checkout-validation'
 import { loadCanonicalCart, resolveOrderDiscount } from '@/lib/orders/checkout-pricing'
+import { claimExitOffer, isExitOfferCode } from '@/lib/orders/exit-offer'
 import { checkCheckoutServiceability } from '@/lib/proship/serviceability'
 import { createShipmentForOrder, liveShipmentsEnabled } from '@/lib/proship/fulfillment'
 import { sendMetaPurchase, type MetaRequestContext } from '@/lib/meta/capi'
@@ -264,7 +265,7 @@ export async function applyPromotion(order: MagicGatewayOrder, rawCode: unknown)
         code: result.couponCode ?? code,
         value,
         value_type: 'fixed_amount',
-        description: `₹${Math.round(value / 100)} off`,
+        description: isExitOfferCode(code) ? `Extra ₹50 + best coupon: ₹${Math.round(value / 100)} off` : `₹${Math.round(value / 100)} off`,
       },
     }
   } catch (error) {
@@ -372,7 +373,7 @@ export async function completeMagicOrder(input: {
   const cart = cartOf(gatewayOrder)
   const { items, subtotal } = await pricedItems(cart, false)
   const couponCode = gatewayOrder.promotions?.find((promotion) => promotion.code)?.code?.toUpperCase()
-  const discount = await resolveOrderDiscount(getSupabaseAdmin(), couponCode, items, subtotal)
+  const discount = await resolveOrderDiscount(getSupabaseAdmin(), couponCode, items, subtotal, `magic_${gatewayOrder.id}`)
   const customer = customerFrom(gatewayOrder, payment)
   const idempotencyKey = `magic_${gatewayOrder.id}`
   const fingerprint = crypto.createHash('sha256').update(`magic:${gatewayOrder.id}`).digest('hex')
@@ -408,6 +409,7 @@ export async function completeMagicOrder(input: {
       total_amount: total,
       razorpay_order_id: gatewayOrder.id,
     })
+    await claimExitOffer(getSupabaseAdmin(), discount.couponCode, idempotencyKey, order.id)
     if (created) await sendMetaPurchase(order, input.meta)
     return { order, created, paymentMethod: 'cod', requiresRefund: false }
   }
@@ -439,6 +441,7 @@ export async function completeMagicOrder(input: {
     currency: 'INR',
   })
 
+  await claimExitOffer(getSupabaseAdmin(), discount.couponCode, idempotencyKey, result.order.id)
   if (result.requires_refund) {
     console.error('Magic payment requires a refund before fulfillment', {
       orderId: result.order.id,
