@@ -224,3 +224,25 @@ html {
   .np-tilt { transform: none; }
   .np-menu[data-open="false"] { clip-path: none; transform: none; visibility: hidden; }
 }
+
+/* ── New Year theme (shown 30 Dec to 5 Jan by lib/seasonal.ts) ───────── */
+.np-ny-sparkles {
+  background-image:
+    radial-gradient(circle at 8% 30%, rgba(245, 197, 66, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 22% 78%, rgba(200, 242, 90, 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 41% 18%, rgba(255, 248, 231, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 70%, rgba(245, 197, 66, 0.5) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 79% 24%, rgba(200, 242, 90, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 93% 62%, rgba(255, 248, 231, 0.5) 0 1.5px, transparent 2.5px);
+  animation: np-twinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes np-twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes np-confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--np-drift, 0px), 105vh, 0) rotate(var(--np-spin, 540deg)); opacity: 0.85; }
+}
+.np-confetti { animation: np-confetti-fall 2.4s cubic-bezier(0.25, 0.6, 0.4, 1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .np-ny-sparkles, .np-confetti { animation: none; }
+  .np-confetti { display: none; }
+}

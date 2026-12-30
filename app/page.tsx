@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HomeProducts from "@/components/home/HomeProducts";
 import ShopBar from "@/components/home/ShopBar";
+import NewYearBanner from "@/components/NewYearBanner";
 import HomeNewsletter from "@/components/home/HomeNewsletter";
 import {
   HomeHero,
@@ -72,6 +73,7 @@ export default async function Home() {
       />
       <Navbar />
       <main>
+        <NewYearBanner />
         <HomeHero />
         <HomeProducts products={products} />
         <HomeBand />
