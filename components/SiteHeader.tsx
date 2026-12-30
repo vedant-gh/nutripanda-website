@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { NEW_YEAR, isNewYearSeason } from "@/lib/seasonal";
 import Link from "next/link";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/contact";
 import Image from "next/image";
@@ -24,8 +25,14 @@ const HELP_LINKS = [
   { href: "/privacy", label: "Privacy" },
 ];
 
+const noopSubscribe = () => () => {};
+const isNewYearSeasonNow = () => isNewYearSeason();
+
 function TickerItems() {
+  // New Year greeting at the front of the ticker while the season is on (client only, avoids a hydration mismatch).
+  const newYear = useSyncExternalStore(noopSubscribe, isNewYearSeasonNow, () => false);
   const items = [
+    ...(newYear ? [`🎆 Happy New Year ${NEW_YEAR.year} from NutriPanda`, "New year, new routine · start yours today"] : []),
     ...getActivePublicCoupons().map((c) => `${c.label} · code ${c.code}`),
     "Any 2 packs: ₹50 off as a combo",
     "Free shipping on all prepaid orders",
